@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, Picture } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import ClientReviews from '../components/ClientReviews.astro';
 import FinalCta from '../components/FinalCta.astro';
@@ -76,15 +76,16 @@ const insights = [
       </div>
     </div>
     <figure class="hero-photo">
-      <Image
-        src={photos.hero}
-        alt="Contemporary desert house and lap pool at sunset, with arid hills and mountains."
-        widths={[800, 1400, 2000]}
-        sizes="(min-width: 900px) 58vw, 100vw"
+      <Picture
+        src={photos.heroDusk}
+        formats={['avif', 'webp']}
+        fallbackFormat="webp"
+        widths={[640, 960, 1280]}
+        sizes="(min-width: 900px) 1280px, 100vw"
+        alt="Modern desert home at dusk in Arizona, with an infinity pool, a fire pit, and a red mountain."
         loading="eager"
         fetchpriority="high"
-        format="webp"
-        quality={72}
+        quality={76}
       />
     </figure>
   </section>

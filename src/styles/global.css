@@ -295,16 +295,29 @@ body.nav-open .nav-toggle__icon::after {
 }
 
 .hero-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin: 0;
-  min-height: 38vh;
-  background: var(--obsidian);
+  overflow: hidden;
+  /* Source is 1280×698. Extra column space stays this dusk tone instead of enlarging the photo. */
+  background: linear-gradient(180deg, #2c261f 0%, #1a1816 42%, #121311 100%);
+}
+
+.hero-photo picture {
+  display: block;
+  width: 100%;
+  max-width: 1280px;
 }
 
 .hero-photo img {
   width: 100%;
-  height: 34vh;
+  height: auto;
+  max-height: 698px;
+  aspect-ratio: 1280 / 698;
   object-fit: cover;
-  object-position: center 40%;
+  /* If the frame is cropped, keep the red mountain and the pool in view. */
+  object-position: 62% 46%;
 }
 
 .hero-photo figcaption,
@@ -1173,10 +1186,20 @@ input[type='radio'] {
     align-items: stretch;
   }
 
-  .hero-photo,
-  .hero-photo img {
+  .hero-photo {
     height: 100%;
     min-height: calc(100svh - var(--header-h));
+  }
+
+  .hero-photo picture,
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    min-height: 0;
+    object-fit: cover;
+    object-position: 62% 46%;
   }
 
   .hero-copy {
@@ -1185,6 +1208,16 @@ input[type='radio'] {
 
   .hero-copy h1 {
     font-size: clamp(2.7rem, 3.5vw, 4.15rem);
+  }
+}
+
+@media (min-width: 2000px) {
+  .hero-photo picture,
+  .hero-photo img {
+    width: 100%;
+    height: auto;
+    max-width: 1280px;
+    max-height: 698px;
   }
 }
 
