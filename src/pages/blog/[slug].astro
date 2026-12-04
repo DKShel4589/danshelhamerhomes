@@ -1,0 +1,79 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import CtaBand from '../../components/CtaBand.astro';
+import PageHero from '../../components/PageHero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, readingMinutes } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'blog'>;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const minutes = readingMinutes(post.body);
+const published = post.data.pubDate.toISOString();
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: published,
+  dateModified: published,
+  author: {
+    '@type': 'Person',
+    name: post.data.author,
+    url: 'https://danshelhamerhomes.com/about/',
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Dan Shelhamer',
+    url: 'https://danshelhamerhomes.com/',
+  },
+  mainEntityOfPage: `https://danshelhamerhomes.com/blog/${post.id}/`,
+};
+---
+
+<BaseLayout
+  title={`${post.data.title} | Dan Shelhamer`}
+  description={post.data.description}
+  noindex={post.data.draft}
+  ogType="article"
+  extraSchema={articleSchema}
+>
+  <PageHero
+    kicker={post.data.draft ? 'Draft' : 'Blog'}
+    title={post.data.title}
+    lede={`${formatDate(post.data.pubDate)} · ${minutes} min read · ${post.data.author}`}
+    wide={true}
+    parent={{ href: '/blog/', label: 'Blog' }}
+  />
+
+  <section class="section">
+    <div class="wrap prose" style="max-width: 760px;">
+      {
+        post.data.draft && (
+          <aside class="draft-banner" role="note">
+            <strong>Draft.</strong> This starter post is an outline for Dan to edit, not a finished article.
+          </aside>
+        )
+      }
+      <Content />
+    </div>
+  </section>
+
+  <CtaBand
+    title="Want to talk it through?"
+    text="Buying, selling, and cash questions can go straight to Dan. The posts are general notes, not a quote for your home."
+  />
+</BaseLayout>

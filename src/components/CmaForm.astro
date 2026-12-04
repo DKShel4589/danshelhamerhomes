@@ -1,0 +1,78 @@
+---
+import ConsentField from './ConsentField.astro';
+import NetlifyForm from './NetlifyForm.astro';
+import { cities } from '../data/site';
+---
+
+<div class="form-card" id="home-worth">
+  <p class="kicker">Home value</p>
+  <h2 id="cma-heading">What’s my home worth?</h2>
+  <p class="form-intro">
+    This asks Dan for a personal comparative market analysis. It is not an automated estimate, and it does not promise a sale price.
+  </p>
+  <NetlifyForm name="home-worth" labelledBy="cma-heading">
+    <div class="field-grid field-grid--2">
+      <div class="field">
+        <label for="cma-name">Name <span class="req" aria-hidden="true">*</span></label>
+        <input id="cma-name" name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="cma-email">Email <span class="req" aria-hidden="true">*</span></label>
+        <input id="cma-email" name="email" type="email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="cma-phone">Phone <span class="req" aria-hidden="true">*</span></label>
+        <input id="cma-phone" name="phone" type="tel" autocomplete="tel" required />
+      </div>
+      <div class="field">
+        <label for="cma-city">City <span class="req" aria-hidden="true">*</span></label>
+        <select id="cma-city" name="city" required>
+          <option value="">Select a city</option>
+          {cities.map((city) => <option value={city.name}>{city.name}</option>)}
+          <option value="Another Arizona city">Another Arizona city</option>
+        </select>
+      </div>
+    </div>
+    <div class="field" style="margin-top: 1rem;">
+      <label for="cma-address">Property address <span class="req" aria-hidden="true">*</span></label>
+      <input id="cma-address" name="property-address" type="text" autocomplete="street-address" required />
+    </div>
+    <fieldset class="field" style="margin-top: 1rem;">
+      <legend>I want <span class="req" aria-hidden="true">*</span></legend>
+      <div class="choices">
+        <label class="choice">
+          <input type="radio" name="interest" value="A personal CMA for a possible listing" required />
+          <span>A personal CMA for a possible listing</span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="interest" value="To ask about a cash offer" />
+          <span>To ask about a cash offer</span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="interest" value="Not sure yet" />
+          <span>Not sure yet</span>
+        </label>
+      </div>
+    </fieldset>
+    <div class="field" style="margin-top: 1rem;">
+      <label for="cma-timing">Selling timeframe</label>
+      <select id="cma-timing" name="timeframe">
+        <option value="Just curious">Just curious</option>
+        <option value="1 to 3 months">1 to 3 months</option>
+        <option value="3 to 6 months">3 to 6 months</option>
+        <option value="I have a date in mind">I have a date in mind</option>
+      </select>
+    </div>
+    <div class="field" style="margin-top: 1rem;">
+      <label for="cma-notes">Anything Dan should know</label>
+      <textarea id="cma-notes" name="notes" placeholder="Beds, condition, whether anyone is living there, or questions you already have."></textarea>
+    </div>
+    <div style="margin-top: 1rem;">
+      <ConsentField id="cma-consent" />
+    </div>
+    <div class="form-actions">
+      <button class="btn btn--navy" type="submit">Request a personal CMA <span aria-hidden="true">→</span></button>
+    </div>
+    <p class="form-help">Dan follows up himself. You will not get an instant online value.</p>
+  </NetlifyForm>
+</div>

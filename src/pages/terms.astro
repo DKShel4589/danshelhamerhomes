@@ -1,0 +1,70 @@
+---
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Terms of Use | Dan Shelhamer"
+  description="Template terms for Dan Shelhamer’s website. Review them with Done Deal Realty before launch."
+>
+  <PageHero
+    kicker="Terms"
+    title="Terms of use"
+    lede="Starter terms for this website. They are not legal advice and they need a review by Dan and Done Deal Realty before launch."
+    wide
+  />
+
+  <section class="section">
+    <div class="wrap prose" style="max-width: 760px;">
+      <aside class="template-banner" role="note">
+        <strong>Template for review.</strong> Drafted December 4, 2026. This is a plain-language starting point, not a finished legal agreement. Have the brokerage review it.
+      </aside>
+
+      <h2>What this site is</h2>
+      <p>
+        danshelhamerhomes.com shares general information about working with {site.name} of {site.team} at {site.brokerage}. It is not a listing catalog, and it is not an offer to buy or sell a specific property.
+      </p>
+
+      <h2>No automated value and no live search</h2>
+      <p>
+        A request for “what’s my home worth” asks Dan for a personal market analysis. It does not produce an automated estimate, and it does not guarantee a sale price. Home search on the site is not available in this version. Anything Dan sends after you write in is a follow-up from him, not a feed of every home on the market.
+      </p>
+
+      <h2>Cash offers</h2>
+      <p>
+        Pages about cash sales describe a conversation Dan is willing to have. They do not promise that he will make an offer, what the price will be, or when a sale would close. Terms depend on the property.
+      </p>
+
+      <h2>Not legal, tax, or lending advice</h2>
+      <p>
+        The writing on this site is general information about real estate conversations with Dan. It is not legal advice, tax advice, or lending advice. Loan questions belong with a lender you choose.
+      </p>
+
+      <h2>Placeholder pages</h2>
+      <p>
+        Some biography, contact details, community guides, blog posts, and review cards are marked as placeholders or drafts. Do not treat those as finished statements about the market or about Dan’s business.
+      </p>
+
+      <h2>Your use of the site</h2>
+      <p>
+        Use the site at your own judgment. Dan and {site.brokerage} are not promising a sale price, a closing date, or that a particular house is available. The brokerage should replace this paragraph with the liability language it actually uses.
+      </p>
+
+      <h2>The writing and photos</h2>
+      <p>
+        The text Dan publishes here is for reading on this site. The house photos are stock stand-ins, not listings and not pictures of a specific city. Do not reuse them as if they were a property he is marketing.
+      </p>
+
+      <h2>Arizona</h2>
+      <p>
+        Dan works in Arizona through {site.brokerage}. These starter terms should be read with Arizona real estate rules in mind, and the brokerage should confirm that before launch.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about these terms can go through the <a href="/contact/">contact page</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

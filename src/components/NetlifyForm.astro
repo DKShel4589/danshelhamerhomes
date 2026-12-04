@@ -1,0 +1,27 @@
+---
+interface Props {
+  name: string;
+  labelledBy?: string;
+}
+
+const { name, labelledBy } = Astro.props;
+---
+
+<form
+  name={name}
+  method="POST"
+  action="/thank-you/"
+  data-netlify="true"
+  data-netlify-honeypot="bot-field"
+  netlify-honeypot="bot-field"
+  aria-labelledby={labelledBy}
+>
+  <input type="hidden" name="form-name" value={name} />
+  <p class="honeypot" aria-hidden="true">
+    <label>
+      Don’t fill this out if you're human
+      <input name="bot-field" tabindex="-1" autocomplete="off" />
+    </label>
+  </p>
+  <slot />
+</form>

@@ -1,0 +1,23 @@
+---
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Page Not Found | Dan Shelhamer"
+  description="That page is not on Dan Shelhamer’s site."
+  noindex={true}
+>
+  <PageHero
+    kicker="404"
+    title="That page is not here."
+    lede="The link may be old, or the page has not been written yet."
+  />
+  <section class="section">
+    <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+      <a class="btn btn--navy" href="/">Home</a>
+      <a class="btn btn--gold" href="/contact/">Contact Dan</a>
+      <a class="btn btn--navy" href="/communities/" style="background: transparent; color: var(--navy); border-color: var(--navy);">Communities</a>
+    </div>
+  </section>
+</BaseLayout>

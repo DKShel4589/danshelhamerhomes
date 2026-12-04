@@ -1,0 +1,102 @@
+---
+import { brokerageAddressLine, cities, filled, headshotIsPlaceholder, nav, phoneHref, site } from '../data/site';
+
+const address = brokerageAddressLine();
+const addressComplete =
+  filled(site.brokerageStreet) && filled(site.brokerageCity) && filled(site.brokeragePostalCode);
+const social = site.social.filter((link) => filled(link.href));
+const gaps = [
+  headshotIsPlaceholder && 'headshot',
+  !filled(site.phone) && 'phone',
+  !filled(site.email) && 'email',
+  !filled(site.licenseNumber) && 'license number',
+  !addressComplete && 'office address',
+  site.shortBioIsStarter && 'personalized introduction',
+  !filled(site.longBio) && 'full biography',
+  site.reviews.some((review) => review.placeholder) && 'reviews',
+].filter((item): item is string => Boolean(item));
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-brand">Dan Shelhamer</p>
+        <p>
+          Realtor and cash home buyer<br />
+          {site.team}<br />
+          {site.brokerage}
+        </p>
+        <p>
+          {addressComplete ? address : 'Office address to be added'}<br />
+          Arizona license: {filled(site.licenseNumber) ? site.licenseNumber : 'to be added'}
+        </p>
+      </div>
+      <div>
+        <p class="footer-label">Explore</p>
+        <ul class="footer-links">
+          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-label">Communities</p>
+        <ul class="footer-links">
+          {cities.map((city) => <li><a href={`/communities/${city.slug}/`}>{city.name}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <p class="footer-label">Contact</p>
+        <ul class="footer-links">
+          <li>
+            {
+              filled(site.phone) ? (
+                <a href={phoneHref(site.phone)}>{site.phone}</a>
+              ) : (
+                'Phone to be added'
+              )
+            }
+          </li>
+          <li>
+            {
+              filled(site.email) ? (
+                <a href={`mailto:${site.email}`}>{site.email}</a>
+              ) : (
+                'Email to be added'
+              )
+            }
+          </li>
+          {social.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+
+    {
+      gaps.length > 0 && (
+        <p class="footer-note">Still to add before launch: {gaps.join(', ')}.</p>
+      )
+    }
+
+    <div class="eho">
+      <img src="/images/equal-housing.svg" width="64" height="64" alt="Equal Housing Opportunity" />
+      <div>
+        <strong>Equal Housing Opportunity</strong>
+        <p>
+          We are pledged to the letter and spirit of U.S. policy for the achievement of equal housing
+          opportunity throughout the Nation. We encourage and support an affirmative advertising and
+          marketing program in which there are no barriers to obtaining housing because of race, color,
+          religion, sex, handicap, familial status, or national origin.
+        </p>
+      </div>
+    </div>
+
+    <div class="legal-bar">
+      <p>© {year} {site.name}. {site.brokerage}.</p>
+      <p class="legal-links">
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+      </p>
+    </div>
+  </div>
+</footer>

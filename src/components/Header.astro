@@ -1,0 +1,68 @@
+---
+import { nav } from '../data/site';
+
+interface Props {
+  overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
+const current = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+
+function active(href: string) {
+  return current === href || (href !== '/' && current.startsWith(href));
+}
+---
+
+<header class:list={['site-header', overlay && 'site-header--overlay']}>
+  <div class="wrap header-bar">
+    <a class="logo" href="/" aria-current={current === '/' ? 'page' : undefined}>
+      <span class="logo__name">Dan Shelhamer</span>
+      <span class="logo__mark"><span class="logo__rule" aria-hidden="true"></span>Homes</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only" data-menu-label>Menu</span>
+      <span class="nav-toggle__icon" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      {
+        nav.map((item) => (
+          <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>
+            {item.label}
+          </a>
+        ))
+      }
+      <a class="btn btn--gold" href="/contact/" aria-current={active('/contact/') ? 'page' : undefined}>Contact</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector('.site-header');
+  const toggle = document.querySelector('.nav-toggle');
+  const navEl = document.querySelector('#site-nav');
+  const label = toggle?.querySelector('[data-menu-label]');
+
+  function setOpen(open: boolean) {
+    document.body.classList.toggle('nav-open', open);
+    toggle?.setAttribute('aria-expanded', String(open));
+    if (label) label.textContent = open ? 'Close menu' : 'Menu';
+  }
+
+  toggle?.addEventListener('click', () => {
+    setOpen(!document.body.classList.contains('nav-open'));
+  });
+
+  navEl?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setOpen(false);
+  });
+
+  if (header?.classList.contains('site-header--overlay')) {
+    const onScroll = () => header.classList.toggle('is-stuck', window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>

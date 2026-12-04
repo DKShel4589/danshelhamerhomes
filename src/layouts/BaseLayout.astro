@@ -1,0 +1,74 @@
+---
+import '@fontsource-variable/fraunces/wght.css';
+import '@fontsource-variable/fraunces/wght-italic.css';
+import '@fontsource-variable/outfit/wght.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import hero from '../assets/photos/hero.jpg';
+import { agentJsonLd } from '../data/schema';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  overlay?: boolean;
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  extraSchema?: Record<string, unknown> | null;
+}
+
+const {
+  title,
+  description,
+  overlay = false,
+  noindex = false,
+  ogType = 'website',
+  extraSchema = null,
+} = Astro.props;
+
+const path = Astro.url.pathname === '/' || Astro.url.pathname.endsWith('/')
+  ? Astro.url.pathname
+  : `${Astro.url.pathname}/`;
+const canonical = new URL(path, Astro.site);
+const image = new URL(hero.src, Astro.site).href;
+const schemaJson = JSON.stringify(agentJsonLd()).replace(/</g, '\\u003c');
+const extraJson = extraSchema ? JSON.stringify(extraSchema).replace(/</g, '\\u003c') : '';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="theme-color" content="#0B1F3A" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:site_name" content="Dan Shelhamer Homes" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content="Modern house exterior at dusk, used as a stand-in photo and not a listing." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <script type="application/ld+json" set:html={schemaJson} />
+    {extraJson && <script type="application/ld+json" set:html={extraJson} />}
+  </head>
+  <body class:list={{ 'has-overlay-header': overlay }}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header overlay={overlay} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

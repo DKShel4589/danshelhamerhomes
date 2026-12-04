@@ -1,0 +1,111 @@
+---
+import ConsentField from './ConsentField.astro';
+import NetlifyForm from './NetlifyForm.astro';
+import { cities } from '../data/site';
+---
+
+<div class="form-card" id="buyer-form">
+  <p class="kicker">Buyer needs</p>
+  <h2 id="buyer-heading">Tell Dan what you’re looking for</h2>
+  <p class="form-intro">
+    Share the basics and Dan will follow up. This form does not search the MLS.
+  </p>
+  <NetlifyForm name="buyer-needs" labelledBy="buyer-heading">
+    <div class="field-grid field-grid--2">
+      <div class="field">
+        <label for="buyer-name">Name <span class="req" aria-hidden="true">*</span></label>
+        <input id="buyer-name" name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="buyer-email">Email <span class="req" aria-hidden="true">*</span></label>
+        <input id="buyer-email" name="email" type="email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="buyer-phone">Phone <span class="req" aria-hidden="true">*</span></label>
+        <input id="buyer-phone" name="phone" type="tel" autocomplete="tel" required />
+      </div>
+      <div class="field">
+        <label for="buyer-contact">Best way to reach you</label>
+        <select id="buyer-contact" name="preferred-contact">
+          <option value="Phone call">Phone call</option>
+          <option value="Text">Text</option>
+          <option value="Email">Email</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="buyer-when">Timing</label>
+        <select id="buyer-when" name="timing">
+          <option value="Just looking">Just looking</option>
+          <option value="0 to 3 months">0 to 3 months</option>
+          <option value="3 to 6 months">3 to 6 months</option>
+          <option value="6 months or more">6 months or more</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="buyer-budget">Price range you have in mind</label>
+        <select id="buyer-budget" name="price-range">
+          <option value="Not sure">Not sure</option>
+          <option value="Under $400,000">Under $400,000</option>
+          <option value="$400,000 to $600,000">$400,000 to $600,000</option>
+          <option value="$600,000 to $800,000">$600,000 to $800,000</option>
+          <option value="$800,000 to $1,000,000">$800,000 to $1,000,000</option>
+          <option value="$1,000,000 or more">$1,000,000 or more</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="buyer-type">Property type</label>
+        <select id="buyer-type" name="property-type">
+          <option value="Not sure">Not sure</option>
+          <option value="Single family">Single family</option>
+          <option value="Townhome">Townhome</option>
+          <option value="Condo">Condo</option>
+          <option value="Land">Land</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="buyer-beds">Bedrooms</label>
+        <select id="buyer-beds" name="bedrooms">
+          <option value="Flexible">Flexible</option>
+          <option value="1+">1+</option>
+          <option value="2+">2+</option>
+          <option value="3+">3+</option>
+          <option value="4+">4+</option>
+          <option value="5+">5+</option>
+        </select>
+      </div>
+    </div>
+    <fieldset class="field" style="margin-top: 1rem;">
+      <legend>Cities to include</legend>
+      <div class="checks">
+        {
+          cities.map((city) => (
+            <label class="check">
+              <input type="checkbox" name="cities" value={city.name} />
+              <span>{city.name}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+    <div class="field" style="margin-top: 1rem;">
+      <label for="buyer-finance">Where financing stands</label>
+      <select id="buyer-finance" name="financing">
+        <option value="Not sure yet">Not sure yet</option>
+        <option value="Planning to talk with a lender">Planning to talk with a lender</option>
+        <option value="Pre-approved">Pre-approved</option>
+        <option value="Paying cash">Paying cash</option>
+      </select>
+    </div>
+    <div class="field" style="margin-top: 1rem;">
+      <label for="buyer-notes">Must-haves and anything else</label>
+      <textarea id="buyer-notes" name="notes" placeholder="Schools, lot size, one-story, a certain commute — whatever actually matters to you."></textarea>
+    </div>
+    <div style="margin-top: 1rem;">
+      <ConsentField id="buyer-consent" />
+    </div>
+    <div class="form-actions">
+      <button class="btn btn--navy" type="submit">Send buyer needs <span aria-hidden="true">→</span></button>
+    </div>
+    <p class="form-help">Dan will follow up about homes that fit what you described. On-site listing search is not available yet.</p>
+  </NetlifyForm>
+</div>

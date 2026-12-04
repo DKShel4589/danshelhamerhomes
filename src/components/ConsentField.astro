@@ -1,0 +1,22 @@
+---
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<div class="field">
+  <div class="consent">
+    <input
+      id={id}
+      type="checkbox"
+      name="consent"
+      value="Agreed to contact by call, text, and email"
+      required
+    />
+    <label for={id}>
+      I agree to be contacted by phone call, text message, and email about this request. Message and data rates may apply. <span class="req" aria-hidden="true">*</span>
+    </label>
+  </div>
+</div>

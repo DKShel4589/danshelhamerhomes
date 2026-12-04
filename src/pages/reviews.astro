@@ -1,0 +1,41 @@
+---
+import CtaBand from '../components/CtaBand.astro';
+import PageHero from '../components/PageHero.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const placeholders = site.reviews.filter((review) => review.placeholder).length;
+---
+
+<BaseLayout
+  title="Client Reviews | Dan Shelhamer"
+  description="Review slots for Dan Shelhamer. Cards marked Placeholder are not testimonials."
+>
+  <PageHero
+    kicker="Reviews"
+    title="Reviews"
+    lede={
+      placeholders === site.reviews.length
+        ? 'Real notes from clients will be posted here. Every card on this page is a placeholder, not a testimonial.'
+        : 'Notes from people Dan has worked with. Any card marked Placeholder is not a real review.'
+    }
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <p class="editor-note">
+        <strong>Your review here.</strong> These cards are empty slots, not testimonials. A card keeps the Placeholder badge until Dan replaces it with a real client’s words. If you have worked with him and want to share a note, use the contact page. He will not publish it until you have said he can.
+      </p>
+      <div class="review-grid">
+        {site.reviews.map((review) => <ReviewCard review={review} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Worked with Dan?"
+    text="Send a note through the contact page if you would like your words considered for this page."
+    label="Contact Dan"
+  />
+</BaseLayout>

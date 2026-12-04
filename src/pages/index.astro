@@ -1,0 +1,225 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import CtaBand from '../components/CtaBand.astro';
+import Headshot from '../components/Headshot.astro';
+import PhotoNote from '../components/PhotoNote.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { cities, site } from '../data/site';
+import { communityPhoto, photos } from '../data/photos';
+import { formatDate } from '../lib/format';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const communityEntries = await getCollection('communities');
+const pathways = [
+  {
+    href: '/buy/',
+    kicker: 'Buy',
+    title: 'Buy a home',
+    text: 'A plain guide to the process, then a form for the cities, timing, and must-haves you actually have.',
+    image: photos.suburban,
+    alt: 'A single-family house used as a stand-in photo, not a listing.',
+  },
+  {
+    href: '/sell/',
+    kicker: 'Sell',
+    title: 'Sell a home',
+    text: 'Photos, video, drone, and a pricing conversation with Dan. Not an automated estimate.',
+    image: photos.interior,
+    alt: 'A bright living room used as a stand-in photo, not a listing.',
+  },
+  {
+    href: '/invest/',
+    kicker: 'Invest',
+    title: 'Cash offer',
+    text: 'Sell as-is for cash, or join the list Dan uses when he has a deal to share.',
+    image: photos.desert,
+    alt: 'A modern desert house used as a stand-in photo, not a listing.',
+  },
+];
+---
+
+<BaseLayout
+  title="Dan Shelhamer | Realtor & Cash Home Buyer in the Phoenix Metro"
+  description="Dan Shelhamer is a Realtor and cash home buyer with Swift Home Team at Done Deal Realty, serving the Phoenix metro and East Valley."
+  overlay={true}
+>
+  <section class="hero">
+    <Image
+      src={photos.hero}
+      alt="Modern house exterior at dusk, used as a stand-in photo and not a listing."
+      widths={[640, 960, 1400, 2000]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+      format="webp"
+      quality={72}
+      class="hero__img"
+    />
+    <div class="wrap hero__content">
+      <p class="kicker">Swift Home Team · Done Deal Realty</p>
+      <h1>Dan Shelhamer</h1>
+      <p class="hero__role">
+        Realtor and cash home buyer for the Phoenix metro and East Valley. Buy a home, sell with a real plan, or ask about a cash offer.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--gold" href="/buy/">Buy a home</a>
+        <a class="btn btn--light" href="/sell/">Sell a home</a>
+        <a class="btn btn--ghost" href="/invest/">Cash offer</a>
+      </div>
+    </div>
+  </section>
+
+  <p class="service-line">
+    {
+      cities.map((city, index) => (
+        <>
+          {index > 0 && (
+            <span class="dot" aria-hidden="true">
+              ·
+            </span>
+          )}
+          <span>{city.name}</span>
+        </>
+      ))
+    }
+  </p>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Start here</p>
+        <h2>Buy, sell, or talk about a cash offer.</h2>
+      </div>
+      <div class="pathway-grid">
+        {
+          pathways.map((item) => (
+            <a class="pathway" href={item.href}>
+              <div class="pathway__media">
+                <Image
+                  src={item.image}
+                  alt={item.alt}
+                  widths={[480, 800]}
+                  sizes="(min-width: 960px) 33vw, (min-width: 700px) 50vw, 100vw"
+                  loading="lazy"
+                  format="webp"
+                  quality={70}
+                />
+              </div>
+              <div class="pathway__body">
+                <p class="kicker">{item.kicker}</p>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                <span class="text-link">See how it works</span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+      <PhotoNote />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap split">
+      <Headshot />
+      <div>
+        <p class="kicker">About</p>
+        <h2 style="font-size: clamp(2.05rem, 4vw, 3.3rem); margin: 0.4rem 0 0.8rem;">A local Realtor for buyers, sellers, and cash sales.</h2>
+        <p style="margin-top: 0;">{site.shortBio}</p>
+        <p>
+          He serves Mesa, Gilbert, Chandler, Queen Creek, Scottsdale, Apache Junction, San Tan Valley, Surprise, and Goodyear.
+        </p>
+        <a class="btn btn--navy" href="/about/">About Dan</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band--navy">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div>
+          <p class="kicker">Reviews</p>
+          <h2>Client words will live here.</h2>
+          <p>These cards are empty slots, not testimonials. Real reviews replace them after Dan adds them.</p>
+        </div>
+        <a class="text-link" href="/reviews/">About these reviews</a>
+      </div>
+      <div class="review-grid">
+        {site.reviews.map((review) => <ReviewCard review={review} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div>
+          <p class="kicker">Guides</p>
+          <h2>Community guides</h2>
+          <p>One page for each city Dan works. The copy on those pages is still a placeholder for him to write.</p>
+        </div>
+        <a class="text-link" href="/communities/">All communities</a>
+      </div>
+      <div class="city-grid">
+        {
+          cities.map((city) => {
+            const entry = communityEntries.find((item) => item.id === city.slug);
+            return (
+              <a class="city-card" href={`/communities/${city.slug}/`}>
+                <Image
+                  src={communityPhoto(entry?.data.order ?? 1)}
+                  alt=""
+                  widths={[480, 800]}
+                  sizes="(min-width: 960px) 33vw, (min-width: 700px) 50vw, 100vw"
+                  loading="lazy"
+                  format="webp"
+                  quality={68}
+                  class="city-card__img"
+                />
+                <span class="city-card__shade" aria-hidden="true" />
+                <span class="city-card__text">
+                  <span class="city-card__region">{city.region}</span>
+                  <span class="city-card__name">{city.name}</span>
+                  {entry?.data.placeholder !== false && <span class="city-card__status">Placeholder guide</span>}
+                </span>
+              </a>
+            );
+          })
+        }
+      </div>
+      <PhotoNote />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Blog</p>
+        <h2>Starter drafts</h2>
+        <p>Two posts are here so the blog has a shape. They are drafts for Dan to edit, not finished articles.</p>
+      </div>
+      <div class="post-grid">
+        {
+          posts.map((post) => (
+            <article class="post-card">
+              <p class="post-card__meta">
+                {post.data.draft && <span class="badge">Draft</span>}{' '}
+                {formatDate(post.data.pubDate)}
+              </p>
+              <h3>
+                <a href={`/blog/${post.id}/`}>{post.data.title}</a>
+              </h3>
+              <p>{post.data.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

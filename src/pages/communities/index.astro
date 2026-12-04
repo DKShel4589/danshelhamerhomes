@@ -1,0 +1,67 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import PageHero from '../../components/PageHero.astro';
+import PhotoNote from '../../components/PhotoNote.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { cities } from '../../data/site';
+import { communityPhoto } from '../../data/photos';
+
+const entries = await getCollection('communities');
+const ids = new Set(entries.map((entry) => entry.id));
+const slugs = new Set(cities.map((city) => city.slug));
+const missing = [...slugs].filter((slug) => !ids.has(slug));
+const extra = [...ids].filter((slug) => !slugs.has(slug));
+if (missing.length || extra.length) {
+  throw new Error(
+    `City list and community files differ. Missing files: ${missing.join(', ') || 'none'}. Extra files: ${extra.join(', ') || 'none'}.`,
+  );
+}
+
+const guides = cities.map((city) => {
+  const entry = entries.find((item) => item.id === city.slug);
+  if (!entry) throw new Error(`Missing community entry for ${city.slug}`);
+  return { city, entry, photo: communityPhoto(entry.data.order) };
+});
+---
+
+<BaseLayout
+  title="Community Guides | Dan Shelhamer"
+  description="Placeholder community guides for the Phoenix metro and East Valley cities Dan Shelhamer serves, including Mesa, Gilbert, Chandler, and Scottsdale."
+>
+  <PageHero
+    kicker="Communities"
+    title="Cities Dan works."
+    lede="A page for each city, ready for Dan to replace with his own notes. These are not market reports."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="city-grid">
+        {
+          guides.map(({ city, entry, photo }) => (
+            <a class="city-card" href={`/communities/${city.slug}/`}>
+              <Image
+                src={photo}
+                alt=""
+                widths={[480, 800]}
+                sizes="(min-width: 960px) 33vw, (min-width: 700px) 50vw, 100vw"
+                loading="lazy"
+                format="webp"
+                quality={68}
+                class="city-card__img"
+              />
+              <span class="city-card__shade" aria-hidden="true"></span>
+              <span class="city-card__text">
+                <span class="city-card__region">{city.region}</span>
+                <span class="city-card__name">{city.name}</span>
+                {entry.data.placeholder && <span class="city-card__status">Placeholder guide</span>}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+      <PhotoNote />
+    </div>
+  </section>
+</BaseLayout>

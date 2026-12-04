@@ -1,0 +1,104 @@
+---
+import CtaBand from '../components/CtaBand.astro';
+import Headshot from '../components/Headshot.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { cities, filled, site } from '../data/site';
+
+const paragraphs = filled(site.longBio) ? site.longBio.trim().split(/\n\s*\n/) : [];
+---
+
+<BaseLayout
+  title="About Dan Shelhamer | Phoenix Metro Realtor"
+  description="Dan Shelhamer is a Realtor and cash home buyer with Swift Home Team at Done Deal Realty in Arizona."
+>
+  <PageHero
+    kicker="About"
+    title="About Dan Shelhamer"
+    lede="Realtor and cash home buyer with Swift Home Team at Done Deal Realty. A longer personal story has not been added yet."
+  />
+
+  <section class="section">
+    <div class="wrap split split--top">
+      <Headshot />
+      <div class="prose">
+        <p>{site.shortBio}</p>
+        {
+          site.shortBioIsStarter && (
+            <p class="editor-note">
+              <strong>Starter introduction.</strong> This only restates Dan’s role and the area he works. He will replace it with his own words.
+            </p>
+          )
+        }
+        <h2>Dan’s story</h2>
+        {
+          paragraphs.length > 0 ? (
+            paragraphs.map((paragraph) => <p>{paragraph}</p>)
+          ) : (
+            <p class="editor-note">
+              <strong>Not written yet.</strong> A personal biography will go here. Years, sales counts, and awards stay off this page unless Dan adds them himself.
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Work</p>
+        <h2>Three ways to work with him</h2>
+      </div>
+      <div class="pathway-grid">
+        <a class="pathway" href="/buy/">
+          <div class="pathway__body">
+            <p class="kicker">Buy</p>
+            <h3>Buy a home</h3>
+            <p>A guide to the steps, then a form for what you need. Listing search on this site is coming later.</p>
+            <span class="text-link">Buyer guide</span>
+          </div>
+        </a>
+        <a class="pathway" href="/sell/">
+          <div class="pathway__body">
+            <p class="kicker">Sell</p>
+            <h3>Sell a home</h3>
+            <p>A marketing plan and a request for a personal CMA from Dan, not an automated estimate.</p>
+            <span class="text-link">Selling plan</span>
+          </div>
+        </a>
+        <a class="pathway" href="/invest/">
+          <div class="pathway__body">
+            <p class="kicker">Invest</p>
+            <h3>Cash and investors</h3>
+            <p>Ask about selling as-is for cash, or join the deals list. No live listings are posted here.</p>
+            <span class="text-link">Cash offers</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap split split--top">
+      <div>
+        <p class="kicker">Where</p>
+        <h2 style="font-size: clamp(2.05rem, 4vw, 3rem); margin: 0.4rem 0 0.8rem;">Cities he serves</h2>
+        <ul class="city-links">
+          {cities.map((city) => <li><a href={`/communities/${city.slug}/`}>{city.name}</a></li>)}
+        </ul>
+      </div>
+      <div class="form-card">
+        <p class="kicker">Brokerage</p>
+        <h2>Swift Home Team</h2>
+        <p>Dan works with {site.team} at {site.brokerage}.</p>
+        <p>
+          Arizona real estate license: {filled(site.licenseNumber) ? site.licenseNumber : 'to be added'}.
+        </p>
+        <a class="btn btn--navy" href="/contact/">Contact Dan</a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

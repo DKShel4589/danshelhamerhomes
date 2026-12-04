@@ -1,0 +1,104 @@
+---
+import { Image } from 'astro:assets';
+import CmaForm from '../components/CmaForm.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { photos } from '../data/photos';
+
+const plan = [
+  {
+    title: 'A personal CMA',
+    text: 'Dan prepares a comparative market analysis and talks through price with you. It is his read of the home, not an automated estimate, and it is not a promise of what the home will sell for.',
+  },
+  {
+    title: 'Professional photos',
+    text: 'The listing plan includes professional photos of the home.',
+  },
+  {
+    title: 'Video',
+    text: 'A video walkthrough is part of the marketing, so people can see the house before they ask for a showing.',
+  },
+  {
+    title: 'Drone',
+    text: 'Drone footage is part of the plan, to show the property and the lot from above.',
+  },
+  {
+    title: 'Coming Soon',
+    text: 'The plan includes a Coming Soon period before the home is marketed more widely.',
+  },
+  {
+    title: 'Open houses, if you agree',
+    text: 'Open houses are scheduled only when you want them. They are not automatic.',
+  },
+  {
+    title: 'The team’s buyer database',
+    text: 'Marketing goes to Swift Home Team’s private database of 100,000+ buyer prospects.',
+  },
+  {
+    title: 'Through closing',
+    text: 'Dan stays with you through showings, offers, and closing. What those steps look like depends on the home and the contract.',
+  },
+];
+---
+
+<BaseLayout
+  title="Sell Your Home | Dan Shelhamer"
+  description="Sell with Dan Shelhamer: professional photos, video, drone, a Coming Soon period, and a personal CMA. Not an automated home value."
+>
+  <PageHero
+    kicker="Sell"
+    title="Sell your home with a plan."
+    lede="Photos, video, drone, a Coming Soon period, and a pricing conversation with Dan. Open houses happen only if you want them."
+  />
+
+  <section class="section">
+    <div class="wrap split split--top">
+      <div class="prose">
+        <p>
+          When you list with Dan Shelhamer at Swift Home Team, the marketing plan includes the pieces below. What runs, and when, depends on the house and what you want.
+        </p>
+        <p>
+          If you would rather skip the listing and ask about a cash sale, say so on the form or visit the <a href="/invest/">cash offer page</a>. A cash conversation is separate from a listed sale, and this page does not promise an offer amount or a closing date.
+        </p>
+      </div>
+      <figure class="frame">
+        <Image
+          src={photos.interior}
+          alt="A bright living room used as a stand-in photo, not a listing."
+          widths={[640, 1000]}
+          sizes="(min-width: 860px) 42vw, 100vw"
+          loading="lazy"
+          format="webp"
+          quality={70}
+        />
+        <figcaption class="photo-note">Stand-in photo, not a listing.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Marketing</p>
+        <h2>What the listing plan includes</h2>
+      </div>
+      <div class="plan-grid">
+        {
+          plan.map((item, index) => (
+            <article class="plan-card">
+              <span class="plan-card__num">{String(index + 1).padStart(2, '0')}</span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap" style="max-width: 820px;">
+      <CmaForm />
+    </div>
+  </section>
+</BaseLayout>

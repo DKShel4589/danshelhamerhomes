@@ -1,0 +1,78 @@
+---
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Privacy Policy | Dan Shelhamer"
+  description="Template privacy policy for Dan Shelhamer’s website. Review it with Done Deal Realty before launch."
+>
+  <PageHero
+    kicker="Privacy"
+    title="Privacy policy"
+    lede="A starter policy for this website. It is not legal advice and it needs a review by Dan and Done Deal Realty before launch."
+    wide
+  />
+
+  <section class="section">
+    <div class="wrap prose" style="max-width: 760px;">
+      <aside class="template-banner" role="note">
+        <strong>Template for review.</strong> Drafted December 4, 2026. This is not a finished brokerage policy and it is not legal advice. Replace anything that does not match how you actually handle client information.
+      </aside>
+
+      <h2>Who this describes</h2>
+      <p>
+        This policy is about danshelhamerhomes.com, the site for {site.name}, who works with {site.team} at {site.brokerage}. It covers information people send through the forms on this site.
+      </p>
+
+      <h2>Information you submit</h2>
+      <p>Depending on the form, that can include:</p>
+      <ul>
+        <li>Your name, email address, and phone number</li>
+        <li>A property address and notes about a home</li>
+        <li>Cities, timing, price range, and other preferences you choose to share</li>
+        <li>The record that you agreed to be contacted by phone call, text, and email</li>
+      </ul>
+      <p>You do not create an account on this version of the site, and the site does not run a listing search.</p>
+
+      <h2>How it is used</h2>
+      <p>
+        Dan uses what you send to respond to the request: a personal market analysis, a buyer search, a cash-offer conversation, a deals-list note, or a general question. Deals-list messages are sent because you asked to hear from him. This template does not describe any other marketing program.
+      </p>
+
+      <h2>Calls, texts, and email</h2>
+      <p>
+        Each form asks you to agree before Dan contacts you by phone call, text message, and email about that request. Message and data rates may apply. You can tell him to stop. Do not check the box if you do not want that contact.
+      </p>
+
+      <h2>Hosting and form storage</h2>
+      <p>
+        The site is hosted on Netlify. Netlify stores form submissions so Dan can read them and can email him when a form is sent, once he turns notifications on. Netlify’s own privacy terms apply to that processing. This template does not add analytics or advertising tools. If those are added later, update this page.
+      </p>
+
+      <h2>Who can see a submission</h2>
+      <p>
+        Form notes are for Dan and {site.team}. {site.brokerage} may need access as the brokerage. Netlify can process the submission as the host. This template does not list other recipients. Add them here if information is shared with a transaction coordinator, lender, or anyone else.
+      </p>
+
+      <h2>How long it is kept</h2>
+      <p>
+        Keep inquiries as long as needed to respond and to meet brokerage record rules. Put a specific period here when this policy is reviewed. Netlify also keeps form data according to the site’s Netlify settings.
+      </p>
+
+      <h2>Children</h2>
+      <p>This site is not meant for children, and the forms are not for anyone under 18.</p>
+
+      <h2>Changes</h2>
+      <p>
+        When this policy changes, the date at the top of the page should change with it. The template date is December 4, 2026.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about this policy can go through the <a href="/contact/">contact page</a>. A direct phone number and email will be listed there after Dan adds them.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
