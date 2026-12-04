@@ -1,11 +1,29 @@
 ---
-import { headshotIsPlaceholder, site } from '../data/site';
+import { Picture } from 'astro:assets';
+import { photos } from '../data/photos';
+import { site } from '../data/site';
+
+interface Props {
+  /** Below-the-fold portraits stay lazy. */
+  loading?: 'lazy' | 'eager';
+  /**
+   * full shows the environmental portrait.
+   * waist crops to head and torso where the column is too narrow for the full figure.
+   */
+  crop?: 'full' | 'waist';
+}
+
+const { loading = 'lazy', crop = 'full' } = Astro.props;
 ---
 
-{
-  !headshotIsPlaceholder && (
-    <figure class="headshot">
-      <img src={site.headshot} alt={site.headshotAlt} width="800" height="1000" />
-    </figure>
-  )
-}
+<figure class:list={['headshot', crop === 'waist' && 'headshot--waist']}>
+  <Picture
+    src={photos.dan}
+    formats={['avif', 'webp']}
+    fallbackFormat="webp"
+    widths={[480, 720, 960, 1122]}
+    sizes={crop === 'waist' ? '(min-width: 980px) 340px, 88vw' : '(min-width: 980px) 420px, 92vw'}
+    alt={site.headshotAlt}
+    loading={loading}
+  />
+</figure>

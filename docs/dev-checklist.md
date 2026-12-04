@@ -15,8 +15,7 @@ Do not invent reviews, statistics, credentials, listings, biography facts, rates
 
 ### Identity and compliance
 
-- Professional headshot. Put the file in `public/images/` and set `headshot` and `headshotAlt` in `src/data/site.ts`. The portrait stays hidden until that path is a real photo.
-- Lifestyle photographs of Dan, if he wants them on the site. Do not use a stock portrait.
+- More photographs of Dan, if he wants them besides the approved portrait in `src/assets/photos/dan-shelhamer.png`. That portrait is on the homepage introduction, About, and Contact, and it is the default share image.
 - Longer biography in his own words (`longBio`). The public About page currently uses only the introduction from the website brief. It does not state years licensed, sales counts, or awards.
 - Arizona real estate license number (`licenseNumber`). It is omitted until then. Do not print “to be added.”
 - Done Deal Realty office street, city, and ZIP (`brokerageStreet`, `brokerageCity`, `brokeragePostalCode`). Omitted until then.

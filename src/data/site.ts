@@ -64,9 +64,8 @@ export const site = {
   // TODO: principal buyer disclosure — the exact wording your brokerage requires when you buy directly, as a principal, rather than representing the seller.
   principalBuyerDisclosure: '',
 
-  // TODO: headshot — a real photograph of Dan. Leave blank until then. The public site hides the portrait.
-  headshot: '',
-  headshotAlt: '',
+  // Approved portrait: src/assets/photos/dan-shelhamer.png
+  headshotAlt: 'Dan Shelhamer, Arizona Realtor',
 
   // Public introduction approved in the website brief. Not a stand-in.
   shortBioIsStarter: false,
@@ -105,9 +104,8 @@ export const cities: City[] = [
   { name: 'Goodyear', slug: 'goodyear', region: 'West Valley' },
 ];
 
-/** Portrait stays hidden until this is a real photo path. */
-export const headshotIsPlaceholder =
-  !site.headshot.trim() || site.headshot.toLowerCase().includes('placeholder');
+/** The approved portrait is in the image pipeline. */
+export const headshotIsPlaceholder = false;
 
 /** Homepage and About introduction. No years, sales counts, or awards. */
 export const introParagraphs = [

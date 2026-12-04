@@ -467,16 +467,40 @@ body.nav-open .nav-toggle__icon::after {
 
 .headshot {
   margin: 0;
-  max-width: 280px;
-  background: var(--obsidian);
-  padding: 0.55rem;
+  max-width: 420px;
+  overflow: hidden;
+}
+
+.headshot picture {
+  display: block;
 }
 
 .headshot img {
+  display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: center 42%;
   background: var(--stone-soft);
+}
+
+/* A narrow column cannot hold the full figure. Zoom to the face and torso. */
+.headshot--waist {
+  width: min(100%, 340px);
+  aspect-ratio: 4 / 5;
+}
+
+.headshot--waist picture,
+.headshot--waist img {
+  width: 100%;
+  height: 100%;
+}
+
+.headshot--waist img {
+  object-position: center 14%;
+  transform: scale(1.7);
+  transform-origin: center 12%;
 }
 
 .headshot figcaption {

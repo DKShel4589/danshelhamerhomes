@@ -1,4 +1,5 @@
 import attainable from '../assets/photos/attainable.jpg';
+import dan from '../assets/photos/dan-shelhamer.png';
 import hero from '../assets/photos/hero.jpg';
 import interior from '../assets/photos/interior.jpg';
 import kitchen from '../assets/photos/kitchen.jpg';
@@ -7,6 +8,7 @@ import stucco from '../assets/photos/stucco.jpg';
 
 export const photos = {
   hero,
+  dan,
   stucco,
   attainable,
   interior,

@@ -1,7 +1,7 @@
-import { cities, filled, headshotIsPlaceholder, site } from './site';
+import { cities, filled, site } from './site';
 
 /** RealEstateAgent + LocalBusiness. Blank fields are omitted, never filled with a stand-in. */
-export function agentJsonLd(): Record<string, unknown> {
+export function agentJsonLd(imageUrl?: string): Record<string, unknown> {
   const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': ['RealEstateAgent', 'LocalBusiness'],
@@ -23,7 +23,7 @@ export function agentJsonLd(): Record<string, unknown> {
 
   if (filled(site.phone)) data.telephone = site.phone.trim();
   if (filled(site.email)) data.email = site.email.trim();
-  if (!headshotIsPlaceholder) data.image = new URL(site.headshot, site.url).href;
+  if (imageUrl) data.image = imageUrl;
 
   if (filled(site.licenseNumber)) {
     data.identifier = {

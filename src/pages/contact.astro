@@ -1,5 +1,6 @@
 ---
 import ContactForm from '../components/ContactForm.astro';
+import Headshot from '../components/Headshot.astro';
 import PageHero from '../components/PageHero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { brokerageAddressLine, filled, phoneHref, scheduleHref, site } from '../data/site';
@@ -20,7 +21,8 @@ const addressComplete = filled(site.brokerageStreet) && filled(site.brokerageCit
   <section class="section">
     <div class="wrap split">
       <div>
-        <ul class="footer-links" style="color: inherit;">
+        <Headshot crop="waist" />
+        <ul class="footer-links" style="color: inherit; margin-top: 1.25rem;">
           {filled(site.phone) && <li><span class="eyebrow">Phone</span><br /><strong><a href={phoneHref(site.phone)}>{site.phone}</a></strong></li>}
           {filled(site.email) && <li><span class="eyebrow">Email</span><br /><strong><a href={`mailto:${site.email}`}>{site.email}</a></strong></li>}
           {addressComplete && <li><span class="eyebrow">Office</span><br /><strong>{address}</strong></li>}
