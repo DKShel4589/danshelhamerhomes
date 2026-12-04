@@ -8,11 +8,11 @@ interface Props {
 const { review } = Astro.props;
 ---
 
-<blockquote class="review-card">
+<article class="review-card">
   {review.placeholder && <p class="badge">Placeholder</p>}
-  <p class="review-card__quote">{review.quote}</p>
-  <footer class="review-card__by">
-    <span class="review-card__name">{review.name}</span>
-    <span class="review-card__detail">{review.detail}</span>
+  <p class="review-quote">{review.quote}</p>
+  <footer>
+    <span>{review.name}</span>
+    <span>{review.detail}</span>
   </footer>
-</blockquote>
+</article>

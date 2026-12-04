@@ -1,103 +1,56 @@
 ---
 import { Image } from 'astro:assets';
 import BuyerForm from '../components/BuyerForm.astro';
+import FinalCta from '../components/FinalCta.astro';
 import PageHero from '../components/PageHero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { photos } from '../data/photos';
 
 const steps = [
-  {
-    title: 'A first conversation',
-    text: 'Dan asks about timing, the cities you want, and what the home needs to do for you. That conversation is the brief for everything after it.',
-  },
-  {
-    title: 'Money, with a lender you choose',
-    text: 'Dan can talk through the sequence of getting ready to write an offer. He is not a lender. You choose who to speak with about a loan, or you can tell him you plan to pay cash.',
-  },
-  {
-    title: 'The search',
-    text: 'This website does not have a live MLS or IDX search. Until that exists, Dan sends homes that match what you described.',
-  },
-  {
-    title: 'Tours',
-    text: 'You see the homes you want to walk, and you keep a list of what held up in person and what did not.',
-  },
-  {
-    title: 'Offer and negotiation',
-    text: 'When you want to write, Dan prepares the offer with you and negotiates the terms. Nothing on this page promises that an offer will be accepted.',
-  },
-  {
-    title: 'Inspection through closing',
-    text: 'Inspection, title, and closing follow the contract. Dan stays in that process with you. Dates depend on the contract, not on a slogan.',
-  },
+  ['A first conversation', 'I ask about timing, cities, and what the house has to do. That conversation is the brief.'],
+  ['Money, with a lender you choose', 'I am not a lender. You choose who to talk with about a loan, or you tell me you are paying cash.'],
+  ['The search', 'This site does not search the MLS yet. Until it does, I send homes that match what you described.'],
+  ['Tours', 'We walk the ones worth your time and keep a short note on what held up.'],
+  ['Offer', 'When you want to write, we prepare it together. An offer is not an acceptance.'],
+  ['Through closing', 'Inspection, title, and dates follow the contract. I stay in that process with you.'],
 ];
 ---
 
 <BaseLayout
   title="Buy a Home | Dan Shelhamer"
-  description="A buyer guide from Dan Shelhamer, plus a form for your cities, timing, and must-haves. On-site home search is not live yet."
+  description="Buy a home in the Phoenix metro with a clear brief. Tell Dan Shelhamer what you need. On-site search is not live yet."
 >
   <PageHero
     kicker="Buy"
-    title="Buy with a clear brief."
-    lede="Tell Dan the cities, the timing, and what you will not compromise on. He works the Phoenix metro and East Valley with Swift Home Team."
+    title="Buy with confidence."
+    lede="I will help you make the next move with a plan, whether this is your first house or your next one."
   />
-
   <section class="section">
-    <div class="wrap split split--top">
-      <div>
-        <p class="kicker">Guide</p>
-        <h2 style="font-size: clamp(2.05rem, 4vw, 3.1rem); margin: 0.4rem 0 1rem;">How a purchase usually moves</h2>
-        <p style="margin-top: 0; color: var(--muted);">
-          This is the sequence Dan walks through with buyers. It is not a promise about price, speed, or which house you will get.
-        </p>
+    <div class="wrap split">
+      <div class="prose">
+        <p>The goal of this page is simple: I learn what you need, and you know what happens next. Nothing here promises a price or a closing date.</p>
       </div>
       <figure class="frame">
-        <Image
-          src={photos.suburban}
-          alt="A house exterior used as a stand-in photo, not a listing."
-          widths={[640, 1000]}
-          sizes="(min-width: 860px) 42vw, 100vw"
-          loading="lazy"
-          format="webp"
-          quality={70}
-        />
+        <Image src={photos.everyday} alt="An everyday house used as a stand-in photo, not a listing." widths={[700, 1100]} sizes="(min-width: 980px) 42vw, 100vw" loading="lazy" format="webp" quality={70} />
         <figcaption class="photo-note">Stand-in photo, not a listing.</figcaption>
       </figure>
     </div>
-    <div class="wrap" style="margin-top: 1.5rem;">
-      <ol class="steps">
-        {
-          steps.map((step, index) => (
-            <li>
-              <span class="steps__num">{String(index + 1).padStart(2, '0')}</span>
-              <div>
-                <h3>{step.title}</h3>
-                <p style="margin: 0; color: var(--muted);">{step.text}</p>
-              </div>
-            </li>
-          ))
-        }
+    <div class="wrap" style="margin-top: 2rem;">
+      <ol class="benefit-grid" style="list-style: none; padding: 0;">
+        {steps.map(([title, text], index) => (
+          <li class="benefit">
+            <p class="eyebrow">{String(index + 1).padStart(2, '0')}</p>
+            <h2 style="font-size: 1.7rem;">{title}</h2>
+            <p>{text}</p>
+          </li>
+        ))}
       </ol>
     </div>
   </section>
-
   <section class="section" style="padding-top: 0;">
-    <div class="wrap">
-      <aside class="soon-panel">
-        <p class="kicker">Search</p>
-        <h2>Search homes coming soon</h2>
-        <p>
-          There is no live MLS or IDX search in this version of the site. Contact Dan with what you need and he will send homes that fit.
-        </p>
-        <a class="btn btn--navy" href="#buyer-form">Tell Dan what you need</a>
-      </aside>
-    </div>
-  </section>
-
-  <section class="section" style="padding-top: 0;">
-    <div class="wrap" style="max-width: 820px;">
+    <div class="wrap-narrow">
       <BuyerForm />
     </div>
   </section>
+  <FinalCta title="Ready to look?" text="Send the criteria, or schedule a conversation and we will build the brief together." />
 </BaseLayout>

@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
-import CtaBand from '../../components/CtaBand.astro';
+import FinalCta from '../../components/FinalCta.astro';
 import PageHero from '../../components/PageHero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { cities } from '../../data/site';
@@ -24,11 +24,10 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const photo = communityPhoto(entry.data.order);
 const others = cities.filter((city) => city.slug !== entry.id);
-
 const pageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
-  name: `${entry.data.title} community guide`,
+  name: `${entry.data.title}, Arizona`,
   description: entry.data.description,
   url: `https://danshelhamerhomes.com/communities/${entry.id}/`,
   about: {
@@ -40,22 +39,21 @@ const pageSchema = {
 ---
 
 <BaseLayout
-  title={`${entry.data.title}, Arizona | Community Guide | Dan Shelhamer`}
+  title={`${entry.data.title}, Arizona | Dan Shelhamer`}
   description={entry.data.description}
   extraSchema={pageSchema}
 >
   <PageHero
     kicker={entry.data.title}
     title={entry.data.title}
-    lede={`${entry.data.region}. A community page for people buying, selling, or investing with Dan Shelhamer.`}
+    lede={`${entry.data.region}. A page for people buying, selling, or investing here with me.`}
     parent={{ href: '/communities/', label: 'Communities' }}
   />
-
   <section class="section">
-    <div class="wrap prose">
+    <div class="wrap prose" style="max-width: 800px;">
       {
         entry.data.placeholder && (
-          <aside class="editor-note" role="note">
+          <aside class="note" role="note">
             <strong>Placeholder guide.</strong> This page is not written yet. It is not a market report, and it does not list neighborhoods, prices, or schools.
           </aside>
         )
@@ -65,7 +63,7 @@ const pageSchema = {
           src={photo}
           alt={`Stand-in photo of a house. Not a listing and not a photograph of ${entry.data.title}.`}
           widths={[800, 1400]}
-          sizes="(min-width: 1120px) 1072px, 100vw"
+          sizes="(min-width: 800px) 800px, 100vw"
           loading="lazy"
           format="webp"
           quality={70}
@@ -74,14 +72,12 @@ const pageSchema = {
       </figure>
       <Content />
       <h2>Other cities</h2>
-      <ul class="city-links">
-        {others.map((city) => <li><a href={`/communities/${city.slug}/`}>{city.name}</a></li>)}
+      <ul class="checks" style="list-style: none; padding: 0;">
+        {others.map((city) => (
+          <li><a class="text-link" href={`/communities/${city.slug}/`}>{city.name}</a></li>
+        ))}
       </ul>
     </div>
   </section>
-
-  <CtaBand
-    title={`Talk with Dan about ${entry.data.title}.`}
-    text="Buying, selling, or a cash conversation can start with a note. He serves this city with Swift Home Team."
-  />
+  <FinalCta title={`Talk with me about ${entry.data.title}.`} text="Buying, selling, or a cash conversation can start with a note." />
 </BaseLayout>

@@ -14,6 +14,7 @@ export function agentJsonLd(): Record<string, unknown> {
     url: site.url,
     image: new URL(site.headshot, site.url).href,
     description: site.shortBio,
+    slogan: site.tagline,
     telephone: orTodo(site.phone),
     email: orTodo(site.email),
     identifier: {
@@ -32,18 +33,11 @@ export function agentJsonLd(): Record<string, unknown> {
     areaServed: cities.map((city) => ({
       '@type': 'City',
       name: city.name,
-      containedInPlace: {
-        '@type': 'State',
-        name: 'Arizona',
-      },
+      containedInPlace: { '@type': 'State', name: 'Arizona' },
     })),
     worksFor: {
       '@type': 'Organization',
       name: site.brokerage,
-    },
-    memberOf: {
-      '@type': 'Organization',
-      name: site.team,
     },
   };
 }

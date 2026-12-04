@@ -1,0 +1,27 @@
+---
+import { scheduleHref } from '../data/site';
+
+interface Props {
+  title?: string;
+  text?: string;
+  label?: string;
+  href?: string;
+}
+
+const {
+  title = "Let's Make Your Next Move Count.",
+  text = "Whatever your real estate goals may be, let's explore your options and find the right strategy for you.",
+  label = 'Schedule a Conversation',
+  href = scheduleHref(),
+} = Astro.props;
+---
+
+<section class="cta-final">
+  <div class="wrap">
+    <h2>{title}</h2>
+    <p>{text}</p>
+    <div class="button-row">
+      <a class="btn btn-on-dark" href={href}>{label}</a>
+    </div>
+  </div>
+</section>

@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
-import CtaBand from '../../components/CtaBand.astro';
+import FinalCta from '../../components/FinalCta.astro';
 import PageHero from '../../components/PageHero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate, readingMinutes } from '../../lib/format';
@@ -22,7 +22,6 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 const minutes = readingMinutes(post.body);
 const published = post.data.pubDate.toISOString();
-
 const articleSchema = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
@@ -30,17 +29,8 @@ const articleSchema = {
   description: post.data.description,
   datePublished: published,
   dateModified: published,
-  author: {
-    '@type': 'Person',
-    name: post.data.author,
-    url: 'https://danshelhamerhomes.com/about/',
-  },
-  publisher: {
-    '@type': 'Organization',
-    name: 'Dan Shelhamer',
-    url: 'https://danshelhamerhomes.com/',
-  },
-  mainEntityOfPage: `https://danshelhamerhomes.com/blog/${post.id}/`,
+  author: { '@type': 'Person', name: post.data.author, url: 'https://danshelhamerhomes.com/about/' },
+  mainEntityOfPage: `https://danshelhamerhomes.com/market-insights/${post.id}/`,
 };
 ---
 
@@ -52,28 +42,22 @@ const articleSchema = {
   extraSchema={articleSchema}
 >
   <PageHero
-    kicker={post.data.draft ? 'Draft' : 'Blog'}
+    kicker={post.data.draft ? 'Draft' : 'Insight'}
     title={post.data.title}
     lede={`${formatDate(post.data.pubDate)} · ${minutes} min read · ${post.data.author}`}
-    wide={true}
-    parent={{ href: '/blog/', label: 'Blog' }}
+    parent={{ href: '/market-insights/', label: 'Market insights' }}
   />
-
   <section class="section">
-    <div class="wrap prose" style="max-width: 760px;">
+    <div class="wrap prose" style="max-width: 740px;">
       {
         post.data.draft && (
           <aside class="draft-banner" role="note">
-            <strong>Draft.</strong> This starter post is an outline for Dan to edit, not a finished article.
+            <strong>Draft.</strong> This is an outline for me to edit, not a finished article.
           </aside>
         )
       }
       <Content />
     </div>
   </section>
-
-  <CtaBand
-    title="Want to talk it through?"
-    text="Buying, selling, and cash questions can go straight to Dan. The posts are general notes, not a quote for your home."
-  />
+  <FinalCta title="Want to talk it through?" text="These notes are general. They are not a quote for your home." />
 </BaseLayout>

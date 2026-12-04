@@ -8,7 +8,7 @@ author: Dan Shelhamer
 
 This is a starter draft for Dan to edit. It is a general outline, not a finished article, and it does not quote prices or a number of days on the market for the Phoenix metro.
 
-Selling a house is a sequence of decisions. The order below is the one Dan walks through with sellers at Swift Home Team. Your house, your timing, and the contract change the details.
+Selling a house is a sequence of decisions. The order below is the one Dan walks through with sellers . Your house, your timing, and the contract change the details.
 
 ## Start with a conversation
 

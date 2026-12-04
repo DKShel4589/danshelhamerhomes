@@ -12,6 +12,17 @@
   status = 301
   force = true
 
+# Market Insights used to live at /blog.
+[[redirects]]
+  from = "/blog"
+  to = "/market-insights/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/market-insights/:splat"
+  status = 301
+
 [[headers]]
   for = "/*"
   [headers.values]

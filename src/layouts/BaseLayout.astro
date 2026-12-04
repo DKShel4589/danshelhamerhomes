@@ -1,18 +1,21 @@
 ---
-import '@fontsource-variable/fraunces/wght.css';
-import '@fontsource-variable/fraunces/wght-italic.css';
-import '@fontsource-variable/outfit/wght.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '@fontsource/cormorant-garamond/600.css';
+import '@fontsource/cormorant-garamond/500-italic.css';
+import '@fontsource/manrope/400.css';
+import '@fontsource/manrope/500.css';
+import '@fontsource/manrope/600.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import hero from '../assets/photos/hero.jpg';
 import { agentJsonLd } from '../data/schema';
 import { site } from '../data/site';
+import { analyticsEnabled } from '../lib/analytics';
 
 interface Props {
   title: string;
   description: string;
-  overlay?: boolean;
   noindex?: boolean;
   ogType?: 'website' | 'article';
   extraSchema?: Record<string, unknown> | null;
@@ -21,7 +24,6 @@ interface Props {
 const {
   title,
   description,
-  overlay = false,
   noindex = false,
   ogType = 'website',
   extraSchema = null,
@@ -44,28 +46,30 @@ const extraJson = extraSchema ? JSON.stringify(extraSchema).replace(/</g, '\\u00
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
-    <meta name="theme-color" content="#0B1F3A" />
+    <meta name="theme-color" content="#202321" />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
     <link rel="canonical" href={canonical.href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta property="og:site_name" content="Dan Shelhamer Homes" />
+    <meta property="og:site_name" content="Dan Shelhamer" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonical.href} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:image" content={image} />
-    <meta property="og:image:alt" content="Modern house exterior at dusk, used as a stand-in photo and not a listing." />
+    <meta property="og:image:alt" content="Desert contemporary house used as a stand-in photo, not a listing." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
     <script type="application/ld+json" set:html={schemaJson} />
     {extraJson && <script type="application/ld+json" set:html={extraJson} />}
+    <!-- Analytics: see src/lib/analytics.ts. No provider is loaded while the id is empty. -->
+    {analyticsEnabled() && <meta name="analytics-configured" content="true" />}
   </head>
-  <body class:list={{ 'has-overlay-header': overlay }}>
+  <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Header overlay={overlay} />
+    <Header />
     <main id="main">
       <slot />
     </main>

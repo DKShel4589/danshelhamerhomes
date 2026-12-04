@@ -1,5 +1,13 @@
 ---
-import { brokerageAddressLine, cities, filled, headshotIsPlaceholder, nav, phoneHref, site } from '../data/site';
+import {
+  brokerageAddressLine,
+  cities,
+  filled,
+  headshotIsPlaceholder,
+  nav,
+  phoneHref,
+  site,
+} from '../data/site';
 
 const address = brokerageAddressLine();
 const addressComplete =
@@ -11,9 +19,11 @@ const gaps = [
   !filled(site.email) && 'email',
   !filled(site.licenseNumber) && 'license number',
   !addressComplete && 'office address',
-  site.shortBioIsStarter && 'personalized introduction',
+  !filled(site.bookingUrl) && 'scheduling link',
+  site.shortBioIsStarter && 'introduction',
   !filled(site.longBio) && 'full biography',
   site.reviews.some((review) => review.placeholder) && 'reviews',
+  !filled(site.principalBuyerDisclosure) && 'principal-buyer disclosure',
 ].filter((item): item is string => Boolean(item));
 const year = new Date().getFullYear();
 ---
@@ -22,21 +32,18 @@ const year = new Date().getFullYear();
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <p class="footer-brand">Dan Shelhamer</p>
-        <p>
-          Realtor and cash home buyer<br />
-          {site.team}<br />
-          {site.brokerage}
-        </p>
-        <p>
-          {addressComplete ? address : 'Office address to be added'}<br />
-          Arizona license: {filled(site.licenseNumber) ? site.licenseNumber : 'to be added'}
+        <img class="footer-logo" src="/brand/wordmark-ivory.svg" alt="Dan Shelhamer, Arizona Real Estate" />
+        <p style="margin-top: 1rem;">
+          {site.tagline}<br />
+          {site.supporting}
         </p>
       </div>
       <div>
         <p class="footer-label">Explore</p>
         <ul class="footer-links">
           {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          <li><a href="/home-valuation/">Home value</a></li>
+          <li><a href="/property-search/">Property search</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </div>
@@ -49,53 +56,40 @@ const year = new Date().getFullYear();
       <div>
         <p class="footer-label">Contact</p>
         <ul class="footer-links">
-          <li>
-            {
-              filled(site.phone) ? (
-                <a href={phoneHref(site.phone)}>{site.phone}</a>
-              ) : (
-                'Phone to be added'
-              )
-            }
-          </li>
-          <li>
-            {
-              filled(site.email) ? (
-                <a href={`mailto:${site.email}`}>{site.email}</a>
-              ) : (
-                'Email to be added'
-              )
-            }
-          </li>
+          <li>{filled(site.phone) ? <a href={phoneHref(site.phone)}>{site.phone}</a> : 'Phone to be added'}</li>
+          <li>{filled(site.email) ? <a href={`mailto:${site.email}`}>{site.email}</a> : 'Email to be added'}</li>
           {social.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+          {!social.length && <li>Social links to be added</li>}
         </ul>
       </div>
     </div>
 
-    {
-      gaps.length > 0 && (
-        <p class="footer-note">Still to add before launch: {gaps.join(', ')}.</p>
-      )
-    }
-
     <div class="eho">
-      <img src="/images/equal-housing.svg" width="64" height="64" alt="Equal Housing Opportunity" />
+      <img src="/images/equal-housing.svg" width="58" height="58" alt="Equal Housing Opportunity" />
       <div>
-        <strong>Equal Housing Opportunity</strong>
+        <strong>Brokerage disclosure</strong>
         <p>
-          We are pledged to the letter and spirit of U.S. policy for the achievement of equal housing
-          opportunity throughout the Nation. We encourage and support an affirmative advertising and
-          marketing program in which there are no barriers to obtaining housing because of race, color,
-          religion, sex, handicap, familial status, or national origin.
+          {site.brokerage}<br />
+          {addressComplete ? address : 'Office address to be added'}<br />
+          Arizona license: {filled(site.licenseNumber) ? site.licenseNumber : 'to be added'}
+        </p>
+        <p>
+          Equal Housing Opportunity. We are pledged to the letter and spirit of U.S. policy for the
+          achievement of equal housing opportunity throughout the Nation. We encourage and support an
+          affirmative advertising and marketing program in which there are no barriers to obtaining housing
+          because of race, color, religion, sex, handicap, familial status, or national origin.
         </p>
       </div>
     </div>
 
+    {gaps.length > 0 && <p class="footer-note">Still to add before launch: {gaps.join(', ')}.</p>}
+
     <div class="legal-bar">
-      <p>© {year} {site.name}. {site.brokerage}.</p>
+      <p>© {year} {site.name}.</p>
       <p class="legal-links">
         <a href="/privacy/">Privacy</a>
         <a href="/terms/">Terms</a>
+        <a href="/reviews/">Reviews</a>
       </p>
     </div>
   </div>

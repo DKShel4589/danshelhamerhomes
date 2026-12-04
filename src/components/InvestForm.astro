@@ -1,0 +1,47 @@
+---
+import ConsentField from './ConsentField.astro';
+import NetlifyForm from './NetlifyForm.astro';
+import { cities } from '../data/site';
+---
+
+<div class="form-card" id="invest-form">
+  <p class="eyebrow">Investment inquiry</p>
+  <h2 id="invest-heading">Tell me what you are looking for</h2>
+  <p class="form-intro">There is no live deal feed. If you want a note when I have something that fits, say so here.</p>
+  <NetlifyForm name="investment-inquiry" labelledBy="invest-heading">
+    <div class="field-grid">
+      <div class="field">
+        <label for="inv-name">Name</label>
+        <input id="inv-name" name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="inv-email">Email</label>
+        <input id="inv-email" name="email" type="email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="inv-phone">Phone</label>
+        <input id="inv-phone" name="phone" type="tel" autocomplete="tel" />
+      </div>
+    </div>
+    <fieldset class="field">
+      <legend>Areas</legend>
+      <div class="checks">
+        {cities.map((city) => (
+          <label class="check">
+            <input type="checkbox" name="areas" value={city.name} />
+            <span>{city.name}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="inv-notes">What a good fit looks like</label>
+      <textarea id="inv-notes" name="notes"></textarea>
+    </div>
+    <ConsentField id="inv-consent" />
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Send the inquiry</button>
+    </div>
+    <p class="form-help">I write these notes myself. This is not an offer to sell you a specific property.</p>
+  </NetlifyForm>
+</div>

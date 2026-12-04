@@ -8,7 +8,7 @@ placeholder: true
 
 This page is a placeholder for Dan to replace. It is not a market report, and it does not list neighborhoods, prices, or schools.
 
-Scottsdale is in the Phoenix metro, and it is one of the cities Dan Shelhamer serves. He works with Swift Home Team at Done Deal Realty.
+Scottsdale is in the Phoenix metro, and it is one of the cities I serve. I work there.
 
 ## For Dan to write
 

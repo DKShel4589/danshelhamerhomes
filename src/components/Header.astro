@@ -1,11 +1,6 @@
 ---
 import { nav } from '../data/site';
 
-interface Props {
-  overlay?: boolean;
-}
-
-const { overlay = false } = Astro.props;
 const current = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 
 function active(href: string) {
@@ -13,11 +8,11 @@ function active(href: string) {
 }
 ---
 
-<header class:list={['site-header', overlay && 'site-header--overlay']}>
+<header class="site-header">
   <div class="wrap header-bar">
-    <a class="logo" href="/" aria-current={current === '/' ? 'page' : undefined}>
-      <span class="logo__name">Dan Shelhamer</span>
-      <span class="logo__mark"><span class="logo__rule" aria-hidden="true"></span>Homes</span>
+    <a class="logo" href="/" aria-label="Dan Shelhamer, home">
+      <img class="logo-mark" src="/brand/monogram-mark.svg" alt="" width="48" height="44" />
+      <img class="logo-full" src="/brand/wordmark-obsidian.svg" alt="Dan Shelhamer, Arizona Real Estate" />
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="sr-only" data-menu-label>Menu</span>
@@ -31,13 +26,12 @@ function active(href: string) {
           </a>
         ))
       }
-      <a class="btn btn--gold" href="/contact/" aria-current={active('/contact/') ? 'page' : undefined}>Contact</a>
+      <a class="btn btn-primary" href="/contact/" aria-current={active('/contact/') ? 'page' : undefined}>Let's Talk</a>
     </nav>
   </div>
 </header>
 
 <script>
-  const header = document.querySelector('.site-header');
   const toggle = document.querySelector('.nav-toggle');
   const navEl = document.querySelector('#site-nav');
   const label = toggle?.querySelector('[data-menu-label]');
@@ -59,10 +53,4 @@ function active(href: string) {
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') setOpen(false);
   });
-
-  if (header?.classList.contains('site-header--overlay')) {
-    const onScroll = () => header.classList.toggle('is-stuck', window.scrollY > 24);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
 </script>

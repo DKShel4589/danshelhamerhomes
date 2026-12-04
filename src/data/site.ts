@@ -2,21 +2,22 @@
  * SITE CONTENT — Dan, edit this file.
  *
  * Search for "TODO". Each one is something only you know.
- * The public site hides empty phone, email, license, and address fields
- * and says "to be added" until you fill them in. Schema uses the word TODO
- * for anything still blank.
+ * Blank phone, email, license, address, booking link, and disclosure
+ * fields stay off the page until you fill them in. Schema uses the
+ * literal placeholder TODO for anything still blank.
  *
  * Also edit:
  * - Community guides: src/content/communities/*.md
- * - Blog posts: src/content/blog/*.md
+ * - Market insights: src/content/blog/*.md
  * - Privacy and terms: src/pages/privacy.astro and src/pages/terms.astro
+ * - Brand rules: docs/brand-guide.md
  */
 
 export type Review = {
   quote: string;
   name: string;
   detail: string;
-  /** Keep true until this is a real client review. The site badges every true item as a placeholder. */
+  /** Keep true until this is a real client review. */
   placeholder: boolean;
 };
 
@@ -33,16 +34,18 @@ export type City = {
 
 export const site = {
   name: 'Dan Shelhamer',
-  role: 'Realtor & Cash Home Buyer',
-  team: 'Swift Home Team',
+  descriptor: 'Arizona Real Estate',
+  tagline: 'A Better Perspective on Real Estate.',
+  supporting: 'Local Expertise. Strategic Thinking. Real Results.',
+  positioning: "A Realtor's Expertise. An Investor's Perspective.",
+  promise: 'Helping people make smarter real estate decisions.',
   brokerage: 'Done Deal Realty',
   url: 'https://danshelhamerhomes.com',
   state: 'Arizona',
-  regionLabel: 'Phoenix metro & East Valley',
 
   // TODO: phone — the number you want clients to call and text.
   phone: '',
-  // TODO: email — the address you want on the site. Also use it for Netlify form notifications.
+  // TODO: email — the address for the site and for Netlify form notifications.
   email: '',
   // TODO: license number — your Arizona real estate license number.
   licenseNumber: '',
@@ -52,24 +55,27 @@ export const site = {
   brokerageCity: '',
   // TODO: brokerage ZIP — office ZIP code.
   brokeragePostalCode: '',
+  // TODO: booking URL — your scheduling link. Schedule buttons use the contact page until this is a real URL.
+  bookingUrl: '',
+  // TODO: principal buyer disclosure — the exact wording your brokerage requires when you buy directly, as a principal, rather than representing the seller.
+  principalBuyerDisclosure: '',
 
   // TODO: headshot — replace public/images/headshot-placeholder.svg with your photo
-  // and put the new public path here, for example "/images/dan-shelhamer.jpg".
-  // The placeholder label stays while this path contains the word "placeholder".
+  // and set this path, for example "/images/dan-shelhamer.jpg".
+  // The placeholder label stays while the path contains "placeholder".
   headshot: '/images/headshot-placeholder.svg',
-  headshotAlt: 'Placeholder for Dan Shelhamer’s headshot. Not a photograph.',
+  headshotAlt: 'Placeholder for Dan Shelhamer’s headshot. Not a photograph of him.',
 
-  // TODO: short bio — replace the starter sentence with your own words, then set shortBioIsStarter to false.
+  // TODO: short bio — replace this starter with your own words, then set shortBioIsStarter to false.
   shortBioIsStarter: true,
   shortBio:
-    'Dan Shelhamer is a Realtor and cash home buyer with Swift Home Team at Done Deal Realty. He works with people buying, selling, and investing in homes across the Phoenix metro and East Valley.',
+    'I’m Dan Shelhamer. I help people across the Phoenix metro buy, sell, and invest with a clearer strategy. This introduction is a starter until I replace it with my own story.',
 
-  // TODO: long bio — your About page story, in your own words. Leave this empty until you write it.
-  // Blank lines become paragraphs. Do not add years, sales counts, or awards unless you want them published.
+  // TODO: long bio — your About page, in your own words. Blank lines become paragraphs.
+  // Leave this empty until you write it. Do not add years, sales counts, or awards unless you want them published.
   longBio: '',
 
-  // TODO: reviews — replace each card with a real client’s words and name, then set placeholder to false.
-  // Leave placeholder true for any card that is not a real review. The site will keep the Placeholder badge.
+  // TODO: reviews — replace each card with a real client’s words, then set placeholder to false.
   reviews: [
     {
       quote: 'Your review here',
@@ -91,7 +97,7 @@ export const site = {
     },
   ] as Review[],
 
-  // TODO: social links — paste a full URL or leave href as an empty string to hide the link.
+  // TODO: social links — paste a full URL, or leave href empty to hide the link.
   social: [
     { label: 'Instagram', href: '' },
     { label: 'Facebook', href: '' },
@@ -100,17 +106,16 @@ export const site = {
   ] as SocialLink[],
 };
 
-/**
- * Cities Dan serves. Slugs must match filenames in src/content/communities/.
- * Surprise and Goodyear are labeled West Valley because they sit west of Phoenix.
- * The East Valley label follows the cities Dan grouped that way.
- */
+/** Slugs must match filenames in src/content/communities/. */
 export const cities: City[] = [
-  { name: 'Mesa', slug: 'mesa', region: 'East Valley' },
+  { name: 'Scottsdale', slug: 'scottsdale', region: 'Phoenix metro' },
   { name: 'Gilbert', slug: 'gilbert', region: 'East Valley' },
   { name: 'Chandler', slug: 'chandler', region: 'East Valley' },
+  { name: 'Mesa', slug: 'mesa', region: 'East Valley' },
   { name: 'Queen Creek', slug: 'queen-creek', region: 'East Valley' },
-  { name: 'Scottsdale', slug: 'scottsdale', region: 'Phoenix metro' },
+  { name: 'Phoenix', slug: 'phoenix', region: 'Phoenix metro' },
+  { name: 'Paradise Valley', slug: 'paradise-valley', region: 'Phoenix metro' },
+  { name: 'Tempe', slug: 'tempe', region: 'East Valley' },
   { name: 'Apache Junction', slug: 'apache-junction', region: 'East Valley' },
   { name: 'San Tan Valley', slug: 'san-tan-valley', region: 'East Valley' },
   { name: 'Surprise', slug: 'surprise', region: 'West Valley' },
@@ -119,7 +124,6 @@ export const cities: City[] = [
 
 export const headshotIsPlaceholder = site.headshot.toLowerCase().includes('placeholder');
 
-/** True when a config string is ready to show. Blank values and anything starting with TODO stay off the page. */
 export function filled(value: string | undefined | null): boolean {
   if (!value) return false;
   const trimmed = value.trim();
@@ -131,17 +135,59 @@ export function phoneHref(phone: string): string {
 }
 
 export function brokerageAddressLine(): string {
-  return [site.brokerageStreet, site.brokerageCity, site.brokeragePostalCode]
-    .filter((part) => filled(part))
-    .join(', ');
+  return [site.brokerageStreet, site.brokerageCity, site.brokeragePostalCode].filter((part) => filled(part)).join(', ');
+}
+
+/** Schedule buttons go to the booking link once it exists, and to the contact page until then. */
+export function scheduleHref(): string {
+  return filled(site.bookingUrl) ? site.bookingUrl : '/contact/';
 }
 
 export const nav = [
+  { href: '/about/', label: 'About' },
   { href: '/buy/', label: 'Buy' },
   { href: '/sell/', label: 'Sell' },
+  { href: '/cash-offer/', label: 'Cash Offer' },
   { href: '/invest/', label: 'Invest' },
   { href: '/communities/', label: 'Communities' },
-  { href: '/reviews/', label: 'Reviews' },
-  { href: '/blog/', label: 'Blog' },
-  { href: '/about/', label: 'About' },
+  { href: '/market-insights/', label: 'Market Insights' },
+] as const;
+
+export const benefits = [
+  {
+    title: 'Local Arizona knowledge',
+    text: 'I work the Valley in person, from a first home in Mesa to a house in Paradise Valley. The advice starts with the street, not a national average.',
+  },
+  {
+    title: 'An investor’s read',
+    text: 'I look at a house as a place to live and as a financial decision. That second look changes which offer is actually smart.',
+  },
+  {
+    title: 'Negotiation with a plan',
+    text: 'We decide what matters, what you can give, and when to walk, before the other side sets the pace.',
+  },
+  {
+    title: 'A plan that fits you',
+    text: 'Timing, budget, and how you want the process to feel come first. The paperwork follows that, not the other way around.',
+  },
+  {
+    title: 'More than one path',
+    text: 'If a standard listing is a poor fit, we look at another structure. Creative does not mean careless.',
+  },
+  {
+    title: 'List it, or sell direct',
+    text: 'You can list with me, or ask what a direct cash sale would look like. I will compare the two with you before you choose.',
+  },
+  {
+    title: 'Assumable mortgages',
+    text: 'When a loan might transfer, I will tell you what to ask the lender and what still has to be verified. I will not guess a rate.',
+  },
+  {
+    title: 'New construction',
+    text: 'I can read a builder contract with you, including incentives the builder is actually offering on that community. The number comes from the paperwork, not from me.',
+  },
+  {
+    title: 'Decisions from the numbers',
+    text: 'Price, payment, and risk start with the data we can check. Then we talk about what the data does not show.',
+  },
 ] as const;

@@ -3,22 +3,16 @@ import PageHero from '../components/PageHero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout
-  title="Message Received | Dan Shelhamer"
-  description="Your note to Dan Shelhamer was received."
-  noindex={true}
->
+<BaseLayout title="Message received | Dan Shelhamer" description="Your note to Dan Shelhamer was received." noindex={true}>
   <PageHero
     kicker="Thank you"
-    title="Dan has your note."
-    lede="He will follow up by phone call, text, or email using the details you submitted."
+    title="I have your note."
+    lede="I will follow up by phone, text, or email using the details you sent."
   />
   <section class="section">
-    <div class="wrap prose" style="max-width: 720px;">
-      <p>
-        If you asked what a home is worth, that follow-up is a personal market analysis from Dan, not an automated estimate. If you asked about a cash offer, nothing is promised until he has looked at the property and talked with you.
-      </p>
-      <p><a class="btn btn--navy" href="/">Back to the home page</a></p>
+    <div class="wrap prose" style="max-width: 680px;">
+      <p>If you asked what a home is worth, that follow-up is a personal analysis from me, not an automated estimate. If you asked about a cash offer, nothing is promised until I have looked at the property and we have talked.</p>
+      <p><a class="btn btn-primary" href="/">Back home</a></p>
     </div>
   </section>
 </BaseLayout>

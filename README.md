@@ -1,31 +1,32 @@
-# Dan Shelhamer Homes
+# Dan Shelhamer
 
-Personal site for Dan Shelhamer, Realtor and cash home buyer with Swift Home Team at Done Deal Realty. It is a static [Astro](https://astro.build) site meant to be deployed on Netlify at [danshelhamerhomes.com](https://danshelhamerhomes.com), with DNS on Cloudflare.
+Personal site for Dan Shelhamer, Arizona real estate. Static [Astro](https://astro.build) site for [danshelhamerhomes.com](https://danshelhamerhomes.com), deployed on Netlify, with DNS on Cloudflare.
 
-Version 1 has no live MLS or IDX search. Buyers tell Dan what they need, and he follows up.
+Brand rules, the sitemap, and the homepage copy live in [docs/brand-guide.md](docs/brand-guide.md). A rendered sample of colors, type, logos, buttons, and forms is at `/style-guide/` (not indexed).
 
 ## Before you launch
 
-Almost everything only Dan knows lives in one file: [`src/data/site.ts`](src/data/site.ts). Search that file for `TODO` and replace each one.
+Search [`src/data/site.ts`](src/data/site.ts) for `TODO` and replace each one.
 
-| Still to add | Where |
+| Still to add | Field |
 | --- | --- |
-| Phone | `phone` in `src/data/site.ts` |
-| Email | `email` in `src/data/site.ts` |
-| Arizona real estate license number | `licenseNumber` in `src/data/site.ts` |
-| Done Deal Realty street, city, and ZIP | `brokerageStreet`, `brokerageCity`, `brokeragePostalCode` in `src/data/site.ts` |
-| Headshot | Replace `public/images/headshot-placeholder.svg` and set `headshot` to the new path, for example `/images/dan-shelhamer.jpg`. The “Headshot coming soon” label stays while the path contains the word `placeholder`. |
+| Phone | `phone` |
+| Email | `email` |
+| Arizona real estate license number | `licenseNumber` |
+| Done Deal Realty street, city, and ZIP | `brokerageStreet`, `brokerageCity`, `brokeragePostalCode` |
+| Scheduling link | `bookingUrl` |
+| Principal-buyer disclosure (required when Dan buys directly) | `principalBuyerDisclosure` |
+| Headshot | Replace `public/images/headshot-placeholder.svg` and set `headshot`. The label stays while the path contains `placeholder`. |
 | Short introduction | `shortBio`, then set `shortBioIsStarter` to `false` |
-| Full biography | `longBio` (blank lines become paragraphs) |
-| Reviews | Replace each item in `reviews`. Leave `placeholder: true` until the words and the name are real. The site badges those cards **Placeholder** and shows the quote “Your review here”. |
-| Social profile URLs | `social` hrefs. An empty href stays hidden. |
-| Community guides | `src/content/communities/*.md`. Set `placeholder: false` only after the page is yours. |
-| Blog drafts | `src/content/blog/`. See below. |
-| Privacy policy and terms | `src/pages/privacy.astro` and `src/pages/terms.astro`. Both are templates marked for brokerage review. They are not legal advice. |
+| Full biography | `longBio` |
+| Reviews | `reviews`. Leave `placeholder: true` until the words are real. |
+| Social profile URLs | `social` |
+| Analytics provider and id | `src/lib/analytics.ts` — leave the id empty until the privacy policy names the tool |
+| Community guides | `src/content/communities/*.md` |
+| Market insight drafts | `src/content/blog/*.md` |
+| Privacy and terms | `src/pages/privacy.astro` and `src/pages/terms.astro` |
 
-Blank phone, email, license, and address fields render as “to be added”. The footer lists whatever is still missing. Schema.org markup uses the literal placeholder `TODO` for any of those fields that are still empty. Do not invent a license number, a review, or a sales statistic to fill a gap.
-
-The house photos are Unsplash stand-ins. They are not listings and not photos of a specific city. See [Image credits](#image-credits).
+The footer lists whatever is still missing. Do not invent a license number, a review, a sales count, or an award to fill a gap.
 
 ## Run locally
 
@@ -40,100 +41,109 @@ Open [http://localhost:4321](http://localhost:4321).
 
 ```bash
 npm run build
+npm run check
 npm run preview
 ```
 
-`npm run build` writes the static site to `dist/`. `npm run check` runs Astro’s type checker.
+## Add a market insight
 
-## Add a blog post
-
-Create a Markdown file in `src/content/blog/`, for example `src/content/blog/offer-tips.md`:
+Create `src/content/blog/my-note.md`:
 
 ```markdown
 ---
-title: What to decide before you write an offer
+title: What I want buyers to decide first
 description: A short note for buyers in the Phoenix metro.
 pubDate: 2026-12-04
 draft: true
 author: Dan Shelhamer
 ---
 
-The first paragraph visitors will read.
+First paragraph.
 ```
 
-- `draft: true` shows a draft banner, adds `noindex`, and leaves the post out of the sitemap. Set it to `false` when the post is ready, and take the word “Draft” out of the title if you used it.
-- The two files that start with `draft-` are starter outlines. Rewrite them in your own voice before you treat them as published.
-- The site rebuilds the blog index and the post page from that file. No other registration step.
+`draft: true` shows a draft banner, adds `noindex`, and leaves the post out of the sitemap. The public URL is `/market-insights/my-note/`. Old `/blog/` addresses redirect there.
 
 ## Edit a community guide
 
-Each city Dan serves has a file in `src/content/communities/`. The filename is the URL slug (`mesa.md` becomes `/communities/mesa/`).
-
-Keep the city list in `src/data/site.ts` in sync with those filenames. The build fails if a city is missing a file or a file does not match the list. To add a city later, add it in both places.
-
-While `placeholder: true`, the page tells visitors the guide is not written yet. Replace the body with notes you are willing to stand behind, then set `placeholder: false`. Do not add school ratings, prices, or neighborhood claims you have not checked.
+One Markdown file per city in `src/content/communities/`. The filename is the URL slug. Keep the list in `src/data/site.ts` in sync with those files. The build fails if they drift. Set `placeholder: false` only after the page is yours. Do not add prices, school ratings, or neighborhood claims you have not checked.
 
 ## Forms
 
-Four static HTML forms are marked for [Netlify Forms](https://docs.netlify.com/manage/forms/setup/):
+Netlify Forms, each with a honeypot (`bot-field`) and a required consent checkbox for contact by call, text, and email:
 
-| Form | Page | Netlify form name |
+| Form | Page | Name |
 | --- | --- | --- |
-| What’s my home worth? | `/sell/` | `home-worth` |
-| Buyer needs | `/buy/` | `buyer-needs` |
-| Deals list | `/invest/` | `deals-list` |
+| Home valuation | `/home-valuation/` | `home-valuation` |
+| Cash offer | `/cash-offer/` | `cash-offer` |
+| Buyer criteria | `/buy/` and `/property-search/` | `buyer-criteria` |
+| Investment inquiry | `/invest/` | `investment-inquiry` |
+| Newsletter | `/market-insights/` | `newsletter` |
+| Market report signup | `/market-insights/` | `market-report` |
 | Contact | `/contact/` | `contact` |
 
-Each form has `data-netlify="true"`, a honeypot field named `bot-field`, and a required consent checkbox for contact by phone call, text, and email. Submissions post to `/thank-you/`.
+The market report form is a placeholder signup. There is no PDF yet. The style-guide sample form is not a Netlify form.
 
-After the first production deploy, open **Forms** in the Netlify site and confirm those four names. Turn on email notifications to Dan’s address. The honeypot is already in the HTML. Netlify’s spam filter can be enabled in the dashboard as well.
+After deploy, confirm the names under **Forms** in Netlify and turn on email notifications. Visitors do not create an account to read the site.
 
-The home-value form asks Dan for a personal CMA. It does not calculate an automated estimate.
+## Not in this version
+
+- **IDX / MLS search.** `/property-search/` explains that and collects buyer criteria.
+- **CRM.** Form notifications can later be connected to Follow Up Boss. Nothing is wired up now.
+- **Analytics.** `src/lib/analytics.ts` is the slot. No tracking id is included.
+
+## Logo files
+
+| File | Use |
+| --- | --- |
+| `public/brand/wordmark-obsidian.svg` | Wordmark for light backgrounds |
+| `public/brand/wordmark-ivory.svg` | Wordmark for dark backgrounds |
+| `public/brand/wordmark-on-ivory.svg` | Wordmark with an ivory field |
+| `public/brand/wordmark-on-obsidian.svg` | Wordmark with an obsidian field |
+| `public/brand/monogram-on-obsidian.svg` | DS monogram, ivory on obsidian |
+| `public/brand/monogram-on-ivory.svg` | DS monogram, obsidian on ivory |
+| `public/brand/social-profile.png` | Square social picture |
+| `public/brand/social-profile-ivory.png` | Square social picture, light |
+| `public/brand/email-signature.png` | Horizontal wordmark for email |
+| `public/favicon.svg` | Browser icon |
 
 ## Connect Netlify
 
-The repo includes [`netlify.toml`](netlify.toml), so a new site only needs to be connected:
+[`netlify.toml`](netlify.toml) sets the build command (`npm run build`), publish directory (`dist`), and Node 22.
 
-1. In Netlify, choose **Add new site** → **Import an existing project**, and pick this GitHub repository.
-2. Netlify should read the build settings from `netlify.toml`:
-   - Build command: `npm run build`
-   - Publish directory: `dist`
-   - Node version: `22`
-3. Deploy. You do not need a Netlify adapter. The site is plain static HTML.
-4. Confirm the four forms appear under **Forms**, and set the notification email.
-5. Under **Domain management**, add `danshelhamerhomes.com` and `www.danshelhamerhomes.com`.
-6. Set the primary domain to `danshelhamerhomes.com`. The `netlify.toml` redirect sends `www` to the apex once both names point here.
-7. Leave Netlify’s HTTPS certificate to provision after DNS is in place (next section). Pretty URLs can stay on.
+1. Import this GitHub repository in Netlify.
+2. Deploy. No adapter is required.
+3. Confirm the forms and set the notification email.
+4. Add `danshelhamerhomes.com` and `www.danshelhamerhomes.com`.
+5. Set the primary domain to the apex. `www` redirects to it.
 
 ## Point Cloudflare DNS at Netlify
 
-Keep the domain’s nameservers on Cloudflare. Do not also turn on Netlify DNS.
+Keep the nameservers on Cloudflare. Do not also turn on Netlify DNS.
 
-1. In Netlify’s domain panel, copy the site’s `*.netlify.app` hostname (it looks like `something.netlify.app`).
-2. In Cloudflare, open **DNS** → **Records** for `danshelhamerhomes.com`.
-3. Remove any old `A`, `AAAA`, or `CNAME` records on `@` and `www` that point somewhere else.
-4. Add these records and set both to **DNS only** (grey cloud), not proxied:
+1. Copy the site’s `*.netlify.app` hostname from Netlify.
+2. In Cloudflare DNS, remove old `A`, `AAAA`, or `CNAME` records on `@` and `www`.
+3. Add these records and set both to **DNS only** (grey cloud):
 
 | Type | Name | Target |
 | --- | --- | --- |
-| CNAME | `www` | the `*.netlify.app` hostname from Netlify |
+| CNAME | `www` | the `*.netlify.app` hostname |
 | CNAME | `@` | `apex-loadbalancer.netlify.com` |
 
-Cloudflare flattens a CNAME on the apex, so you do not need an A record. If Netlify’s **Pending DNS verification** panel shows different targets, use that panel. It is the source of truth for the site. Netlify’s external-DNS guide also lists a fallback apex `A` record of `75.2.60.5` for DNS hosts that cannot use an apex CNAME. Cloudflare can, so the CNAME above is the one to use.
+Cloudflare flattens the apex CNAME. If Netlify’s pending-DNS panel shows different targets, use that panel. Netlify’s fallback apex `A` record is `75.2.60.5` for DNS hosts that cannot use an apex CNAME. Cloudflare can, so use the CNAME.
 
-5. Leave the records grey-clouded. An orange-cloud proxy answers the certificate challenge itself and can stop Netlify from issuing or renewing Let’s Encrypt.
-6. Back in Netlify, wait until the domain verifies and the certificate shows as provisioned. DNS can take a while to propagate.
-7. Visit `https://danshelhamerhomes.com` and `https://www.danshelhamerhomes.com`. The www host should redirect to the apex.
+Leave the records grey-clouded so Netlify can issue the certificate. An orange-cloud proxy can block that. Then confirm `https://danshelhamerhomes.com` and the `www` redirect.
 
 ## Image credits
 
-House photos are from Unsplash, used as neutral stand-ins under the [Unsplash License](https://unsplash.com/license). They are not listings and not photographs of a particular city:
+Stand-in photos from Unsplash, [Unsplash License](https://unsplash.com/license). They are not listings and not photographs of a named city.
 
-- `src/assets/photos/hero.jpg` — Unsplash photo `1600596542815`
-- `src/assets/photos/exterior.jpg` — Unsplash photo `1600585154340`
-- `src/assets/photos/interior.jpg` — Unsplash photo `1600210492486`
-- `src/assets/photos/desert-modern.jpg` — Unsplash photo `1613490493576`
-- `src/assets/photos/suburban.jpg` — Unsplash photo `1564013799919`
-- `src/assets/photos/cottage.jpg` — Unsplash photo `1570129477492`
-
-The headshot and favicon are original placeholders (initials only). The equal housing mark in the footer is the standard house-and-equals symbol.
+| File | Unsplash photo id |
+| --- | --- |
+| `src/assets/photos/hero.jpg` | `1613490493576` |
+| `src/assets/photos/desert-evening.jpg` | `1600585154340` |
+| `src/assets/photos/modern-dusk.jpg` | `1600596542815` |
+| `src/assets/photos/interior.jpg` | `1600210492486` |
+| `src/assets/photos/living.jpg` | `1600607687939` |
+| `src/assets/photos/kitchen.jpg` | `1600566753190` |
+| `src/assets/photos/everyday.jpg` | `1568605114967` |
+| `src/assets/photos/ranch.jpg` | `1570129477492` |

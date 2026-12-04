@@ -1,10 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-labelledby="headshotTitle headshotDesc">
   <title id="headshotTitle">Headshot coming soon</title>
-  <desc id="headshotDesc">Placeholder portrait for Dan Shelhamer. Not a photograph of him.</desc>
-  <rect width="800" height="1000" fill="#E7E0D2"/>
-  <rect x="28" y="28" width="744" height="944" fill="none" stroke="#C9A227" stroke-width="6"/>
-  <circle cx="400" cy="360" r="132" fill="#132A4A"/>
-  <text x="400" y="384" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="78" fill="#C9A227">DS</text>
-  <text x="400" y="620" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="42" fill="#0B1F3A">Headshot</text>
-  <text x="400" y="678" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="42" fill="#0B1F3A">coming soon</text>
+  <desc id="headshotDesc">Placeholder for Dan Shelhamer. Not a photograph of him.</desc>
+  <rect width="800" height="1000" fill="#E7E1D6"/>
+  <rect x="28" y="28" width="744" height="944" fill="none" stroke="#202321" stroke-width="1.5"/>
+  <text x="400" y="470" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="120" fill="#202321">DS</text>
+  <line x1="330" y1="520" x2="470" y2="520" stroke="#A58460" stroke-width="1.5"/>
+  <text x="400" y="590" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="28" letter-spacing="6" fill="#626B58">HEADSHOT COMING SOON</text>
 </svg>

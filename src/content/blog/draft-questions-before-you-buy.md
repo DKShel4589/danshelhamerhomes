@@ -8,7 +8,7 @@ author: Dan Shelhamer
 
 This is a starter draft for Dan to edit. It lists questions worth answering before a search. It is not a ranking of cities, and it does not quote mortgage rates or sale prices.
 
-Dan Shelhamer works with buyers across the Phoenix metro and East Valley through Swift Home Team at Done Deal Realty. The cities he covers are Mesa, Gilbert, Chandler, Queen Creek, Scottsdale, Apache Junction, San Tan Valley, Surprise, and Goodyear.
+I work with buyers across the Phoenix metro and East Valley. The cities include Scottsdale, Gilbert, Chandler, Mesa, Queen Creek, Phoenix, Paradise Valley, Tempe, Apache Junction, San Tan Valley, Surprise, and Goodyear.
 
 ## What does the house need to do?
 

@@ -3,23 +3,22 @@ interface Props {
   kicker: string;
   title: string;
   lede: string;
-  wide?: boolean;
   parent?: { href: string; label: string };
 }
 
-const { kicker, title, lede, wide = false, parent } = Astro.props;
+const { kicker, title, lede, parent } = Astro.props;
 ---
 
-<section class:list={['page-hero', wide && 'page-hero--wide']}>
+<section class="page-hero">
   <div class="wrap">
     <p class="crumb">
       <a href="/">Home</a>
-      <span aria-hidden="true">/</span>
+      <span aria-hidden="true"> / </span>
       {
         parent && (
           <>
             <a href={parent.href}>{parent.label}</a>
-            <span aria-hidden="true">/</span>
+            <span aria-hidden="true"> / </span>
           </>
         )
       }

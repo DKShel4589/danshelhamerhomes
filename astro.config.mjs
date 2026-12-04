@@ -23,11 +23,16 @@ const draftSlugs = draftBlogSlugs();
 export default defineConfig({
   site: 'https://danshelhamerhomes.com',
   trailingSlash: 'always',
+  redirects: {
+    '/blog': '/market-insights/',
+    '/blog/draft-selling-your-home': '/market-insights/draft-selling-your-home/',
+    '/blog/draft-questions-before-you-buy': '/market-insights/draft-questions-before-you-buy/',
+  },
   integrations: [
     sitemap({
       filter: (page) => {
-        if (page.includes('/thank-you')) return false;
-        return !draftSlugs.some((slug) => page.includes(`/blog/${slug}`));
+        if (page.includes('/thank-you') || page.includes('/style-guide')) return false;
+        return !draftSlugs.some((slug) => page.includes(`/market-insights/${slug}`));
       },
     }),
   ],

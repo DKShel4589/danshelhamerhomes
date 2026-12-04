@@ -5,32 +5,22 @@ import { cities } from '../data/site';
 ---
 
 <div class="form-card" id="buyer-form">
-  <p class="kicker">Buyer needs</p>
-  <h2 id="buyer-heading">Tell Dan what you’re looking for</h2>
-  <p class="form-intro">
-    Share the basics and Dan will follow up. This form does not search the MLS.
-  </p>
-  <NetlifyForm name="buyer-needs" labelledBy="buyer-heading">
-    <div class="field-grid field-grid--2">
+  <p class="eyebrow">Buyer criteria</p>
+  <h2 id="buyer-heading">Tell me what you need</h2>
+  <p class="form-intro">Share the basics and I will follow up. This form does not search the MLS, and you do not need an account to use the rest of the site.</p>
+  <NetlifyForm name="buyer-criteria" labelledBy="buyer-heading">
+    <div class="field-grid">
       <div class="field">
-        <label for="buyer-name">Name <span class="req" aria-hidden="true">*</span></label>
+        <label for="buyer-name">Name</label>
         <input id="buyer-name" name="name" type="text" autocomplete="name" required />
       </div>
       <div class="field">
-        <label for="buyer-email">Email <span class="req" aria-hidden="true">*</span></label>
+        <label for="buyer-email">Email</label>
         <input id="buyer-email" name="email" type="email" autocomplete="email" required />
       </div>
       <div class="field">
-        <label for="buyer-phone">Phone <span class="req" aria-hidden="true">*</span></label>
+        <label for="buyer-phone">Phone</label>
         <input id="buyer-phone" name="phone" type="tel" autocomplete="tel" required />
-      </div>
-      <div class="field">
-        <label for="buyer-contact">Best way to reach you</label>
-        <select id="buyer-contact" name="preferred-contact">
-          <option value="Phone call">Phone call</option>
-          <option value="Text">Text</option>
-          <option value="Email">Email</option>
-        </select>
       </div>
       <div class="field">
         <label for="buyer-when">Timing</label>
@@ -47,9 +37,8 @@ import { cities } from '../data/site';
           <option value="Not sure">Not sure</option>
           <option value="Under $400,000">Under $400,000</option>
           <option value="$400,000 to $600,000">$400,000 to $600,000</option>
-          <option value="$600,000 to $800,000">$600,000 to $800,000</option>
-          <option value="$800,000 to $1,000,000">$800,000 to $1,000,000</option>
-          <option value="$1,000,000 or more">$1,000,000 or more</option>
+          <option value="$600,000 to $900,000">$600,000 to $900,000</option>
+          <option value="$900,000 or more">$900,000 or more</option>
         </select>
       </div>
       <div class="field">
@@ -59,53 +48,29 @@ import { cities } from '../data/site';
           <option value="Single family">Single family</option>
           <option value="Townhome">Townhome</option>
           <option value="Condo">Condo</option>
-          <option value="Land">Land</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="buyer-beds">Bedrooms</label>
-        <select id="buyer-beds" name="bedrooms">
-          <option value="Flexible">Flexible</option>
-          <option value="1+">1+</option>
-          <option value="2+">2+</option>
-          <option value="3+">3+</option>
-          <option value="4+">4+</option>
-          <option value="5+">5+</option>
+          <option value="New construction">New construction</option>
         </select>
       </div>
     </div>
-    <fieldset class="field" style="margin-top: 1rem;">
-      <legend>Cities to include</legend>
+    <fieldset class="field">
+      <legend>Cities</legend>
       <div class="checks">
-        {
-          cities.map((city) => (
-            <label class="check">
-              <input type="checkbox" name="cities" value={city.name} />
-              <span>{city.name}</span>
-            </label>
-          ))
-        }
+        {cities.map((city) => (
+          <label class="check">
+            <input type="checkbox" name="cities" value={city.name} />
+            <span>{city.name}</span>
+          </label>
+        ))}
       </div>
     </fieldset>
-    <div class="field" style="margin-top: 1rem;">
-      <label for="buyer-finance">Where financing stands</label>
-      <select id="buyer-finance" name="financing">
-        <option value="Not sure yet">Not sure yet</option>
-        <option value="Planning to talk with a lender">Planning to talk with a lender</option>
-        <option value="Pre-approved">Pre-approved</option>
-        <option value="Paying cash">Paying cash</option>
-      </select>
+    <div class="field">
+      <label for="buyer-notes">Must-haves</label>
+      <textarea id="buyer-notes" name="notes"></textarea>
     </div>
-    <div class="field" style="margin-top: 1rem;">
-      <label for="buyer-notes">Must-haves and anything else</label>
-      <textarea id="buyer-notes" name="notes" placeholder="Schools, lot size, one-story, a certain commute — whatever actually matters to you."></textarea>
-    </div>
-    <div style="margin-top: 1rem;">
-      <ConsentField id="buyer-consent" />
-    </div>
+    <ConsentField id="buyer-consent" />
     <div class="form-actions">
-      <button class="btn btn--navy" type="submit">Send buyer needs <span aria-hidden="true">→</span></button>
+      <button class="btn btn-primary" type="submit">Send my criteria</button>
     </div>
-    <p class="form-help">Dan will follow up about homes that fit what you described. On-site listing search is not available yet.</p>
+    <p class="form-help">I will follow up with homes that fit what you described. On-site search is not live yet.</p>
   </NetlifyForm>
 </div>
