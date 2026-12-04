@@ -24,11 +24,14 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 const photo = communityPhoto(entry.data.order);
 const others = cities.filter((city) => city.slug !== entry.id);
+const description = entry.data.placeholder
+  ? `Dan Shelhamer works with buyers, sellers, and investors in ${entry.data.title}, Arizona.`
+  : entry.data.description;
 const pageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: `${entry.data.title}, Arizona`,
-  description: entry.data.description,
+  description,
   url: `https://danshelhamerhomes.com/communities/${entry.id}/`,
   about: {
     '@type': 'City',
@@ -40,7 +43,8 @@ const pageSchema = {
 
 <BaseLayout
   title={`${entry.data.title}, Arizona | Dan Shelhamer`}
-  description={entry.data.description}
+  description={description}
+  noindex={entry.data.placeholder}
   extraSchema={pageSchema}
 >
   <PageHero
@@ -52,24 +56,20 @@ const pageSchema = {
   <section class="section">
     <div class="wrap prose" style="max-width: 800px;">
       {
-        entry.data.placeholder && (
-          <aside class="note" role="note">
-            <strong>Placeholder guide.</strong> This page is not written yet. It is not a market report, and it does not list neighborhoods, prices, or schools.
-          </aside>
+        !entry.data.placeholder && (
+          <figure class="frame">
+            <Image
+              src={photo}
+              alt={`Homes in ${entry.data.title}, Arizona.`}
+              widths={[800, 1400]}
+              sizes="(min-width: 800px) 800px, 100vw"
+              loading="lazy"
+              format="webp"
+              quality={70}
+            />
+          </figure>
         )
       }
-      <figure class="frame">
-        <Image
-          src={photo}
-          alt={`Stand-in photo of a house. Not a listing and not a photograph of ${entry.data.title}.`}
-          widths={[800, 1400]}
-          sizes="(min-width: 800px) 800px, 100vw"
-          loading="lazy"
-          format="webp"
-          quality={70}
-        />
-        <figcaption class="photo-note">Stand-in photo, not a listing and not a picture of {entry.data.title}.</figcaption>
-      </figure>
       <Content />
       <h2>Other cities</h2>
       <ul class="checks" style="list-style: none; padding: 0;">

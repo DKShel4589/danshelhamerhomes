@@ -6,13 +6,41 @@ interface Props {
 }
 
 const { review } = Astro.props;
+
+/** First complete sentence, only when the quote is long enough to need a shorter card. */
+function opening(quote: string): { preview: string; rest: string } {
+  if (quote.length <= 240) return { preview: quote, rest: '' };
+  const match = quote.match(/^[\s\S]+?[.!?](?=\s|$)/);
+  if (!match || match[0].length >= quote.length) return { preview: quote, rest: '' };
+  return { preview: match[0], rest: quote.slice(match[0].length).trimStart() };
+}
+
+const { preview, rest } = opening(review.quote);
 ---
 
-<article class="review-card">
-  {review.placeholder && <p class="badge">Placeholder</p>}
-  <p class="review-quote">{review.quote}</p>
-  <footer>
-    <span>{review.name}</span>
-    <span>{review.detail}</span>
-  </footer>
-</article>
+{
+  !review.placeholder && (
+    <article class="review-card">
+      {review.stars === 5 && (
+        <p class="review-stars" aria-label="5 stars">
+          <span aria-hidden="true">★★★★★</span>
+        </p>
+      )}
+      <blockquote class="review-quote">
+        <p>{preview}</p>
+        {rest && (
+          <details class="review-more">
+            <summary>
+              <span class="more-label">Read more</span>
+              <span class="less-label">Show less</span>
+            </summary>
+            <p>{rest}</p>
+          </details>
+        )}
+      </blockquote>
+      <footer>
+        <span class="review-name">{review.name}</span>
+      </footer>
+    </article>
+  )
+}

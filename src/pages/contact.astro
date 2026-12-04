@@ -1,5 +1,6 @@
 ---
 import ContactForm from '../components/ContactForm.astro';
+import Headshot from '../components/Headshot.astro';
 import PageHero from '../components/PageHero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { brokerageAddressLine, filled, phoneHref, scheduleHref, site } from '../data/site';
@@ -10,23 +11,23 @@ const addressComplete = filled(site.brokerageStreet) && filled(site.brokerageCit
 
 <BaseLayout
   title="Contact Dan Shelhamer"
-  description="Talk with Dan Shelhamer about buying, selling, a cash offer, or an investment question in Arizona."
+  description="Call, email, or write Dan Shelhamer about buying, selling, a cash offer, or an investment question in Arizona."
 >
   <PageHero
     kicker="Contact"
     title="Let's talk real estate."
-    lede="Send a note, or schedule a conversation once my booking link is live. I follow up by phone, text, or email."
+    lede="Call, email, or send a note. I follow up myself."
   />
   <section class="section">
     <div class="wrap split">
       <div>
-        <ul class="footer-links" style="color: inherit;">
-          <li><span class="eyebrow">Phone</span><br /><strong>{filled(site.phone) ? <a href={phoneHref(site.phone)}>{site.phone}</a> : 'To be added'}</strong></li>
-          <li><span class="eyebrow">Email</span><br /><strong>{filled(site.email) ? <a href={`mailto:${site.email}`}>{site.email}</a> : 'To be added'}</strong></li>
-          <li><span class="eyebrow">Office</span><br /><strong>{addressComplete ? address : 'To be added'}</strong></li>
+        <Headshot crop="waist" />
+        <ul class="footer-links" style="color: inherit; margin-top: 1.25rem;">
+          {filled(site.phone) && <li><span class="eyebrow">Phone</span><br /><strong><a href={phoneHref(site.phone)}>{site.phone}</a></strong></li>}
+          {filled(site.email) && <li><span class="eyebrow">Email</span><br /><strong><a href={`mailto:${site.email}`}>{site.email}</a></strong></li>}
+          {addressComplete && <li><span class="eyebrow">Office</span><br /><strong>{address}</strong></li>}
           <li><span class="eyebrow">Brokerage</span><br /><strong>{site.brokerage}</strong></li>
         </ul>
-        <p class="note" style="margin-top: 1.25rem;">Phone, email, and the office address are not published yet. The form is the way to reach me.</p>
         <p><a class="btn btn-secondary" href={scheduleHref()}>Schedule a conversation</a></p>
       </div>
       <ContactForm />

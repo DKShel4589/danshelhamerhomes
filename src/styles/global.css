@@ -295,16 +295,29 @@ body.nav-open .nav-toggle__icon::after {
 }
 
 .hero-photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   margin: 0;
-  min-height: 38vh;
-  background: var(--obsidian);
+  overflow: hidden;
+  /* Source is 1280×698. Extra column space stays this dusk tone instead of enlarging the photo. */
+  background: linear-gradient(180deg, #2c261f 0%, #1a1816 42%, #121311 100%);
+}
+
+.hero-photo picture {
+  display: block;
+  width: 100%;
+  max-width: 1280px;
 }
 
 .hero-photo img {
   width: 100%;
-  height: 34vh;
+  height: auto;
+  max-height: 698px;
+  aspect-ratio: 1280 / 698;
   object-fit: cover;
-  object-position: center 40%;
+  /* If the frame is cropped, keep the red mountain and the pool in view. */
+  object-position: 62% 46%;
 }
 
 .hero-photo figcaption,
@@ -345,6 +358,19 @@ body.nav-open .nav-toggle__icon::after {
   font-size: 1.02rem;
   line-height: 1.55;
   margin-top: 0.75rem;
+}
+
+.hero-position {
+  margin: 0.9rem 0 0;
+  max-width: 18ch;
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  line-height: 1.12;
+  color: var(--obsidian);
+}
+
+.hero-quiet {
+  margin-top: 0.35rem;
 }
 
 .hero-copy .hero-actions {
@@ -454,16 +480,40 @@ body.nav-open .nav-toggle__icon::after {
 
 .headshot {
   margin: 0;
-  max-width: 280px;
-  background: var(--obsidian);
-  padding: 0.55rem;
+  max-width: 420px;
+  overflow: hidden;
+}
+
+.headshot picture {
+  display: block;
 }
 
 .headshot img {
+  display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: center 42%;
   background: var(--stone-soft);
+}
+
+/* A narrow column cannot hold the full figure. Zoom to the face and torso. */
+.headshot--waist {
+  width: min(100%, 340px);
+  aspect-ratio: 4 / 5;
+}
+
+.headshot--waist picture,
+.headshot--waist img {
+  width: 100%;
+  height: 100%;
+}
+
+.headshot--waist img {
+  object-position: center 14%;
+  transform: scale(1.7);
+  transform-origin: center 12%;
 }
 
 .headshot figcaption {
@@ -605,15 +655,84 @@ body.nav-open .nav-toggle__icon::after {
   min-height: 100%;
 }
 
+.review-source {
+  max-width: 40rem;
+  margin: -0.35rem 0 1.5rem;
+  color: var(--muted);
+  font-size: 0.98rem;
+}
+
+.review-source a {
+  font-weight: 600;
+  color: var(--obsidian);
+  text-decoration: none;
+  border-bottom: 1px solid var(--bronze);
+}
+
+.review-stars {
+  margin: 0;
+  color: var(--bronze);
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  line-height: 1;
+}
+
 .review-card blockquote,
 .review-quote {
   margin: 0;
   font-family: var(--serif);
-  font-size: 1.65rem;
+  font-size: clamp(1.2rem, 1.5vw, 1.45rem);
   font-style: italic;
   font-weight: 500;
-  line-height: 1.25;
+  line-height: 1.35;
   color: var(--obsidian);
+}
+
+.review-quote p {
+  margin: 0;
+  color: var(--obsidian);
+}
+
+.review-more {
+  margin-top: 0.75rem;
+}
+
+.review-more summary {
+  display: inline-block;
+  width: fit-content;
+  font-family: var(--sans);
+  font-style: normal;
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.03em;
+  color: var(--obsidian);
+  cursor: pointer;
+  list-style: none;
+  border-bottom: 1px solid var(--bronze);
+}
+
+.review-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.review-more summary::marker {
+  content: '';
+}
+
+.review-more .less-label {
+  display: none;
+}
+
+.review-more[open] .more-label {
+  display: none;
+}
+
+.review-more[open] .less-label {
+  display: inline;
+}
+
+.review-more p {
+  margin-top: 0.75rem;
 }
 
 .review-card footer {
@@ -621,6 +740,11 @@ body.nav-open .nav-toggle__icon::after {
   display: grid;
   color: var(--muted);
   font-size: 0.92rem;
+}
+
+.review-name {
+  font-weight: 600;
+  color: var(--obsidian);
 }
 
 .cta-final {
@@ -1062,10 +1186,20 @@ input[type='radio'] {
     align-items: stretch;
   }
 
-  .hero-photo,
-  .hero-photo img {
+  .hero-photo {
     height: 100%;
     min-height: calc(100svh - var(--header-h));
+  }
+
+  .hero-photo picture,
+  .hero-photo img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    min-height: 0;
+    object-fit: cover;
+    object-position: 62% 46%;
   }
 
   .hero-copy {
@@ -1074,6 +1208,16 @@ input[type='radio'] {
 
   .hero-copy h1 {
     font-size: clamp(2.7rem, 3.5vw, 4.15rem);
+  }
+}
+
+@media (min-width: 2000px) {
+  .hero-photo picture,
+  .hero-photo img {
+    width: 100%;
+    height: auto;
+    max-width: 1280px;
+    max-height: 698px;
   }
 }
 
@@ -1099,7 +1243,8 @@ input[type='radio'] {
   }
 
   .review-grid {
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
   }
 
   .split {

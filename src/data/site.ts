@@ -1,10 +1,15 @@
+import { googleReviews, googleReviewsUrl } from './reviews';
+
+export { googleReviewsUrl };
+
 /**
  * SITE CONTENT — Dan, edit this file.
  *
  * Search for "TODO". Each one is something only you know.
- * Blank phone, email, license, address, booking link, and disclosure
- * fields stay off the page until you fill them in. Schema uses the
- * literal placeholder TODO for anything still blank.
+ * Phone and email are published. License, office address, booking link,
+ * and the principal-buyer disclosure stay off the public site until they
+ * are real. Do not print a stand-in for a blank field.
+ * Private list: docs/dev-checklist.md.
  *
  * Also edit:
  * - Community guides: src/content/communities/*.md
@@ -16,7 +21,8 @@
 export type Review = {
   quote: string;
   name: string;
-  detail: string;
+  /** Set only when the source confirmed a star rating. */
+  stars?: 5;
   /** Keep true until this is a real client review. */
   placeholder: boolean;
 };
@@ -43,10 +49,8 @@ export const site = {
   url: 'https://danshelhamerhomes.com',
   state: 'Arizona',
 
-  // TODO: phone — the number you want clients to call and text.
-  phone: '',
-  // TODO: email — the address for the site and for Netlify form notifications.
-  email: '',
+  phone: '(480) 973-5855',
+  email: 'Dan@swifthometeam.com',
   // TODO: license number — your Arizona real estate license number.
   licenseNumber: '',
   // TODO: brokerage street — Done Deal Realty street address.
@@ -60,42 +64,20 @@ export const site = {
   // TODO: principal buyer disclosure — the exact wording your brokerage requires when you buy directly, as a principal, rather than representing the seller.
   principalBuyerDisclosure: '',
 
-  // TODO: headshot — replace public/images/headshot-placeholder.svg with your photo
-  // and set this path, for example "/images/dan-shelhamer.jpg".
-  // The placeholder label stays while the path contains "placeholder".
-  headshot: '/images/headshot-placeholder.svg',
-  headshotAlt: 'Placeholder for Dan Shelhamer’s headshot. Not a photograph of him.',
+  // Approved portrait: src/assets/photos/dan-shelhamer.png
+  headshotAlt: 'Dan Shelhamer, Arizona Realtor',
 
-  // TODO: short bio — replace this starter with your own words, then set shortBioIsStarter to false.
-  shortBioIsStarter: true,
+  // Public introduction approved in the website brief. Not a stand-in.
+  shortBioIsStarter: false,
   shortBio:
-    'I’m Dan Shelhamer. I help people across the Phoenix metro buy, sell, and invest with a clearer strategy. This introduction is a starter until I replace it with my own story.',
+    'I’m Dan Shelhamer, an Arizona Realtor and real estate investor who believes the best real estate decisions start with understanding all of your options.',
 
   // TODO: long bio — your About page, in your own words. Blank lines become paragraphs.
   // Leave this empty until you write it. Do not add years, sales counts, or awards unless you want them published.
   longBio: '',
 
-  // TODO: reviews — replace each card with a real client’s words, then set placeholder to false.
-  reviews: [
-    {
-      quote: 'Your review here',
-      name: 'Client name',
-      detail: 'City · Bought or sold',
-      placeholder: true,
-    },
-    {
-      quote: 'Your review here',
-      name: 'Client name',
-      detail: 'City · Bought or sold',
-      placeholder: true,
-    },
-    {
-      quote: 'Your review here',
-      name: 'Client name',
-      detail: 'City · Bought or sold',
-      placeholder: true,
-    },
-  ] as Review[],
+  // Google reviews from Dan's time with the Klaus Team. Quoted exactly in src/data/reviews.ts.
+  reviews: googleReviews,
 
   // TODO: social links — paste a full URL, or leave href empty to hide the link.
   social: [
@@ -122,7 +104,15 @@ export const cities: City[] = [
   { name: 'Goodyear', slug: 'goodyear', region: 'West Valley' },
 ];
 
-export const headshotIsPlaceholder = site.headshot.toLowerCase().includes('placeholder');
+/** The approved portrait is in the image pipeline. */
+export const headshotIsPlaceholder = false;
+
+/** Homepage and About introduction. No years, sales counts, or awards. */
+export const introParagraphs = [
+  site.shortBio,
+  'My experience on both sides of real estate allows me to look beyond the traditional transaction. Whether you’re buying your next home, maximizing the value of your current property, exploring a cash offer, or identifying an investment opportunity, I bring a strategic, numbers-driven approach to helping you achieve your goals.',
+  'Real estate isn’t one-size-fits-all. Your strategy shouldn’t be either.',
+] as const;
 
 export function filled(value: string | undefined | null): boolean {
   if (!value) return false;
@@ -130,7 +120,11 @@ export function filled(value: string | undefined | null): boolean {
   return trimmed.length > 0 && !/^todo\b/i.test(trimmed);
 }
 
+/** tel: link. A 10-digit US number is written as +1 E.164. */
 export function phoneHref(phone: string): string {
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length === 10) return `tel:+1${digits}`;
+  if (digits.length === 11 && digits.startsWith('1')) return `tel:+${digits}`;
   return `tel:${phone.replace(/[^\d+]/g, '')}`;
 }
 

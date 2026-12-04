@@ -6,26 +6,25 @@ import { site } from '../data/site';
 
 <BaseLayout
   title="Privacy Policy | Dan Shelhamer"
-  description="Template privacy policy for Dan Shelhamer’s website. Review it with the brokerage before launch."
+  description="How danshelhamerhomes.com handles information you send Dan Shelhamer."
 >
   <PageHero
     kicker="Privacy"
     title="Privacy policy"
-    lede="A starter policy for this website. It is not legal advice, and it needs a review with my brokerage before I rely on it."
+    lede="How this website handles the information you send. It is not legal advice."
   />
   <section class="section">
     <div class="wrap prose" style="max-width: 740px;">
-      <aside class="note"><strong>Template for review.</strong> Drafted December 4, 2026. Not a finished brokerage policy.</aside>
       <h2>Who this describes</h2>
       <p>This policy covers danshelhamerhomes.com, the site for {site.name}, and the forms on it. My brokerage is {site.brokerage}.</p>
       <h2>What you send</h2>
-      <p>Depending on the form, that can include your name, email, phone, a property address, the cities and timing you choose, and the record that you agreed to be contacted by phone call, text, and email.</p>
+      <p>Depending on the form, that can include your name, email, phone, a property address, the cities and timing you choose, and a record of what you agreed to. A newsletter signup is email only. Other requests may include permission to follow up by phone call, text, and email.</p>
       <h2>How I use it</h2>
-      <p>I use it to answer you: a valuation, a buyer search, a cash-offer conversation, an investment note, a newsletter, or a general question. This version of the site does not run analytics. If I add any later, this page has to name it first.</p>
+      <p>I use it to answer you: a valuation, a buyer search, a cash-offer conversation, an investment note, a newsletter, or a general question. This site does not use analytics.</p>
       <h2>Hosting</h2>
-      <p>The site is hosted on Netlify, which stores form submissions so I can read them. A future connection to a CRM such as Follow Up Boss is not turned on.</p>
+      <p>The site is hosted on Netlify, which stores form submissions so I can read them and reply.</p>
       <h2>Contact</h2>
-      <p>Questions can go through the <a href="/contact/">contact page</a>.</p>
+      <p>Questions can go through the <a href="/contact/">contact page</a>{site.email ? <>, or by email at <a href={`mailto:${site.email}`}>{site.email}</a></> : ''}.</p>
     </div>
   </section>
 </BaseLayout>

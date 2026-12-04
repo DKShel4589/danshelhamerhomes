@@ -6,27 +6,7 @@ Brand rules, the sitemap, and the homepage copy live in [docs/brand-guide.md](do
 
 ## Before you launch
 
-Search [`src/data/site.ts`](src/data/site.ts) for `TODO` and replace each one.
-
-| Still to add | Field |
-| --- | --- |
-| Phone | `phone` |
-| Email | `email` |
-| Arizona real estate license number | `licenseNumber` |
-| Done Deal Realty street, city, and ZIP | `brokerageStreet`, `brokerageCity`, `brokeragePostalCode` |
-| Scheduling link | `bookingUrl` |
-| Principal-buyer disclosure (required when Dan buys directly) | `principalBuyerDisclosure` |
-| Headshot | Replace `public/images/headshot-placeholder.svg` and set `headshot`. The label stays while the path contains `placeholder`. |
-| Short introduction | `shortBio`, then set `shortBioIsStarter` to `false` |
-| Full biography | `longBio` |
-| Reviews | `reviews`. Leave `placeholder: true` until the words are real. |
-| Social profile URLs | `social` |
-| Analytics provider and id | `src/lib/analytics.ts` — leave the id empty until the privacy policy names the tool |
-| Community guides | `src/content/communities/*.md` |
-| Market insight drafts | `src/content/blog/*.md` |
-| Privacy and terms | `src/pages/privacy.astro` and `src/pages/terms.astro` |
-
-The footer lists whatever is still missing. Do not invent a license number, a review, a sales count, or an award to fill a gap.
+Phone and email are set. Everything else that is still missing is listed in [docs/dev-checklist.md](docs/dev-checklist.md). That file is not linked from the public site. Do not invent a license number, a review, a sales count, or an award to fill a gap. If the content is not real, leave the public section hidden.
 
 ## Run locally
 

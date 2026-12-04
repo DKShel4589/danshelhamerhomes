@@ -1,35 +1,15 @@
 import { cities, filled, site } from './site';
 
-function orTodo(value: string): string {
-  return filled(value) ? value.trim() : 'TODO';
-}
-
-/** RealEstateAgent + LocalBusiness. Unknown contact fields stay the literal placeholder TODO. */
-export function agentJsonLd(): Record<string, unknown> {
-  return {
+/** RealEstateAgent + LocalBusiness. Blank fields are omitted, never filled with a stand-in. */
+export function agentJsonLd(imageUrl?: string): Record<string, unknown> {
+  const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': ['RealEstateAgent', 'LocalBusiness'],
     '@id': `${site.url}/#dan-shelhamer`,
     name: site.name,
     url: site.url,
-    image: new URL(site.headshot, site.url).href,
     description: site.shortBio,
     slogan: site.tagline,
-    telephone: orTodo(site.phone),
-    email: orTodo(site.email),
-    identifier: {
-      '@type': 'PropertyValue',
-      propertyID: 'Arizona real estate license',
-      value: orTodo(site.licenseNumber),
-    },
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: orTodo(site.brokerageStreet),
-      addressLocality: orTodo(site.brokerageCity),
-      addressRegion: 'AZ',
-      postalCode: orTodo(site.brokeragePostalCode),
-      addressCountry: 'US',
-    },
     areaServed: cities.map((city) => ({
       '@type': 'City',
       name: city.name,
@@ -40,4 +20,32 @@ export function agentJsonLd(): Record<string, unknown> {
       name: site.brokerage,
     },
   };
+
+  if (filled(site.phone)) data.telephone = site.phone.trim();
+  if (filled(site.email)) data.email = site.email.trim();
+  if (imageUrl) data.image = imageUrl;
+
+  if (filled(site.licenseNumber)) {
+    data.identifier = {
+      '@type': 'PropertyValue',
+      propertyID: 'Arizona real estate license',
+      value: site.licenseNumber.trim(),
+    };
+  }
+
+  const street = filled(site.brokerageStreet) ? site.brokerageStreet.trim() : '';
+  const city = filled(site.brokerageCity) ? site.brokerageCity.trim() : '';
+  const postalCode = filled(site.brokeragePostalCode) ? site.brokeragePostalCode.trim() : '';
+  if (street || city || postalCode) {
+    data.address = {
+      '@type': 'PostalAddress',
+      ...(street ? { streetAddress: street } : {}),
+      ...(city ? { addressLocality: city } : {}),
+      addressRegion: 'AZ',
+      ...(postalCode ? { postalCode } : {}),
+      addressCountry: 'US',
+    };
+  }
+
+  return data;
 }
