@@ -2,7 +2,10 @@
 import { headshotIsPlaceholder, site } from '../data/site';
 ---
 
-<figure class="headshot">
-  <img src={site.headshot} alt={site.headshotAlt} width="800" height="1000" />
-  {headshotIsPlaceholder && <figcaption>Headshot coming soon</figcaption>}
-</figure>
+{
+  !headshotIsPlaceholder && (
+    <figure class="headshot">
+      <img src={site.headshot} alt={site.headshotAlt} width="800" height="1000" />
+    </figure>
+  )
+}

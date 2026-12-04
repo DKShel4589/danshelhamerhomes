@@ -3,32 +3,27 @@ import FinalCta from '../components/FinalCta.astro';
 import Headshot from '../components/Headshot.astro';
 import PageHero from '../components/PageHero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { cities, filled, site } from '../data/site';
+import { cities, filled, headshotIsPlaceholder, introParagraphs, site } from '../data/site';
 
 const paragraphs = filled(site.longBio) ? site.longBio.trim().split(/\n\s*\n/) : [];
 ---
 
 <BaseLayout
   title="About Dan Shelhamer | Arizona Real Estate"
-  description="Dan Shelhamer is an Arizona Realtor who also invests. A clearer strategy for buying, selling, and building wealth."
+  description="Dan Shelhamer is an Arizona Realtor and real estate investor working across Greater Phoenix."
 >
   <PageHero
     kicker="About"
-    title="Get to know me."
-    lede="A Realtor's expertise. An investor's perspective. The longer story is still mine to write."
+    title="A Realtor’s Expertise. An Investor’s Perspective."
+    lede="The best real estate decisions start with understanding all of your options."
   />
   <section class="section">
-    <div class="wrap split">
-      <Headshot />
-      <div class="prose">
-        <p>{site.shortBio}</p>
-        <p>{site.positioning} {site.promise}</p>
+    <div class:list={['wrap', !headshotIsPlaceholder && 'split']}>
+      {!headshotIsPlaceholder && <Headshot />}
+      <div class="prose" style="max-width: 42rem;">
+        {introParagraphs.map((paragraph) => <p>{paragraph}</p>)}
         {
-          paragraphs.length > 0 ? (
-            paragraphs.map((paragraph) => <p>{paragraph}</p>)
-          ) : (
-            <p class="note"><strong>Biography not written yet.</strong> This space stays empty until I put my own story here. I will not add years, sales counts, or awards unless I want them published.</p>
-          )
+          paragraphs.map((paragraph) => <p>{paragraph}</p>)
         }
         <h2>Where I work</h2>
         <ul class="checks" style="list-style: none; padding: 0;">

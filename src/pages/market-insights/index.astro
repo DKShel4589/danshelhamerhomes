@@ -5,39 +5,36 @@ import PageHero from '../../components/PageHero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDate } from '../../lib/format';
 
-const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const posts = (await getCollection('blog'))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 
 <BaseLayout
-  title="Market Insights | Dan Shelhamer"
-  description="Market notes from Dan Shelhamer on buying, selling, and investing in Arizona. Starter posts are marked as drafts."
+  title="Arizona Real Estate Insights | Dan Shelhamer"
+  description="Perspectives from Dan Shelhamer on buying, selling, and investing in Greater Phoenix."
 >
   <PageHero
     kicker="Market insights"
-    title="Notes I will put my name on."
-    lede="The posts below are starter drafts. They are outlines, not finished market reports, and they do not quote prices or rates."
+    title="Arizona Real Estate Insights."
+    lede="Perspectives on buying, selling, and investing across Greater Phoenix."
   />
   <section class="section">
-    <div class="wrap card-grid">
-      {
-        posts.map((post) => (
-          <a class="insight-card" href={`/market-insights/${post.id}/`}>
-            <p class="eyebrow">{post.data.draft ? 'Draft' : 'Note'} · {formatDate(post.data.pubDate)}</p>
-            <h2>{post.data.title}</h2>
-            <p>{post.data.description}</p>
-          </a>
-        ))
-      }
-    </div>
-    <div class="wrap" style="margin-top: 2rem; display: grid; gap: 1rem;">
+    {
+      posts.length > 0 && (
+        <div class="wrap card-grid">
+          {posts.map((post) => (
+            <a class="insight-card" href={`/market-insights/${post.id}/`}>
+              <p class="eyebrow">Note · {formatDate(post.data.pubDate)}</p>
+              <h2>{post.data.title}</h2>
+              <p>{post.data.description}</p>
+            </a>
+          ))}
+        </div>
+      )
+    }
+    <div class="wrap" style="margin-top: 2rem;">
       <NewsletterForm />
-      <NewsletterForm
-        id="market-report"
-        formName="market-report"
-        heading="Market report"
-        intro="A downloadable Arizona market report is not published yet. Leave your email if you want it when I have one I am willing to send."
-        button="Request the report"
-      />
     </div>
   </section>
 </BaseLayout>

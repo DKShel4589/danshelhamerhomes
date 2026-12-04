@@ -1,9 +1,12 @@
 ---
 interface Props {
   id: string;
+  /** Conversation forms may request a call or text. Email signups do not. */
+  channel?: 'conversation' | 'email';
 }
 
-const { id } = Astro.props;
+const { id, channel = 'conversation' } = Astro.props;
+const emailOnly = channel === 'email';
 ---
 
 <div class="field">
@@ -12,11 +15,16 @@ const { id } = Astro.props;
       id={id}
       type="checkbox"
       name="consent"
-      value="Agreed to contact by call, text, and email"
+      value={emailOnly ? 'Agreed to email' : 'Agreed to contact by call, text, and email'}
       required
     />
     <label for={id}>
-      I agree to be contacted by phone call, text message, and email about this request. Message and data rates may apply. <span class="req" aria-hidden="true">*</span>
+      {
+        emailOnly
+          ? 'I agree to receive email from Dan Shelhamer at this address. I can ask to stop at any time.'
+          : 'I agree to be contacted by phone call, text message, and email about this request. Message and data rates may apply.'
+      }
+      <span class="req" aria-hidden="true">*</span>
     </label>
   </div>
 </div>
