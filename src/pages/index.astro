@@ -32,8 +32,8 @@ const goals = [
     href: '/cash-offer/',
     title: 'Get a Cash Offer',
     text: 'Compare a direct sale with a traditional listing before you choose.',
-    image: photos.ranch,
-    alt: 'An everyday house used as a stand-in photo, not a listing.',
+    image: photos.stucco,
+    alt: 'A dry-climate modern house used as a stand-in photo, not a listing.',
   },
   {
     href: '/invest/',
@@ -54,14 +54,14 @@ const featured = [
   {
     title: 'An everyday Valley home',
     area: 'Example · Arizona',
-    image: photos.everyday,
-    alt: 'A single-family house used as an example, not a listing.',
+    image: photos.attainable,
+    alt: 'A living room used as an example, not a listing.',
   },
   {
-    title: 'Evening architecture',
+    title: 'Dry-climate contemporary',
     area: 'Example · Arizona',
-    image: photos.modernDusk,
-    alt: 'A house at dusk used as an example, not a listing.',
+    image: photos.stucco,
+    alt: 'A white stucco house used as an example, not a listing.',
   },
 ];
 
@@ -79,32 +79,33 @@ const insights = [
   title="Dan Shelhamer | A Better Perspective on Real Estate"
   description="Dan Shelhamer helps people across the Phoenix metro buy, sell, and invest in real estate with a clearer strategy."
 >
-  <figure class="hero-photo">
-    <Image
-      src={photos.hero}
-      alt="A modern desert house at dusk, used as a stand-in photograph and not a listing."
-      widths={[800, 1400, 2000]}
-      sizes="100vw"
-      loading="eager"
-      fetchpriority="high"
-      format="webp"
-      quality={72}
-    />
-  </figure>
-
-  <section class="hero-copy">
-    <div class="wrap" data-reveal>
-      <p class="eyebrow">Real estate / Strategy / Opportunity</p>
-      <h1>A Better Perspective on Real Estate.</h1>
-      <p class="lede">
-        Whether you're buying your next home, selling your current one, or building wealth through real estate, I'll help you make your next move with confidence.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href={scheduleHref()}>Let's Talk Real Estate</a>
-        <a class="btn btn-secondary" href="/property-search/">Explore Homes</a>
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="wrap">
+        <p class="eyebrow">Real estate / Strategy / Opportunity</p>
+        <h1>A Better Perspective on Real Estate.</h1>
+        <p class="lede">
+          Whether you're buying your next home, selling your current one, or building wealth through real estate, I'll help you make your next move with confidence.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={scheduleHref()}>Let's Talk Real Estate</a>
+          <a class="btn btn-secondary" href="/property-search/">Explore Homes</a>
+        </div>
+        <p class="photo-note">Stand-in photograph of a desert house at sunset. Not a listing.</p>
       </div>
-      <p class="photo-note">Stand-in photograph, not a listing and not a specific city.</p>
     </div>
+    <figure class="hero-photo">
+      <Image
+        src={photos.hero}
+        alt="A contemporary desert house and lap pool at sunset, with arid hills and mountains. Stand-in photo, not a listing."
+        widths={[800, 1400, 2000]}
+        sizes="(min-width: 900px) 58vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        format="webp"
+        quality={72}
+      />
+    </figure>
   </section>
 
   <section class="section band-obsidian">
@@ -154,7 +155,7 @@ const insights = [
         {
           goals.map((goal) => (
             <a class="goal-card" href={goal.href}>
-              <Image src={goal.image} alt={goal.alt} widths={[480, 900]} sizes="(min-width: 980px) 50vw, 100vw" loading="lazy" format="webp" quality={70} />
+              <Image src={goal.image} alt={goal.alt} widths={[480, 900]} sizes="(min-width: 980px) 50vw, 100vw" loading="eager" format="webp" quality={70} />
               <div>
                 <h3>{goal.title}</h3>
                 <p>{goal.text}</p>
@@ -197,7 +198,7 @@ const insights = [
         {
           featured.map((item) => (
             <article class="property-card">
-              <Image src={item.image} alt={item.alt} widths={[640, 1100]} sizes="(min-width: 980px) 33vw, 100vw" loading="lazy" format="webp" quality={70} />
+              <Image src={item.image} alt={item.alt} widths={[640, 1100]} sizes="(min-width: 980px) 33vw, 100vw" loading="eager" format="webp" quality={70} />
               <div>
                 <p class="badge">Placeholder · not a listing</p>
                 <h3>{item.title}</h3>

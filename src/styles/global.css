@@ -13,7 +13,7 @@
   --line: rgba(32, 35, 33, 0.16);
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --sans: Manrope, Inter, "Segoe UI", sans-serif;
-  --header-h: 4.75rem;
+  --header-h: 5.6rem;
   --radius: 2px;
   color-scheme: light;
 }
@@ -159,12 +159,13 @@ a {
   color: inherit;
 }
 
-.logo img {
-  height: 42px;
+.logo .logo-full {
+  display: block;
+  height: 58px;
   width: auto;
 }
 
-.logo .logo-full {
+.logo .logo-mark {
   display: none;
 }
 
@@ -288,16 +289,22 @@ body.nav-open .nav-toggle__icon::after {
   color: var(--obsidian);
 }
 
+.hero {
+  display: grid;
+  background: var(--ivory);
+}
+
 .hero-photo {
   margin: 0;
+  min-height: 38vh;
   background: var(--obsidian);
 }
 
 .hero-photo img {
   width: 100%;
-  height: min(78vh, 820px);
+  height: 34vh;
   object-fit: cover;
-  object-position: center 45%;
+  object-position: center 40%;
 }
 
 .hero-photo figcaption,
@@ -309,15 +316,39 @@ body.nav-open .nav-toggle__icon::after {
 }
 
 .hero-copy {
-  padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(2rem, 5vw, 3.5rem);
+  display: flex;
+  align-items: center;
+  padding: 1.35rem 0 1.6rem;
+  background: var(--ivory);
 }
 
-.hero-copy h1,
+.hero-copy .wrap {
+  width: min(36rem, calc(100% - 2.5rem));
+}
+
+.hero-copy h1 {
+  font-size: clamp(2.15rem, 4.5vw, 3.7rem);
+  font-weight: 500;
+  max-width: 12ch;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
 .page-hero h1 {
   font-size: clamp(2.8rem, 6.4vw, 5.4rem);
   font-weight: 500;
   max-width: 14ch;
   letter-spacing: -0.025em;
+}
+
+.hero-copy .lede {
+  font-size: 1.02rem;
+  line-height: 1.55;
+  margin-top: 0.75rem;
+}
+
+.hero-copy .hero-actions {
+  margin-top: 1.1rem;
 }
 
 .lede {
@@ -464,9 +495,12 @@ body.nav-open .nav-toggle__icon::after {
 
 .goal-card img,
 .property-card img {
+  display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 4 / 3;
   object-fit: cover;
+  background: var(--stone-soft);
 }
 
 .goal-card div,
@@ -880,7 +914,7 @@ input[type='radio'] {
 }
 
 .footer-logo {
-  height: 54px;
+  height: 72px;
   width: auto;
 }
 
@@ -985,15 +1019,6 @@ input[type='radio'] {
     width: min(1180px, calc(100% - 3rem));
   }
 
-  .logo .logo-mark {
-    display: none;
-  }
-
-  .logo .logo-full {
-    display: block;
-    height: 46px;
-  }
-
   .pillar-grid,
   .goal-grid,
   .card-grid,
@@ -1023,6 +1048,32 @@ input[type='radio'] {
   .logo-grid,
   .component-row {
     grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 900px) {
+  .logo .logo-full {
+    height: 76px;
+  }
+
+  .hero {
+    grid-template-columns: minmax(320px, 0.92fr) 1.2fr;
+    min-height: calc(100svh - var(--header-h));
+    align-items: stretch;
+  }
+
+  .hero-photo,
+  .hero-photo img {
+    height: 100%;
+    min-height: calc(100svh - var(--header-h));
+  }
+
+  .hero-copy {
+    padding: 1.5rem 0;
+  }
+
+  .hero-copy h1 {
+    font-size: clamp(2.7rem, 3.5vw, 4.15rem);
   }
 }
 

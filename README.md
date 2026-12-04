@@ -139,11 +139,11 @@ Stand-in photos from Unsplash, [Unsplash License](https://unsplash.com/license).
 
 | File | Unsplash photo id |
 | --- | --- |
-| `src/assets/photos/hero.jpg` | `1613490493576` |
-| `src/assets/photos/desert-evening.jpg` | `1600585154340` |
-| `src/assets/photos/modern-dusk.jpg` | `1600596542815` |
+| `src/assets/photos/hero.jpg` | `1544984243` — desert house, lap pool, sunset, arid hills |
+| `src/assets/photos/stucco.jpg` | `1523217582562` — dry-climate white stucco house |
+| `src/assets/photos/attainable.jpg` | `1560185127` — everyday living room |
 | `src/assets/photos/interior.jpg` | `1600210492486` |
 | `src/assets/photos/living.jpg` | `1600607687939` |
 | `src/assets/photos/kitchen.jpg` | `1600566753190` |
-| `src/assets/photos/everyday.jpg` | `1568605114967` |
-| `src/assets/photos/ranch.jpg` | `1570129477492` |
+
+Older files still in the folder (`desert-evening.jpg`, `modern-dusk.jpg`, `everyday.jpg`, `ranch.jpg`) are not used on the site. They read as Australia, a Mediterranean villa, or a generic lawn, not the Sonoran desert.
