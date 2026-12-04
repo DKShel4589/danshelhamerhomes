@@ -1,0 +1,18 @@
+---
+import type { Review } from '../data/site';
+
+interface Props {
+  review: Review;
+}
+
+const { review } = Astro.props;
+---
+
+<article class="review-card">
+  {review.placeholder && <p class="badge">Placeholder</p>}
+  <p class="review-quote">{review.quote}</p>
+  <footer>
+    <span>{review.name}</span>
+    <span>{review.detail}</span>
+  </footer>
+</article>

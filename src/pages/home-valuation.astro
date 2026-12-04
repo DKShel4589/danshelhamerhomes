@@ -1,0 +1,21 @@
+---
+import CmaForm from '../components/CmaForm.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Home Valuation | Dan Shelhamer"
+  description="Request a personal home valuation from Dan Shelhamer. It is a comparative market analysis, not an automated estimate."
+>
+  <PageHero
+    kicker="Valuation"
+    title="A value from a conversation."
+    lede="Ask me for a personal market analysis. You will not get an instant number from a widget, and the analysis is not a promise of what a buyer will pay."
+  />
+  <section class="section">
+    <div class="wrap-narrow">
+      <CmaForm />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,26 @@
+---
+import FinalCta from '../components/FinalCta.astro';
+import PageHero from '../components/PageHero.astro';
+import ReviewCard from '../components/ReviewCard.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Reviews | Dan Shelhamer"
+  description="Review slots for Dan Shelhamer. Cards marked Placeholder are not testimonials."
+>
+  <PageHero
+    kicker="Reviews"
+    title="Client words, when they are real."
+    lede="Every card on this page is a placeholder until I replace it with a review a client has allowed me to publish. There are no star counts and no invented quotes."
+  />
+  <section class="section">
+    <div class="wrap">
+      <div class="review-grid">
+        {site.reviews.map((review) => <ReviewCard review={review} />)}
+      </div>
+    </div>
+  </section>
+  <FinalCta title="Worked with me?" text="Send a note if you want your words considered. I will not publish them until you say I can." label="Contact Dan" href="/contact/" />
+</BaseLayout>

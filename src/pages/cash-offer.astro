@@ -1,0 +1,56 @@
+---
+import CashOfferForm from '../components/CashOfferForm.astro';
+import FinalCta from '../components/FinalCta.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { filled, site } from '../data/site';
+---
+
+<BaseLayout
+  title="Get a Cash Offer | Dan Shelhamer"
+  description="Compare a traditional listing with a direct cash sale to Dan Shelhamer. He buys as a principal, not as the seller’s agent."
+>
+  <PageHero
+    kicker="Cash offer"
+    title="Another way to sell. Not the only way."
+    lede="A direct offer can be the right exit. A listing can be the better one. I will put both on the table before you decide."
+  />
+  <section class="section">
+    <div class="wrap prose" style="max-width: 760px;">
+      <p>
+        This is not a “we buy any house” pitch. I list homes, and I also buy some homes directly. Cash is an additional solution when flexibility, convenience, speed, or selling as-is matters more than squeezing the last dollar from the open market.
+      </p>
+      <p>
+        Speed is only useful when you need it. As-is is only useful when repairs are not how you want to spend the next month. Neither is a promise that I will buy your house, what I will pay, or when we would close.
+      </p>
+    </div>
+    <div class="wrap compare" style="margin-top: 2rem;">
+      <article>
+        <p class="eyebrow">Traditional listing</p>
+        <h2>Sell on the open market.</h2>
+        <p>I represent you. We price it, prepare it, and market it. You stay in control of showings and of which offer to take. The timeline follows the market and the contract.</p>
+        <a class="text-link" href="/sell/">See the listing plan</a>
+      </article>
+      <article>
+        <p class="eyebrow">Direct cash offer</p>
+        <h2>Sell to me.</h2>
+        <p>I look at the property as a buyer. If I make an offer, we negotiate terms directly. That can mean less preparation, a date that fits you, and a sale without a parade of showings. It can also mean a different price than a fully marketed listing.</p>
+        <a class="text-link" href="#cash-offer-form">Start the conversation</a>
+      </article>
+    </div>
+    <div class="wrap-narrow" style="margin-top: 2rem;">
+      <aside class="note" role="note">
+        <strong>When I buy directly, I am acting as a principal buyer, not as your agent.</strong>
+        <p>
+          {
+            filled(site.principalBuyerDisclosure)
+              ? site.principalBuyerDisclosure
+              : 'The formal disclosure my brokerage requires will go here before this page is used with clients. Until that language is added, treat this page as an explanation, not as the legal notice.'
+          }
+        </p>
+      </aside>
+      <CashOfferForm />
+    </div>
+  </section>
+  <FinalCta title="Not sure which path fits?" text="Bring me the address and the timing. We will compare a listing and a direct offer in plain language." />
+</BaseLayout>

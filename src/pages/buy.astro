@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import BuyerForm from '../components/BuyerForm.astro';
+import FinalCta from '../components/FinalCta.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { photos } from '../data/photos';
+
+const steps = [
+  ['A first conversation', 'I ask about timing, cities, and what the house has to do. That conversation is the brief.'],
+  ['Money, with a lender you choose', 'I am not a lender. You choose who to talk with about a loan, or you tell me you are paying cash.'],
+  ['The search', 'This site does not search the MLS yet. Until it does, I send homes that match what you described.'],
+  ['Tours', 'We walk the ones worth your time and keep a short note on what held up.'],
+  ['Offer', 'When you want to write, we prepare it together. An offer is not an acceptance.'],
+  ['Through closing', 'Inspection, title, and dates follow the contract. I stay in that process with you.'],
+];
+---
+
+<BaseLayout
+  title="Buy a Home | Dan Shelhamer"
+  description="Buy a home in the Phoenix metro with a clear brief. Tell Dan Shelhamer what you need. On-site search is not live yet."
+>
+  <PageHero
+    kicker="Buy"
+    title="Buy with confidence."
+    lede="I will help you make the next move with a plan, whether this is your first house or your next one."
+  />
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        <p>The goal of this page is simple: I learn what you need, and you know what happens next. Nothing here promises a price or a closing date.</p>
+      </div>
+      <figure class="frame">
+        <Image src={photos.stucco} alt="A dry-climate modern house used as a stand-in photo, not a listing." widths={[700, 1100]} sizes="(min-width: 980px) 42vw, 100vw" loading="lazy" format="webp" quality={70} />
+        <figcaption class="photo-note">Stand-in photo, not a listing.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap" style="margin-top: 2rem;">
+      <ol class="benefit-grid" style="list-style: none; padding: 0;">
+        {steps.map(([title, text], index) => (
+          <li class="benefit">
+            <p class="eyebrow">{String(index + 1).padStart(2, '0')}</p>
+            <h2 style="font-size: 1.7rem;">{title}</h2>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap-narrow">
+      <BuyerForm />
+    </div>
+  </section>
+  <FinalCta title="Ready to look?" text="Send the criteria, or schedule a conversation and we will build the brief together." />
+</BaseLayout>

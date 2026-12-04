@@ -1,0 +1,39 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { defineConfig } from 'astro/config';
+import sitemap from '@astrojs/sitemap';
+
+function draftBlogSlugs() {
+  const dir = path.join(process.cwd(), 'src/content/blog');
+  if (!fs.existsSync(dir)) return [];
+
+  return fs
+    .readdirSync(dir)
+    .filter((file) => file.endsWith('.md'))
+    .filter((file) => {
+      const raw = fs.readFileSync(path.join(dir, file), 'utf8');
+      const frontmatter = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+      return frontmatter ? /^draft:\s*true\s*$/m.test(frontmatter[1]) : false;
+    })
+    .map((file) => file.replace(/\.md$/, ''));
+}
+
+const draftSlugs = draftBlogSlugs();
+
+export default defineConfig({
+  site: 'https://danshelhamerhomes.com',
+  trailingSlash: 'always',
+  redirects: {
+    '/blog': '/market-insights/',
+    '/blog/draft-selling-your-home': '/market-insights/draft-selling-your-home/',
+    '/blog/draft-questions-before-you-buy': '/market-insights/draft-questions-before-you-buy/',
+  },
+  integrations: [
+    sitemap({
+      filter: (page) => {
+        if (page.includes('/thank-you') || page.includes('/style-guide')) return false;
+        return !draftSlugs.some((slug) => page.includes(`/market-insights/${slug}`));
+      },
+    }),
+  ],
+});

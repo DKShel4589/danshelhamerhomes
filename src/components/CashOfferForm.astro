@@ -1,0 +1,50 @@
+---
+import ConsentField from './ConsentField.astro';
+import NetlifyForm from './NetlifyForm.astro';
+import { cities } from '../data/site';
+---
+
+<div class="form-card" id="cash-offer-form">
+  <p class="eyebrow">Cash offer</p>
+  <h2 id="cash-heading">Ask about a direct offer</h2>
+  <p class="form-intro">
+    Tell me about the house. I will talk through whether a direct purchase, a listing, or both are worth a look. This is not an instant offer.
+  </p>
+  <NetlifyForm name="cash-offer" labelledBy="cash-heading">
+    <div class="field-grid">
+      <div class="field">
+        <label for="cash-name">Name</label>
+        <input id="cash-name" name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="cash-email">Email</label>
+        <input id="cash-email" name="email" type="email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="cash-phone">Phone</label>
+        <input id="cash-phone" name="phone" type="tel" autocomplete="tel" required />
+      </div>
+      <div class="field">
+        <label for="cash-city">City</label>
+        <select id="cash-city" name="city" required>
+          <option value="">Select a city</option>
+          {cities.map((city) => <option value={city.name}>{city.name}</option>)}
+          <option value="Another Arizona city">Another Arizona city</option>
+        </select>
+      </div>
+      <div class="field" style="grid-column: 1 / -1;">
+        <label for="cash-address">Property address</label>
+        <input id="cash-address" name="property-address" type="text" autocomplete="street-address" required />
+      </div>
+    </div>
+    <div class="field">
+      <label for="cash-condition">Condition and timing</label>
+      <textarea id="cash-condition" name="notes" placeholder="Occupancy, repairs, and when you would want to close, if you know."></textarea>
+    </div>
+    <ConsentField id="cash-consent" />
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Request a conversation</button>
+    </div>
+    <p class="form-help">If I buy directly, I am the buyer, not your listing agent. The price and the date are part of the conversation, not a promise on this page.</p>
+  </NetlifyForm>
+</div>

@@ -1,0 +1,43 @@
+---
+import ConsentField from './ConsentField.astro';
+import NetlifyForm from './NetlifyForm.astro';
+
+interface Props {
+  id?: string;
+  heading?: string;
+  intro?: string;
+  formName?: string;
+  button?: string;
+}
+
+const {
+  id = 'newsletter',
+  heading = 'Notes from the Valley',
+  intro = 'A short email when I publish a market note worth reading. No account, and you can tell me to stop.',
+  formName = 'newsletter',
+  button = 'Sign up',
+} = Astro.props;
+const headingId = `${id}-heading`;
+---
+
+<div class="form-card" id={id}>
+  <p class="eyebrow">Email</p>
+  <h2 id={headingId}>{heading}</h2>
+  <p class="form-intro">{intro}</p>
+  <NetlifyForm name={formName} labelledBy={headingId}>
+    <div class="field-grid">
+      <div class="field">
+        <label for={`${id}-name`}>Name</label>
+        <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for={`${id}-email`}>Email</label>
+        <input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+      </div>
+    </div>
+    <ConsentField id={`${id}-consent`} />
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">{button}</button>
+    </div>
+  </NetlifyForm>
+</div>

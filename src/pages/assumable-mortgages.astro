@@ -1,0 +1,29 @@
+---
+import FinalCta from '../components/FinalCta.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Assumable Mortgages | Dan Shelhamer"
+  description="Dan Shelhamer explains what to verify before you pursue an assumable mortgage in Arizona. No rates are quoted on this page."
+>
+  <PageHero
+    kicker="Assumable mortgages"
+    title="A loan that might transfer is still a loan to verify."
+    lede="Some mortgages can be assumed. Many cannot. I will help you ask the right questions. I will not guess a rate or promise that a lender will approve the assumption."
+  />
+  <section class="section">
+    <div class="wrap prose" style="max-width: 760px;">
+      <h2>What we actually check</h2>
+      <ul>
+        <li>Whether that specific loan allows an assumption</li>
+        <li>What the lender requires from the buyer</li>
+        <li>The gap between the price and the remaining balance, and how you would cover it</li>
+        <li>The timeline, which is often longer than a new loan</li>
+      </ul>
+      <p>If an assumable loan is part of why a house interests you, say so early. It changes the offer, the calendar, and sometimes whether the house is the right one.</p>
+    </div>
+  </section>
+  <FinalCta title="Looking at a house with an assumable loan?" text="Send me the address. We will list what has to be confirmed before anyone treats the rate as real." />
+</BaseLayout>

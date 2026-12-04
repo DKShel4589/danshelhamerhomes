@@ -1,0 +1,50 @@
+---
+import { Image } from 'astro:assets';
+import FinalCta from '../components/FinalCta.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { photos } from '../data/photos';
+
+const plan = [
+  ['A personal analysis', 'I prepare a comparative market analysis and talk through price with you. It is not an automated estimate and not a promise of the sale price.'],
+  ['Preparation', 'What you fix, and what you leave, depends on the house and what you want to spend.'],
+  ['Photography and video', 'The listing plan includes professional photos and video so people can see the house before they ask to walk it.'],
+  ['A real launch', 'We decide when the home goes to a wider audience, including whether a coming-soon period helps.'],
+  ['Showings on your terms', 'Open houses happen only if you want them.'],
+  ['Negotiation through closing', 'I stay with you from the first offer through the contract. Dates come from that contract.'],
+];
+---
+
+<BaseLayout
+  title="Sell Your Home | Dan Shelhamer"
+  description="Sell your Arizona home with a plan. Dan Shelhamer prepares a personal market analysis, not an automated estimate."
+>
+  <PageHero
+    kicker="Sell"
+    title="Sell with strategy."
+    lede="A listing plan you can see, and a pricing conversation with me. If a direct cash sale might fit better, we compare that too."
+  />
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose">
+        <p>I work with sellers across the Valley, from a first sale to a house that needs a more careful launch. What runs, and when, depends on the home and on you.</p>
+        <p>If you want to skip the listing and ask about selling directly to me, that is a different role. I explain it on the <a href="/cash-offer/">cash offer page</a>.</p>
+        <p><a class="btn btn-primary" href="/home-valuation/">Request a home valuation</a></p>
+      </div>
+      <figure class="frame">
+        <Image src={photos.interior} alt="An interior used as a stand-in photo, not a listing." widths={[700, 1100]} sizes="(min-width: 980px) 42vw, 100vw" loading="lazy" format="webp" quality={70} />
+        <figcaption class="photo-note">Stand-in photo, not a listing.</figcaption>
+      </figure>
+    </div>
+    <div class="wrap benefit-grid" style="margin-top: 2.5rem;">
+      {plan.map(([title, text], index) => (
+        <article class="benefit">
+          <p class="eyebrow">{String(index + 1).padStart(2, '0')}</p>
+          <h2 style="font-size: 1.7rem;">{title}</h2>
+          <p>{text}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+  <FinalCta />
+</BaseLayout>

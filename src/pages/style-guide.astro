@@ -1,0 +1,130 @@
+---
+import ConsentField from '../components/ConsentField.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const colors = [
+  ['Obsidian Charcoal', '#202321', '35% · headlines, nav, buttons, footer'],
+  ['Warm Ivory', '#F7F5F0', '40% · page backgrounds'],
+  ['Desert Stone', '#B8AA98', '15% · bands, dividers, borders'],
+  ['Muted Olive', '#626B58', '7% · labels and eyebrows'],
+  ['Subtle Bronze', '#A58460', '3% · rules and small details'],
+];
+---
+
+<BaseLayout
+  title="Style guide | Dan Shelhamer"
+  description="Internal style guide for Dan Shelhamer’s website: color, type, logo, buttons, cards, and form fields."
+  noindex={true}
+>
+  <PageHero
+    kicker="Style guide"
+    title="The system, on one page."
+    lede="Palette, type, logos, buttons, cards, and form fields. This page is not indexed."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Color</h2>
+      <div class="swatch-grid" style="margin-top: 1rem;">
+        {
+          colors.map(([name, hex, use]) => (
+            <article class="swatch">
+              <i style={`background:${hex}`}></i>
+              <div>
+                <strong>{name}</strong>
+                <span>{hex}</span>
+                <span>{use}</span>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <h2>Type</h2>
+      <p class="eyebrow" style="margin-top: 1.25rem;">Eyebrow · Manrope</p>
+      <h2 style="font-size: clamp(2.4rem, 5vw, 4rem);">Cormorant Garamond for the headline.</h2>
+      <p class="lede">Manrope for body copy, navigation, and forms. Line height stays open enough to read on a phone. Nothing is set so thin that it disappears.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <h2>Logo</h2>
+      <div class="logo-grid" style="margin-top: 1rem;">
+        <figure class="plain-card" style="padding: 1.5rem; background: var(--ivory);">
+          <img src="/brand/wordmark-on-ivory.svg" alt="Dan Shelhamer wordmark on ivory" />
+          <figcaption class="photo-note">Primary wordmark, obsidian on ivory.</figcaption>
+        </figure>
+        <figure class="plain-card" style="padding: 1.5rem; background: var(--obsidian);">
+          <img src="/brand/wordmark-on-obsidian.svg" alt="Dan Shelhamer wordmark on obsidian" />
+          <figcaption class="photo-note" style="color: var(--stone);">Reverse wordmark.</figcaption>
+        </figure>
+        <figure class="plain-card" style="padding: 1rem; background: var(--ivory);">
+          <img src="/brand/monogram-on-ivory.svg" alt="DS monogram on ivory" />
+          <figcaption class="photo-note">Monogram, obsidian on ivory.</figcaption>
+        </figure>
+        <figure class="plain-card" style="padding: 1rem; background: var(--obsidian);">
+          <img src="/brand/monogram-on-obsidian.svg" alt="DS monogram on obsidian" />
+          <figcaption class="photo-note" style="color: var(--stone);">Monogram, ivory on obsidian. Used for the favicon and social profile.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <h2>Buttons</h2>
+      <div class="button-row">
+        <a class="btn btn-primary" href="#forms">Primary</a>
+        <a class="btn btn-secondary" href="#forms">Secondary</a>
+      </div>
+      <div class="button-row" style="background: var(--obsidian); padding: 1rem;">
+        <a class="btn btn-on-dark" href="#forms">On obsidian</a>
+        <a class="btn btn-ghost-dark" href="#forms">Ghost on obsidian</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap card-grid">
+      <article class="plain-card">
+        <p class="badge">Placeholder</p>
+        <h3>Card</h3>
+        <p>Ivory surface, one-pixel line, no heavy shadow.</p>
+        <a class="text-link" href="/buy/">Text link</a>
+      </article>
+      <article class="city-card">
+        <span>East Valley</span>
+        <strong>Mesa</strong>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="forms" style="padding-top: 0;">
+    <div class="wrap-narrow">
+      <h2>Form fields</h2>
+      <p class="lede">This sample is not a Netlify form. It does not submit.</p>
+      <form class="form-card" style="margin-top: 1rem;" onsubmit="return false;">
+        <div class="field">
+          <label for="sg-name">Name</label>
+          <input id="sg-name" name="name" type="text" />
+        </div>
+        <div class="field" style="margin-top: 1rem;">
+          <label for="sg-note">Note</label>
+          <textarea id="sg-note" name="note"></textarea>
+        </div>
+        <div style="margin-top: 1rem;">
+          <ConsentField id="sg-consent" />
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">Sample button</button>
+        </div>
+      </form>
+    </div>
+  </section>
+</BaseLayout>

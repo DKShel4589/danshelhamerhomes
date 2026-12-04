@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import FinalCta from '../../components/FinalCta.astro';
+import PageHero from '../../components/PageHero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { cities } from '../../data/site';
+
+const entries = await getCollection('communities');
+const ids = new Set(entries.map((entry) => entry.id));
+const slugs = new Set(cities.map((city) => city.slug));
+const missing = [...slugs].filter((slug) => !ids.has(slug));
+const extra = [...ids].filter((slug) => !slugs.has(slug));
+if (missing.length || extra.length) {
+  throw new Error(
+    `City list and community files differ. Missing files: ${missing.join(', ') || 'none'}. Extra files: ${extra.join(', ') || 'none'}.`,
+  );
+}
+---
+
+<BaseLayout
+  title="Arizona Communities | Dan Shelhamer"
+  description="Community guides for the Phoenix metro cities Dan Shelhamer serves, including Scottsdale, Gilbert, Mesa, Phoenix, and Paradise Valley."
+>
+  <PageHero
+    kicker="Communities"
+    title="The cities I work."
+    lede="Each page is a place for notes I am willing to stand behind. Right now they are placeholders, not market reports."
+  />
+  <section class="section">
+    <div class="wrap city-grid">
+      {
+        cities.map((city) => (
+          <a class="city-card" href={`/communities/${city.slug}/`}>
+            <span>{city.region}</span>
+            <strong>{city.name}</strong>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+  <FinalCta />
+</BaseLayout>

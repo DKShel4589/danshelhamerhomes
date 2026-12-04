@@ -1,0 +1,22 @@
+---
+import BuyerForm from '../components/BuyerForm.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Property Search | Dan Shelhamer"
+  description="Home search on Dan Shelhamer’s site is coming soon. Send your criteria and he will follow up. No account required."
+>
+  <PageHero
+    kicker="Search"
+    title="Explore homes, soon."
+    lede="A live MLS search is not on this site yet. You can still tell me what you want. Nothing here asks you to register just to look around the rest of the site."
+  />
+  <section class="section">
+    <div class="wrap-narrow">
+      <p class="note">Search homes coming soon. Until the search is connected, the form below is how I start a real search for you.</p>
+      <BuyerForm />
+    </div>
+  </section>
+</BaseLayout>

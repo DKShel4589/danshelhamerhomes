@@ -1,0 +1,35 @@
+---
+import ContactForm from '../components/ContactForm.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { brokerageAddressLine, filled, phoneHref, scheduleHref, site } from '../data/site';
+
+const address = brokerageAddressLine();
+const addressComplete = filled(site.brokerageStreet) && filled(site.brokerageCity) && filled(site.brokeragePostalCode);
+---
+
+<BaseLayout
+  title="Contact Dan Shelhamer"
+  description="Talk with Dan Shelhamer about buying, selling, a cash offer, or an investment question in Arizona."
+>
+  <PageHero
+    kicker="Contact"
+    title="Let's talk real estate."
+    lede="Send a note, or schedule a conversation once my booking link is live. I follow up by phone, text, or email."
+  />
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <ul class="footer-links" style="color: inherit;">
+          <li><span class="eyebrow">Phone</span><br /><strong>{filled(site.phone) ? <a href={phoneHref(site.phone)}>{site.phone}</a> : 'To be added'}</strong></li>
+          <li><span class="eyebrow">Email</span><br /><strong>{filled(site.email) ? <a href={`mailto:${site.email}`}>{site.email}</a> : 'To be added'}</strong></li>
+          <li><span class="eyebrow">Office</span><br /><strong>{addressComplete ? address : 'To be added'}</strong></li>
+          <li><span class="eyebrow">Brokerage</span><br /><strong>{site.brokerage}</strong></li>
+        </ul>
+        <p class="note" style="margin-top: 1.25rem;">Phone, email, and the office address are not published yet. The form is the way to reach me.</p>
+        <p><a class="btn btn-secondary" href={scheduleHref()}>Schedule a conversation</a></p>
+      </div>
+      <ContactForm />
+    </div>
+  </section>
+</BaseLayout>

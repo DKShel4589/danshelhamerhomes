@@ -1,0 +1,31 @@
+---
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Terms of Use | Dan Shelhamer"
+  description="Template terms for Dan Shelhamer’s website. Review them with the brokerage before launch."
+>
+  <PageHero
+    kicker="Terms"
+    title="Terms of use"
+    lede="Starter terms. They are not legal advice, and my brokerage should review them before launch."
+  />
+  <section class="section">
+    <div class="wrap prose" style="max-width: 740px;">
+      <aside class="note"><strong>Template for review.</strong> Drafted December 4, 2026.</aside>
+      <h2>What this site is</h2>
+      <p>danshelhamerhomes.com is general information about working with {site.name}. It is not a listing catalog and not an offer to buy or sell a specific property. Photos marked as examples or stand-ins are not my listings.</p>
+      <h2>No automated value and no live search</h2>
+      <p>A home valuation request asks me for a personal market analysis. It does not produce an automated estimate. Property search on the site is not available in this version.</p>
+      <h2>Cash offers</h2>
+      <p>If I buy a home directly, I am acting as a principal buyer, not as the seller’s agent. Pages about cash sales do not promise an offer, a price, or a closing date.</p>
+      <h2>Not legal, tax, or lending advice</h2>
+      <p>Nothing here is legal, tax, or lending advice. Loan questions belong with a lender you choose.</p>
+      <h2>Contact</h2>
+      <p>Questions about these terms can go through the <a href="/contact/">contact page</a>.</p>
+    </div>
+  </section>
+</BaseLayout>
