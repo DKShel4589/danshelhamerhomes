@@ -6,6 +6,13 @@ const current = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro
 function active(href: string) {
   return current === href || (href !== '/' && current.startsWith(href));
 }
+
+const buyIndex = nav.findIndex((item) => item.href === '/buy/');
+const primaryNav = [
+  ...nav.slice(0, buyIndex + 1),
+  { href: '/assumable-mortgages/', label: 'Assumable Loans' },
+  ...nav.slice(buyIndex + 1),
+];
 ---
 
 <header class="site-header">
@@ -20,7 +27,7 @@ function active(href: string) {
     </button>
     <nav id="site-nav" class="site-nav" aria-label="Primary">
       {
-        nav.map((item) => (
+        primaryNav.map((item) => (
           <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>
             {item.label}
           </a>
