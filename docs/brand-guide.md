@@ -97,7 +97,7 @@ Do not say: “dream home awaits,” “opening doors,” “trusted real estate
 | `/property-search/` | Search coming soon, plus the buyer form. |
 | `/home-valuation/` | Personal CMA request. |
 | `/new-construction/` | How Dan approaches a builder contract. |
-| `/assumable-mortgages/` | What to verify. No quoted rates. |
+| `/assumable-mortgages/` | Plain-English FHA, VA, and USDA guide, plus the assumable home alert form. Payment examples are labeled hypothetical. |
 | `/communities/` | City hub. |
 | `/communities/[city]/` | One SEO page per city. Copy is placeholder. |
 | `/market-insights/` | The blog. Draft posts stay noindex. |
@@ -157,7 +157,8 @@ Each page has one next step.
 | Invest | `investment-inquiry` form |
 | Market insights | `newsletter` form, and a `market-report` signup until a real PDF exists |
 | Contact | `contact` form, plus Schedule a Conversation |
-| New construction, assumable mortgages, communities, about | Schedule a Conversation |
+| Assumable mortgages | `assumable-alert` form |
+| New construction, communities, about | Schedule a Conversation |
 
 Every public form posts to Netlify with a honeypot field named `bot-field` and a required consent checkbox for contact by phone call, text, and email.
 

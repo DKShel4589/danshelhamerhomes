@@ -11,9 +11,14 @@ interface Props {
    * waist crops to head and torso where the column is too narrow for the full figure.
    */
   crop?: 'full' | 'waist';
+  /** Override the sitewide alt when this portrait is used in a specific article. */
+  alt?: string;
+  /** Responsive sizes hint. Defaults match the full or waist crop. */
+  sizes?: string;
 }
 
-const { loading = 'lazy', crop = 'full' } = Astro.props;
+const { loading = 'lazy', crop = 'full', alt = site.headshotAlt, sizes } = Astro.props;
+const pictureSizes = sizes ?? (crop === 'waist' ? '(min-width: 980px) 340px, 88vw' : '(min-width: 980px) 420px, 92vw');
 ---
 
 <figure class:list={['headshot', crop === 'waist' && 'headshot--waist']}>
@@ -22,8 +27,8 @@ const { loading = 'lazy', crop = 'full' } = Astro.props;
     formats={['avif', 'webp']}
     fallbackFormat="webp"
     widths={[480, 720, 960, 1122]}
-    sizes={crop === 'waist' ? '(min-width: 980px) 340px, 88vw' : '(min-width: 980px) 420px, 92vw'}
-    alt={site.headshotAlt}
+    sizes={pictureSizes}
+    alt={alt}
     loading={loading}
   />
 </figure>

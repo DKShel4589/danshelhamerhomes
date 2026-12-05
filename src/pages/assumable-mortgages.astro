@@ -1,29 +1,694 @@
 ---
+import AssumableAlertForm from '../components/AssumableAlertForm.astro';
 import FinalCta from '../components/FinalCta.astro';
+import Headshot from '../components/Headshot.astro';
 import PageHero from '../components/PageHero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { phoneHref, site } from '../data/site';
+
+const pageUrl = `${site.url}/assumable-mortgages/`;
+const agentId = `${site.url}/#dan-shelhamer`;
+const brokerageLine =
+  'Dan Shelhamer, REALTOR®, Swift Home Team at Done Deal Realty, AZ license SA708630000.';
+const educationLine =
+  'Information on this page is for education. It is not legal, tax, or mortgage advice and is not an offer of credit. Lenders and servicers make all credit decisions. Assumption approval, rates, balances, fees, and timelines must be verified for each loan.';
+
+const faqs: { q: string; a: string }[] = [
+  {
+    q: 'What is an assumable mortgage?',
+    a: 'An assumable mortgage is a home loan that a buyer can take over from the seller, keeping the original interest rate, remaining balance, and remaining term. The buyer must be approved by the loan servicer, and the buyer must pay the seller the difference between the sale price and the loan balance. FHA and VA loans are the types most often assumed.',
+  },
+  {
+    q: 'Which types of mortgages can be assumed?',
+    a: 'FHA and VA loans can be assumed with lender approval, and USDA guaranteed loans can be assumed with USDA approval. Most conventional fixed-rate loans cannot be assumed. Some conventional adjustable-rate loans can, depending on the plan and the loan documents. The loan documents and servicer make the final call.',
+  },
+  {
+    q: 'Can I assume an FHA loan?',
+    a: 'Yes, if the servicer approves you. For FHA loans closed on or after December 15, 1989, HUD requires the buyer to intend to live in the home as a principal residence or approved second home, and the servicer must manually underwrite the buyer. HUD does not require a minimum cash investment for the assumption itself, but the buyer still has to pay the seller\'s equity.',
+  },
+  {
+    q: 'Can a non-Veteran assume a VA loan?',
+    a: 'Yes. A buyer who is not a Veteran can assume a VA loan if they meet VA\'s credit and income standards and the loan is current. The seller\'s VA entitlement stays tied to the loan unless an eligible Veteran buyer assumes it and completes a substitution of entitlement.',
+  },
+  {
+    q: 'What happens to the seller\'s VA entitlement when a buyer assumes the loan?',
+    a: 'It depends on the buyer. If a non-Veteran assumes the loan, the seller\'s entitlement stays tied to that loan until it is paid in full. If an eligible Veteran with enough entitlement assumes it and completes a substitution of entitlement, VA can restore the seller\'s entitlement. The buyer must plan to occupy the home.',
+  },
+  {
+    q: 'How much cash do I need to assume a mortgage?',
+    a: 'You need enough cash to cover the equity gap, which is the sale price minus the loan balance, plus closing costs and fees. A home that sells for $450,000 with a $300,000 balance has a $150,000 gap. Some buyers use a second loan to cover part of it, if the servicer and a second lender allow it. I can connect buyers with local lenders that offer this, and buyers are free to choose their own lender.',
+  },
+  {
+    q: 'How long does an assumption take?',
+    a: 'It is usually longer than a standard purchase. For VA loans processed by a servicer with automatic authority, VA\'s rules require the servicer to decide within 45 calendar days of receiving a complete package, and that clock starts only when the file is complete. FHA timelines depend on the servicer. In one VA assumption I handled, the transaction took about 100 days from contract to close. That is one real example, not a typical figure, and other files can be shorter or longer. Ask for the servicer\'s expected timeline in writing before you write an offer.',
+  },
+  {
+    q: 'Is the seller still responsible for the loan after an assumption?',
+    a: 'It depends on the loan and the approval. For FHA, HUD form HUD-92210.1 releases the original owner when the buyer is approved and assumes the debt. For VA, an approved assumption releases the seller from the loan. For USDA, the federal rule says the seller generally stays liable. Always get the release in writing.',
+  },
+  {
+    q: 'What fees come with an assumption?',
+    a: 'FHA allows the servicer to charge a processing fee of up to $1,800, plus other allowed costs. VA charges a 0.5% funding fee on an assumption, paid at closing and not financed, unless the buyer is exempt, and caps the servicer\'s processing fee. Title, recording, and other normal closing costs may also apply. Fees can change, so confirm them with the servicer.',
+  },
+  {
+    q: 'How do I find homes with assumable mortgages in Arizona?',
+    a: 'There is no complete public list. Start with homes bought with FHA or VA loans, search listing remarks and financing details, ask listing agents about the loan, and confirm the loan type and rate with the seller and the servicer. An agent who works with assumptions can run this search for you and verify the loan before you spend time on an offer.',
+  },
+  {
+    q: 'Is an assumable mortgage worth it?',
+    a: 'It can be, when the existing rate is meaningfully lower than the rate on a new loan and the buyer can cover the equity gap. It is usually not worth it when the gap is large and has to be financed at a higher rate, or when the servicer\'s process would not fit the buyer\'s timeline. Comparing real numbers is the only reliable test.',
+  },
+];
+
+const pageSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${pageUrl}#article`,
+      headline: 'Assumable Mortgages in Greater Phoenix: A Plain-English Guide for Buyers and Sellers',
+      description:
+        'How assumable mortgages work in Arizona: FHA, VA and USDA rules, the equity gap, timelines, and how to find homes.',
+      mainEntityOfPage: pageUrl,
+      url: pageUrl,
+      datePublished: '2026-12-04',
+      dateModified: '2026-12-04',
+      inLanguage: 'en-US',
+      author: { '@id': agentId },
+      publisher: { '@id': agentId },
+      about: ['Assumable mortgages', 'FHA loan assumption', 'VA loan assumption', 'Arizona real estate'],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'Assumable mortgages', item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: faqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.q,
+        acceptedAnswer: { '@type': 'Answer', text: faq.a },
+      })),
+    },
+  ],
+};
 ---
 
 <BaseLayout
-  title="Discover the Power of Assumable Mortgages | Dan Shelhamer"
-  description="Dan Shelhamer helps Arizona buyers understand when a mortgage might be assumable, and what the lender still has to approve."
+  title="Assumable Mortgages in Arizona: FHA and VA Guide | Dan Shelhamer"
+  description="How assumable mortgages work in Arizona: FHA, VA and USDA rules, the equity gap, timelines, and how to find homes. A plain guide from Dan Shelhamer."
+  ogType="article"
+  extraSchema={pageSchema}
 >
   <PageHero
     kicker="Assumable mortgages"
-    title="Discover the Power of Assumable Mortgages."
-    lede="Some loans can transfer to a buyer. When that is a real possibility, it can change the payment and the offer. The lender still has to approve it, and I will not guess a rate."
+    title="Assumable Mortgages in Greater Phoenix: A Plain-English Guide for Buyers and Sellers"
+    lede={`By ${brokerageLine} Federal rules in this guide were checked against HUD, VA, and USDA sources on December 4, 2026. Last reviewed: December 4, 2026.`}
   />
   <section class="section">
-    <div class="wrap prose" style="max-width: 760px;">
-      <h2>What we actually check</h2>
+    <article class="wrap prose guide">
+      <h2>The short answer</h2>
+      <p>An assumable mortgage lets a buyer take over the seller's existing home loan, including its interest rate and remaining balance, instead of getting a brand-new loan. In practice, FHA and VA loans are the ones most often assumed, because those programs allow it. The buyer still has to be approved by the seller's loan servicer, and the buyer has to cover the gap between the sale price and the remaining loan balance.</p>
+      <p>That gap is the catch, and it is why assumptions are not for everyone. If a seller owes $300,000 on a home that sells for $450,000, the buyer has to bring the other $150,000 in cash or find a second loan. When the numbers work, the lower rate can meaningfully change the monthly payment. When they do not, a traditional loan is usually the better path.</p>
+      <p>I will not guess at your rate, your approval, or your timeline. What I can do is help you confirm what the loan actually allows, run the real numbers, and write an offer that protects you if the servicer says no.</p>
+
+      <h2>What an assumable mortgage is</h2>
+      <p>When you buy a home the usual way, you get a new loan at today's rates and the seller's loan is paid off at closing. With an assumption, the buyer instead steps into the seller's existing loan. The interest rate on the loan note does not reset. The remaining balance and remaining term carry over, and the buyer makes the payments from that point on.</p>
+      <p>HUD, which oversees FHA loans, defines an assumption as the transfer of an existing mortgage obligation from the existing borrower to the assuming borrower. Most loans contain a "due-on-sale" clause that lets the lender demand full repayment if the home is sold without the lender's written consent. A formal assumption is the lender's written consent, which is why approval is not optional. Federal law (the Garn-St Germain Act) generally allows lenders to enforce due-on-sale clauses, so a handshake deal or an informal "take over my payments" arrangement can put both the buyer and the seller at real risk.</p>
+      <figure class="diagram">
+        <ol class="flow">
+          <li>
+            <strong>Seller</strong>
+            <span>Has the existing loan, including its rate and remaining balance.</span>
+          </li>
+          <li>
+            <strong>Servicer</strong>
+            <span>Reviews the buyer and gives written approval. That approval is the assumption.</span>
+          </li>
+          <li>
+            <strong>Buyer</strong>
+            <span>Takes over the rate, the balance, and the remaining term, and covers the equity gap.</span>
+          </li>
+        </ol>
+        <figcaption id="flow-caption">Diagram showing an assumable mortgage moving from the seller to the buyer after the loan servicer approves the buyer.</figcaption>
+      </figure>
+
+      <h2>Which loans can be assumed</h2>
+      <p>Not every mortgage can be assumed. The loan type and its documents decide. The table below is a summary, and the sections after it explain each one.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Summary table of whether FHA, VA, USDA, and conventional loans can be assumed.</caption>
+          <thead>
+            <tr>
+              <th scope="col">Loan type</th>
+              <th scope="col">Can it be assumed?</th>
+              <th scope="col">Who approves</th>
+              <th scope="col">Key buyer requirement</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">FHA</th>
+              <td>Yes, with servicer approval</td>
+              <td>The loan servicer, through a HUD-approved underwriter</td>
+              <td>Creditworthy; for loans closed on or after December 15, 1989, must plan to live in the home</td>
+            </tr>
+            <tr>
+              <th scope="row">VA</th>
+              <td>Yes, with servicer or VA approval</td>
+              <td>The servicer if it has VA automatic authority, otherwise VA</td>
+              <td>Creditworthy and loan current; the buyer does not have to be a Veteran</td>
+            </tr>
+            <tr>
+              <th scope="row">USDA guaranteed</th>
+              <td>Yes, with USDA approval</td>
+              <td>The lender, with USDA Rural Development approval</td>
+              <td>Must meet USDA program eligibility</td>
+            </tr>
+            <tr>
+              <th scope="row">Conventional</th>
+              <td>Fixed-rate loans generally no; some adjustable-rate loans yes</td>
+              <td>The servicer, per the loan documents</td>
+              <td>Creditworthy; depends on the loan</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>FHA loans</h3>
+      <p>FHA loans are assumable. For an FHA loan that closed on or after December 15, 1989, HUD's Handbook 4000.1 requires the person assuming the loan to intend to occupy the home as a principal residence (or a HUD-approved second home). That means investors cannot assume newer FHA loans to rent them out.</p>
+      <p>The buyer is underwritten by the seller's servicer or its approved agent, and the review is manual rather than automated. HUD does not require a new appraisal or a minimum cash investment for the assumption itself: the buyer may assume the full outstanding balance. HUD caps the servicer's processing fee at $1,800 for an FHA assumption, and sellers may contribute toward the buyer's actual closing costs within HUD's interested-party rules. When the process is completed correctly, HUD form HUD-92210.1 (Approval of Purchaser and Release of Seller) releases the original owner from the loan.</p>
+
+      <h3>VA loans</h3>
+      <p>VA loans are assumable, and the buyer does not have to be a Veteran. Any buyer who meets VA's credit and income standards can assume a VA-guaranteed loan, as long as the loan is current at closing. If the servicer holds VA "automatic authority," the servicer reviews and decides the assumption. If it does not, the package goes to the VA regional loan center for approval.</p>
+      <p>VA requires a 0.5% funding fee on an assumption, paid at closing and not financed into the loan. Veterans and others who are exempt from the VA funding fee, such as those receiving compensation for a service-connected disability, are exempt on an assumption too. VA also caps the servicer's processing fee. The seller's entitlement is a separate question, covered below.</p>
+
+      <h3>USDA guaranteed loans</h3>
+      <p>USDA guaranteed loans can be assumed with approval from USDA Rural Development. Under the federal rule (7 CFR 3555.256), the buyer must meet the program's eligibility requirements, the property must meet USDA's site and dwelling standards, and a new guarantee fee based on the remaining balance applies. The seller generally stays personally liable on the debt. If new loan terms are used instead of the original ones, the rate cannot exceed the rate on the original loan.</p>
+
+      <h3>Conventional loans</h3>
+      <p>Most conventional fixed-rate loans are not assumable. Fannie Mae's Selling Guide, for example, says conventional fixed-rate loans are not assumable as of the note date. Some conventional adjustable-rate mortgages can be assumed, but plans differ and some are restricted, so the loan documents and the servicer decide. Be cautious of anyone who says a conventional loan can simply be "taken subject to" without lender approval, because the due-on-sale clause can still be enforced.</p>
+
+      <h2>What a buyer has to qualify for</h2>
+      <p>An assumption is not a shortcut around underwriting. The servicer reviews the buyer much as a new lender would: credit history, income, existing debts, and the plan to occupy the home. For FHA, HUD requires manual underwriting. For VA, the loan must be current, and the buyer must meet VA's credit and income standards. Some servicers add their own paperwork, and they differ in how organized and fast they are.</p>
+      <p>A buyer should also be able to answer two practical questions before writing an offer:</p>
+      <ol>
+        <li>How will I cover the gap between the price and the balance?</li>
+        <li>Can I afford the payment, including taxes, insurance, and any HOA dues, on top of the loan payment?</li>
+      </ol>
+      <p>The loan's low rate does not change either answer. It only lowers one part of the monthly cost.</p>
+
+      <h2>How an assumption works, step by step</h2>
+      <p>Timelines vary by servicer, so treat this as a typical order of events, not a schedule.</p>
+      <ol>
+        <li>
+          <strong>Confirm the loan.</strong> With the seller's permission, we confirm the loan type (FHA, VA, USDA, or conventional), current balance, interest rate, remaining term, whether it is current, and whether there is mortgage insurance and an escrow account. A rate someone heard about is not the same as a rate on a statement.
+        </li>
+        <li>
+          <strong>Run the numbers.</strong> We calculate the gap, the cash needed to close, and the monthly payment with taxes and insurance, and compare it to a traditional loan at today's quotes.
+        </li>
+        <li>
+          <p><strong>Write the offer around the approval.</strong> In Arizona, I use the Arizona Association of REALTORS® Loan Assumption Addendum (January 2014) with the purchase contract. In plain terms, that addendum is how the parties put the assumption into the contract. It lets the sale be made contingent on the buyer qualifying to assume the existing first loan, with a deadline shortly before close of escrow. It also gives the buyer a period, starting from contract acceptance or from receiving the loan's terms, whichever is later, to review and accept those terms. Buyer and seller agree to cooperate with the lender so the assumption can be completed.</p>
+          <p>The addendum addresses seller liability: if the seller does not receive an unconditional written release from the lender, the seller can remain responsible if the buyer later defaults. The sale can be made contingent on the seller getting notice that the lender intends to release them. It also warns that if the loan has a due-on-sale clause, the lender could demand full payment or start foreclosure, even if payments are current, unless the lender gives a written waiver.</p>
+          <p>The form records the loan type, interest rate, payment, balance, and how any difference between the price and the loan balance will be paid. It covers mortgage insurance the buyer would take on, how impound or escrow accounts are brought current and prorated, and who pays assumption and transfer fees. There is an optional seller review of the buyer's credit, with short response deadlines if that option is used. The addendum states that brokers are not licensed to advise on the risks of an assumption, and it directs the parties to qualified professionals, including a licensed Arizona attorney.</p>
+          <p>The January 2014 form does not have a pre-printed section on VA entitlement. If entitlement matters in the sale, that issue should be discussed separately and, if needed, written into the additional terms or another appropriate document. I do not reprint the form here, because it is an Arizona Association of REALTORS® copyrighted form.</p>
+        </li>
+        <li>
+          <strong>Apply with the seller's servicer.</strong> The buyer applies to the existing loan's servicer, not to a new lender, and provides income, asset, and credit documents.
+        </li>
+        <li>
+          <strong>Servicer underwriting and decision.</strong> For VA loans handled by a servicer with automatic authority, VA's rules require the servicer to decide within 45 calendar days of receiving a complete package. That clock starts only when the file is complete, so real timelines are often longer than the number suggests. The assumption section of HUD's FHA handbook does not state a comparable single deadline, so ask the servicer for its expected timeline in writing.
+        </li>
+        <li>
+          <strong>Close and release.</strong> At closing, the buyer takes over the loan and the seller is released from liability when the lender or VA approves the assumption. The seller should have the release in writing. Timelines vary by servicer and by file. In one VA assumption I handled, the transaction took about 100 days from contract to close. That is one real example, not a typical figure, and other files can be shorter or longer.
+        </li>
+      </ol>
+      <p>Because approval is never guaranteed, I like to plan a backup financing path from the start. That keeps a denied assumption from turning into a failed purchase.</p>
+
+      <h2>The equity gap, and how buyers cover it</h2>
+      <p>The equity gap is the sale price minus the loan balance being assumed. It is the part of the price the assumed loan does not cover, and the buyer has to pay it at closing.</p>
+      <figure class="diagram">
+        <div class="gap-chart">
+          <p class="gap-kicker">Illustrative example, not a listing</p>
+          <div class="gap-bar">
+            <div class="gap-loan">
+              <span>Assumed loan</span>
+              <strong>$300,000</strong>
+            </div>
+            <div class="gap-equity">
+              <span>Equity gap</span>
+              <strong>$150,000</strong>
+            </div>
+          </div>
+          <p class="gap-total">Example price: $450,000</p>
+        </div>
+        <figcaption id="gap-caption">Bar chart of a $450,000 example home price split into a $300,000 assumed loan balance and a $150,000 equity gap paid by the buyer.</figcaption>
+      </figure>
+      <p>Ways buyers cover it, depending on the loan program and the servicer:</p>
       <ul>
-        <li>Whether that specific loan allows an assumption</li>
-        <li>What the lender requires from the buyer</li>
-        <li>The gap between the price and the remaining balance, and how you would cover it</li>
-        <li>The timeline, which is often longer than a new loan</li>
+        <li><strong>Cash.</strong> Savings, sale proceeds from another home, or other eligible funds. This is the simplest route.</li>
+        <li><strong>A second loan.</strong> Some buyers add a second mortgage or other subordinate financing behind the assumed loan. Whether this is allowed, and on what terms, depends on the first loan's program rules, the servicer, and the second lender. Second loans usually carry a higher rate than the assumed loan, so the blended payment is higher than the assumed payment alone. I can connect buyers with local lenders that offer this kind of second loan, and buyers are free to choose their own lender. Availability still depends on the loan, the servicer, and the lender's own guidelines.</li>
+        <li><strong>Negotiating the price or terms.</strong> A seller may be willing to adjust the price or structure the deal differently, but a low-rate loan does not guarantee a higher price or a lower one.</li>
       </ul>
-      <p>If an assumable loan is part of why a house interests you, say so early. It changes the offer, the calendar, and sometimes whether the house is the right one.</p>
-    </div>
+      <p>The gap is also why assumptions tend to suit buyers with substantial cash, or sellers with lower balances relative to price. A seller who bought recently with a small down payment may owe nearly the full price, which leaves almost no gap to fill and makes the assumption attractive to a wider group of buyers.</p>
+
+      <h2>VA entitlement: what sellers need to know</h2>
+      <p>A Veteran who sells with a VA loan should understand one thing before agreeing to an assumption: what happens to their VA entitlement.</p>
+      <p>If a non-Veteran assumes the loan, or a Veteran assumes it without a substitution of entitlement, the seller's entitlement stays tied up in that loan until it is paid off. That can reduce the amount the seller can use on a future VA loan. If an eligible Veteran buyer assumes the loan and completes a "substitution of entitlement" (often called SOE), the seller's entitlement can be restored. The buyer must be eligible for a VA Certificate of Eligibility, have enough available entitlement, and plan to occupy the home. VA's form explains that a substitution may not be completed with a mixed Veteran and non-Veteran buyer unless they are married.</p>
+      <p>If you are a VA seller, ask the servicer, VA, or a VA-experienced lender how the sale would affect your remaining entitlement before you accept an offer. This is a financial planning question, and I am not a lender or VA representative.</p>
+
+      <h2>Assumption vs. a new loan: an illustrative payment comparison</h2>
+      <p class="note"><strong>This is a made-up example to show the math. It is not a real listing, a market rate, a quote, or a prediction. The rates below are hypothetical. Real rates change daily, so ask a lender for a current quote.</strong></p>
+      <p>The example home sells for $450,000. The seller's loan has a $300,000 remaining balance at 2.25% with 27 years (324 months) left. We compare the principal-and-interest payment only. It does not include property taxes, homeowners insurance, mortgage insurance, HOA dues, or closing costs.</p>
+      <p>The monthly payment formula is: payment = loan amount &times; i &divide; (1 - (1 + i)^-n), where i is the monthly interest rate (the annual rate divided by 12) and n is the number of monthly payments.</p>
+      <p><strong>Example 1: the buyer pays the whole gap in cash</strong></p>
+      <div class="table-wrap compact">
+        <table>
+          <caption>Illustrative comparison of monthly principal-and-interest payments for an assumed loan versus a new loan at hypothetical rates.</caption>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">Assume the seller's loan</th>
+              <th scope="col">New loan with the same cash down</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Price</th>
+              <td>$450,000</td>
+              <td>$450,000</td>
+            </tr>
+            <tr>
+              <th scope="row">Cash toward the price</th>
+              <td>$150,000</td>
+              <td>$150,000</td>
+            </tr>
+            <tr>
+              <th scope="row">Loan amount</th>
+              <td>$300,000</td>
+              <td>$300,000</td>
+            </tr>
+            <tr>
+              <th scope="row">Interest rate</th>
+              <td>2.25%</td>
+              <td>6.50% (hypothetical)</td>
+            </tr>
+            <tr>
+              <th scope="row">Term remaining</th>
+              <td>27 years</td>
+              <td>30 years</td>
+            </tr>
+            <tr>
+              <th scope="row">Principal-and-interest payment</th>
+              <td>about $1,236 per month</td>
+              <td>about $1,896 per month</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The difference in this example is about $660 per month, or about $7,919 per year. Both buyers put in the same cash, so the comparison is like for like. The assumption buyer's extra benefit is entirely the lower rate.</p>
+      <p><strong>Example 2: the buyer has less cash and uses a second loan</strong></p>
+      <div class="table-wrap compact">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col">Assume the loan plus a second loan</th>
+              <th scope="col">New loan with the same cash down</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Price</th>
+              <td>$450,000</td>
+              <td>$450,000</td>
+            </tr>
+            <tr>
+              <th scope="row">Cash toward the price</th>
+              <td>$50,000</td>
+              <td>$50,000</td>
+            </tr>
+            <tr>
+              <th scope="row">Loan(s)</th>
+              <td>$300,000 at 2.25%, 27 years remaining, plus $100,000 second loan at 8.00% (hypothetical), 20 years</td>
+              <td>$400,000 at 6.50% (hypothetical), 30 years</td>
+            </tr>
+            <tr>
+              <th scope="row">Combined principal-and-interest payment</th>
+              <td>about $1,236 plus about $836, about $2,073 per month</td>
+              <td>about $2,528 per month</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The difference here is about $455 per month. It is smaller because the second loan costs more. This example also leaves out mortgage insurance, which could apply to a low-down-payment traditional loan and, depending on the program, to an assumed loan. Some local lenders offer second loans behind an assumed loan, but that is not true of every lender, so treat this as a picture of the mechanics, not a promise that such a loan will be available for you.</p>
+      <p>What the math shows: the benefit comes from the rate difference on the assumed balance, and it shrinks when the gap has to be financed at a higher rate. What it does not show: your actual rate, closing costs, taxes, or whether you would qualify.</p>
+
+      <h2>Pros and cons</h2>
+      <p><strong>Potential advantages</strong></p>
+      <ul>
+        <li>A lower interest rate than a new loan, when the existing rate is lower than current rates.</li>
+        <li>A lower monthly payment on the assumed balance.</li>
+        <li>Fewer origination-type costs in some cases. HUD caps FHA assumption processing at $1,800, and VA charges a 0.5% funding fee unless exempt. Compare these to the cost of a new loan.</li>
+        <li>For FHA, no new appraisal is required for the assumption itself, though a second lender may want one.</li>
+        <li>A marketing advantage for a seller whose loan has a low rate.</li>
+      </ul>
+      <p><strong>Potential drawbacks</strong></p>
+      <ul>
+        <li>The equity gap can require a lot of cash.</li>
+        <li>Approval is not guaranteed and can take longer than a new loan.</li>
+        <li>Many listings do not mention an assumable loan, so the search takes effort.</li>
+        <li>You inherit the loan's remaining term, not a fresh 30 years, so the payment on the balance may be higher than a re-amortized loan would produce.</li>
+        <li>Mortgage insurance on the existing loan may continue. Ask the servicer how.</li>
+        <li>Second loans add cost and complexity.</li>
+      </ul>
+
+      <h2>How to find assumable homes in Arizona</h2>
+      <p>There is no single list of assumable homes, and a listing that does not mention an assumable loan is not proof the loan cannot be assumed. Here is how I approach the search:</p>
+      <ul>
+        <li><strong>Start with the loan type and the era.</strong> Homes bought with FHA or VA loans during a period of lower interest rates are the most likely candidates. The loan date and type matter more than the neighborhood.</li>
+        <li><strong>Search listing details.</strong> I look at listing remarks and financing fields in the MLS for mentions of assumable financing. Many listing agents do not mention it, so I do not rely on remarks alone.</li>
+        <li><strong>Use public records as a clue, not an answer.</strong> County recorder records can show the lender and the original loan amount on a recorded deed of trust. They do not reliably show the loan type or the current rate, so they never replace confirming with the owner and servicer.</li>
+        <li><strong>Ask directly.</strong> With a seller's permission, a servicer statement shows the rate, balance, and loan type. For homes of interest, I will ask the listing agent whether the loan is FHA or VA and whether the seller is open to an assumption.</li>
+        <li><strong>Set up an alert.</strong> Join the <a href="#assumable-alert">Assumable Home Alert</a> on this page. I will follow up when I find a home that may fit your criteria and explain what still has to be verified before anyone treats the loan as assumable.</li>
+      </ul>
+      <p>Searches should cover the areas that fit your plans: Mesa, Gilbert, Chandler, Queen Creek, Scottsdale, Phoenix, and the surrounding East Valley. My <a href="/communities/">community pages</a> cover <a href="/communities/mesa/">Mesa</a>, <a href="/communities/gilbert/">Gilbert</a>, <a href="/communities/chandler/">Chandler</a>, <a href="/communities/queen-creek/">Queen Creek</a>, <a href="/communities/scottsdale/">Scottsdale</a>, and <a href="/communities/phoenix/">Phoenix</a>.</p>
+
+      <h2>If you are selling a home with an assumable loan</h2>
+      <p>If you own a home with an FHA or VA loan at a rate below today's market, that loan may be part of what makes your home appealing. Here is what I help sellers think through:</p>
+      <ul>
+        <li><strong>Confirm what you have.</strong> Pull the latest statement. Confirm the loan type, rate, balance, whether it is current, and whether any second liens or home equity lines exist. Those must be paid or handled at closing.</li>
+        <li><strong>Decide whether to advertise it.</strong> Marketing the assumable loan can widen your buyer pool to people who want the rate. It also narrows it, because the buyer has to cover your equity. I usually recommend marketing it alongside a traditional sale, not instead of one.</li>
+        <li><strong>Understand your liability.</strong> For FHA, the seller is released when the lender approves the buyer and completes the paperwork. For VA, an approved assumption releases the seller from the loan, but entitlement is a separate issue (see above). For USDA, the seller generally stays liable. Get the release in writing.</li>
+        <li><strong>Expect a longer timeline.</strong> An assumption can take longer than a standard closing, and the seller needs to cooperate with the servicer. In one VA assumption I handled, closing took about 100 days. That is one example, not a typical figure.</li>
+        <li><strong>Compare it with other paths.</strong> Sometimes the better move is an ordinary sale, and sometimes a direct cash offer. See my <a href="/sell/">sell page</a> for the standard route, and my <a href="/cash-offer/">cash offer page</a> for the alternative. For a starting estimate of your home's value, use the <a href="/home-valuation/">home valuation page</a>.</li>
+      </ul>
+      <p>A low-rate loan does not guarantee a higher sale price. It is a feature buyers may value, and the market decides how much.</p>
+
+      <h2>Common pitfalls</h2>
+      <ul>
+        <li><strong>"Subject to" deals without lender approval.</strong> Transferring a home without the lender's consent can trigger the due-on-sale clause. Do not do this without legal advice.</li>
+        <li><strong>Assuming the rate you heard is the rate on the loan.</strong> Verify it on a servicer statement.</li>
+        <li><strong>Underestimating the gap.</strong> A promising home can stop working once the cash needed is added up.</li>
+        <li><strong>Ignoring escrow, taxes, and insurance.</strong> The assumed payment may not include them, and the escrow balance and who reimburses it should be settled in the contract.</li>
+        <li><strong>Forgetting the seller's other liens.</strong> Second mortgages and HELOCs must be handled.</li>
+        <li><strong>Skipping the release.</strong> A seller who is not formally released can remain responsible.</li>
+        <li><strong>No backup plan.</strong> If the servicer denies the assumption or runs past the contract deadline, you need another route.</li>
+        <li><strong>VA entitlement surprises.</strong> Sellers should know how the sale affects their entitlement before they agree.</li>
+        <li><strong>Treating one approval path as universal.</strong> FHA, VA, and USDA each have their own process.</li>
+      </ul>
+
+      <h2>Case study: a 2.25% VA assumption</h2>
+      <p><strong>The situation.</strong> I helped buyers assume an existing VA loan so they could keep a 2.25% interest rate. The buyers were not Veterans. The home was in Encore at Eastmark, an active adult (55+) community in <a href="/communities/mesa/">Mesa</a>.</p>
+      <p><strong>The loan.</strong> The loan being assumed was a VA loan at 2.25%. VA allows a non-Veteran buyer to assume a VA loan if the buyer meets VA's credit and income standards and the loan is current. Because these buyers were not Veterans, they could assume the loan, but they could not complete a substitution of entitlement.</p>
+      <p><strong>The entitlement.</strong> The seller did not need to use his VA entitlement again at that time, and he left it with the loan. That choice has a lasting effect. When a non-Veteran assumes a VA loan, the seller's entitlement stays tied to that loan until it is paid off. The seller's entitlement is restored only if an eligible Veteran buyer assumes the loan and substitutes their own entitlement. In this transaction, that substitution did not happen, which is why the entitlement stayed with the house. A seller who expects to use a VA loan on a future home should weigh this carefully before accepting a non-Veteran assumer.</p>
+      <p><strong>The process.</strong> The transaction took about 100 days from contract to close. That is one real timeline, not a typical figure, and other files can be shorter or longer. Assumptions often take longer than a standard purchase because the existing loan's servicer has to approve the buyer.</p>
+      <p><strong>The result.</strong> The buyers closed and kept the 2.25% rate. For them, the longer wait was well worth it. Every home and loan is different, and this example is not a promise of the same rate, timeline, or outcome.</p>
+      <p><strong>What I would tell the next buyer.</strong> Plan for a longer calendar than a typical purchase, and ask early whether the seller needs their VA entitlement restored. If they do, a non-Veteran buyer may not be the right fit.</p>
+
+      <h2>Talk it through with me</h2>
+      <p>If you are looking at a house that may have an assumable loan, send me the address and I will help you list what has to be confirmed before anyone treats the rate as real. If you own a home with an FHA or VA loan and want to understand what it could mean for a sale, I can walk through your numbers with you. There is no pressure, and I will tell you plainly if a traditional loan is the better fit.</p>
+      <ul>
+        <li>Call or text: <a href={phoneHref(site.phone)}>{site.phone}</a></li>
+        <li><a href="/contact/">Ask about an assumable home</a></li>
+        <li><a href="#assumable-alert">Assumable Home Alert signup</a></li>
+      </ul>
+      <p>If you are also weighing other routes, you may want to see my pages for <a href="/buy/">buyers</a>, <a href="/new-construction/">new construction</a>, and <a href="/invest/">investors</a>. For a search that is not limited to assumable loans, start with the <a href="/property-search/">home search</a>.</p>
+
+      <div class="guide-form">
+        <AssumableAlertForm />
+        <div class="guide-disclaimer">
+          <ul>
+            <li>{brokerageLine}</li>
+            <li>{educationLine}</li>
+            <li>Equal Housing Opportunity.</li>
+          </ul>
+          <div class="button-row">
+            <a class="btn btn-secondary" href="/contact/">Ask about an assumable home</a>
+            <a class="btn btn-secondary" href={phoneHref(site.phone)}>{site.phone}</a>
+          </div>
+        </div>
+      </div>
+
+      <h2 id="faq">Frequently asked questions</h2>
+      {
+        faqs.map((faq) => (
+          <>
+            <h3>{faq.q}</h3>
+            <p>{faq.a}</p>
+          </>
+        ))
+      }
+
+      <h2>Sources</h2>
+      <p>Checked on December 4, 2026 unless noted.</p>
+      <ul class="sources">
+        <li>HUD, FHA Single Family Housing Policy Handbook 4000.1 (Update 18, last revised August 12, 2026), Section II.A.8.n, Assumptions (pages 485 to 488): <a href="https://www.hud.gov/sites/default/files/Housing/documents/40001-hsgh-Update-18.pdf" rel="noopener noreferrer">https://www.hud.gov/sites/default/files/Housing/documents/40001-hsgh-Update-18.pdf</a></li>
+        <li>HUD, Handbook 4155.1 Chapter 7 (older FHA handbook, background on the HUD Reform Act of 1989 and credit review for assumptions): <a href="https://www.hud.gov/sites/documents/4155-1_7.pdf" rel="noopener noreferrer">https://www.hud.gov/sites/documents/4155-1_7.pdf</a></li>
+        <li>U.S. Department of Veterans Affairs, VA Circular 26-23-10, VA Assumption Updates (May 22, 2023): <a href="https://www.benefits.va.gov/HOMELOANS/documents/circulars/26-23-10.pdf" rel="noopener noreferrer">https://www.benefits.va.gov/HOMELOANS/documents/circulars/26-23-10.pdf</a></li>
+        <li>U.S. Department of Veterans Affairs, assumption and substitution of entitlement form and explanation (VA Form 26-10291): <a href="https://www.vba.va.gov/pubs/forms/VBA-26-10291-ARE.pdf" rel="noopener noreferrer">https://www.vba.va.gov/pubs/forms/VBA-26-10291-ARE.pdf</a></li>
+        <li>U.S. Department of Veterans Affairs, VA funding fee and loan closing costs (loan assumptions 0.5%): <a href="https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/" rel="noopener noreferrer">https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/</a></li>
+        <li>U.S. Department of Veterans Affairs, VA home loan eligibility: <a href="https://www.va.gov/housing-assistance/home-loans/eligibility/" rel="noopener noreferrer">https://www.va.gov/housing-assistance/home-loans/eligibility/</a></li>
+        <li>7 CFR 3555.256, USDA Single Family Housing Guaranteed Loan Program, Transfer and assumptions: <a href="https://www.ecfr.gov/current/title-7/subtitle-B/chapter-XXXV/part-3555/subpart-F/section-3555.256" rel="noopener noreferrer">https://www.ecfr.gov/current/title-7/subtitle-B/chapter-XXXV/part-3555/subpart-F/section-3555.256</a></li>
+        <li>12 U.S.C. 1701j-3 (Garn-St Germain Depository Institutions Act, due-on-sale): <a href="https://www.law.cornell.edu/uscode/text/12/1701j-3" rel="noopener noreferrer">https://www.law.cornell.edu/uscode/text/12/1701j-3</a></li>
+        <li>38 U.S.C. 3714, VA loan assumptions: <a href="https://www.law.cornell.edu/uscode/text/38/3714" rel="noopener noreferrer">https://www.law.cornell.edu/uscode/text/38/3714</a></li>
+        <li>Fannie Mae Selling Guide B2-1.4-01, Fixed-Rate Loans: <a href="https://guide-selling.fanniemae.com/sel/b2-1.4-01/fixed-rate-loans" rel="noopener noreferrer">https://guide-selling.fanniemae.com/sel/b2-1.4-01/fixed-rate-loans</a></li>
+        <li>Fannie Mae Selling Guide B2-1.4-02, Adjustable-Rate Mortgages: <a href="https://guide-selling.fanniemae.com/sel/b2-1.4-02/adjustable-rate-mortgages-arms" rel="noopener noreferrer">https://guide-selling.fanniemae.com/sel/b2-1.4-02/adjustable-rate-mortgages-arms</a></li>
+        <li>Fannie Mae Servicing Guide D1-4.2-02, Conventional loans with a due-on-sale provision: <a href="https://guide-servicing.fanniemae.com/svc/d1-4.2-02/conventional-mortgage-loans-include-due-sale-or-due-transfer-provision" rel="noopener noreferrer">https://guide-servicing.fanniemae.com/svc/d1-4.2-02/conventional-mortgage-loans-include-due-sale-or-due-transfer-provision</a></li>
+        <li>Freddie Mac Primary Mortgage Market Survey (for current national average rates; the page publishes rates, this guide does not): <a href="https://www.freddiemac.com/pmms" rel="noopener noreferrer">https://www.freddiemac.com/pmms</a></li>
+      </ul>
+
+      <h2>About the author and disclosures</h2>
+      <div class="author">
+        <Headshot
+          alt="Dan Shelhamer, Arizona REALTOR with Swift Home Team at Done Deal Realty."
+          sizes="280px"
+        />
+      </div>
+      <p>{brokerageLine} He serves buyers and sellers across Greater Phoenix, including Mesa, Gilbert, Chandler, Queen Creek, Scottsdale, Phoenix, and the East Valley.</p>
+      <p><a href="/about/">About Dan Shelhamer</a></p>
+      {/* Reviews link omitted until Dan decides whether /reviews/ should be linked from this page. */}
+      <p>This guide is general information, not legal, tax, or financial advice. Dan is a real estate agent, not a mortgage lender, loan servicer, or attorney. Loan rules change and every loan is different, so confirm details with the loan servicer, a licensed lender, and an attorney or tax professional as needed. Interest rates and approvals are not guaranteed. Payment examples are illustrations only.</p>
+      <div class="guide-disclaimer">
+        <ul>
+          <li>{brokerageLine}</li>
+          <li>{educationLine}</li>
+          <li>Equal Housing Opportunity.</li>
+        </ul>
+      </div>
+      <p>Brokerage: Done Deal Realty. Phone: <a href={phoneHref(site.phone)}>{site.phone}</a>.</p>
+    </article>
   </section>
-  <FinalCta title="Looking at a house with an assumable loan?" text="Send me the address. We will list what has to be confirmed before anyone treats the rate as real." />
+  <FinalCta
+    title="Looking at a house with an assumable loan?"
+    text="Send me the address and I will list what needs to be confirmed before anyone treats the rate as real."
+    label="Use the assumable home alert"
+    href="#assumable-alert"
+  />
 </BaseLayout>
+
+<style>
+  .guide {
+    max-width: 50rem;
+  }
+
+  .guide :global(.note) {
+    color: var(--ink);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 1rem 0 1.35rem;
+    border: 1px solid var(--line);
+    background: var(--white);
+  }
+
+  .table-wrap table {
+    width: 100%;
+    min-width: 46rem;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .table-wrap.compact table {
+    min-width: 36rem;
+  }
+
+  .table-wrap caption {
+    caption-side: bottom;
+    text-align: left;
+    padding: 0.65rem 0.8rem 0.75rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  .table-wrap th,
+  .table-wrap td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.7rem 0.8rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .table-wrap th {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: var(--ivory-deep);
+    color: var(--obsidian);
+  }
+
+  .table-wrap td {
+    color: var(--muted);
+  }
+
+  .diagram {
+    margin: 1.15rem 0 1.4rem;
+  }
+
+  .diagram figcaption {
+    margin-top: 0.55rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  .flow {
+    display: grid;
+    gap: 0.75rem;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .flow li {
+    margin: 0;
+    background: var(--white);
+    border-top: 3px solid var(--obsidian);
+    padding: 0.9rem 1rem 1rem;
+    color: var(--muted);
+  }
+
+  .flow li:nth-child(2) {
+    border-top-color: var(--olive);
+  }
+
+  .flow li:nth-child(3) {
+    border-top-color: var(--bronze);
+  }
+
+  .flow strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--obsidian);
+  }
+
+  .gap-kicker,
+  .gap-total {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .gap-bar {
+    display: flex;
+    min-height: 6.5rem;
+    margin-top: 0.45rem;
+    border: 1px solid var(--line);
+  }
+
+  .gap-loan,
+  .gap-equity {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.15rem;
+    padding: 0.75rem;
+    min-width: 0;
+  }
+
+  .gap-loan {
+    flex: 2;
+    background: var(--obsidian);
+    color: var(--ivory);
+  }
+
+  .gap-equity {
+    flex: 1;
+    background: var(--bronze);
+    color: var(--obsidian);
+  }
+
+  .gap-loan span,
+  .gap-equity span {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .gap-loan strong,
+  .gap-equity strong {
+    font-family: var(--serif);
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .gap-total {
+    margin-top: 0.45rem;
+  }
+
+  .guide-form {
+    margin: 2.5rem 0 1rem;
+  }
+
+  .guide-disclaimer {
+    margin-top: 1.25rem;
+  }
+
+  .guide-disclaimer ul {
+    margin: 0;
+    padding-left: 1.15rem;
+  }
+
+  .author {
+    margin: 0.4rem 0 1rem;
+  }
+
+  .author :global(.headshot) {
+    max-width: 280px;
+  }
+
+  .sources a {
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 560px) {
+    .gap-bar {
+      flex-direction: column;
+    }
+
+    .gap-loan,
+    .gap-equity {
+      min-height: 4.75rem;
+    }
+  }
+
+  @media (min-width: 720px) {
+    .flow {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

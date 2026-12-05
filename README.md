@@ -60,6 +60,7 @@ Netlify Forms, each with a honeypot (`bot-field`) and a required consent checkbo
 | Newsletter | `/market-insights/` | `newsletter` |
 | Market report signup | `/market-insights/` | `market-report` |
 | Contact | `/contact/` | `contact` |
+| Assumable home alert | `/assumable-mortgages/` | `assumable-alert` |
 
 The market report form is a placeholder signup. There is no PDF yet. The style-guide sample form is not a Netlify form.
 
