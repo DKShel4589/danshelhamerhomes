@@ -52,17 +52,17 @@ Netlify Forms in the build:
 - `cash-offer`
 - `investment-inquiry`
 - `newsletter` (email consent only; no phone or text consent)
+- `assumable-alert` (assumable home alert, on `/assumable-mortgages/`)
 
 Each has a honeypot (`bot-field`), a required consent checkbox, and posts to `/thank-you/`.
 
-After deploy, confirm the form names under Netlify Forms and turn on notification email to `Dan@swifthometeam.com`. A CRM connection is not turned on.
+After deploy, confirm the form names under Netlify Forms and turn on notification email to `Dan@swifthometeam.com`. A CRM connection is not turned on. The assumable alert is not tagged in Follow Up Boss. That connection is still not built.
 
-Not built yet, because the pages do not yet have a dedicated inquiry of their own:
+Not built yet, because the page does not yet have a dedicated inquiry of its own:
 
 - New-construction incentive request
-- Assumable-mortgage inquiry
 
-Those can use the contact form until the signature pages are expanded.
+That can use the contact form until the page is expanded.
 
 ### Analytics
 

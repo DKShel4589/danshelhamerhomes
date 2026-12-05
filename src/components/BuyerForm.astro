@@ -2,6 +2,13 @@
 import ConsentField from './ConsentField.astro';
 import NetlifyForm from './NetlifyForm.astro';
 import { cities } from '../data/site';
+
+interface Props {
+  /** Shown on the home-search page. The buy page keeps the shorter criteria form. */
+  showAssumableInterest?: boolean;
+}
+
+const { showAssumableInterest = false } = Astro.props;
 ---
 
 <div class="form-card" id="buyer-form">
@@ -63,6 +70,16 @@ import { cities } from '../data/site';
         ))}
       </div>
     </fieldset>
+    {
+      showAssumableInterest && (
+        <div class="field">
+          <label class="check">
+            <input type="checkbox" name="assumable-interest" value="Interested in assumable loans" />
+            <span>I am interested in homes that may have an assumable loan.</span>
+          </label>
+        </div>
+      )
+    }
     <div class="field">
       <label for="buyer-notes">Must-haves</label>
       <textarea id="buyer-notes" name="notes"></textarea>

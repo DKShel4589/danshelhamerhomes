@@ -1,0 +1,88 @@
+---
+import ConsentField from './ConsentField.astro';
+import NetlifyForm from './NetlifyForm.astro';
+import { cities } from '../data/site';
+---
+
+<div class="form-card" id="assumable-alert">
+  <p class="eyebrow">Assumable home alert</p>
+  <h2 id="assumable-heading">Get alerts for assumable homes in your area</h2>
+  <p class="form-intro">
+    There is not a complete public list of every assumable loan in Arizona on this website. If you tell me the area, price range, and how much cash you can bring toward an equity gap, I will follow up when I find homes that may fit and explain what still has to be verified. This is a request for help from a licensed agent, not a credit application and not a saved MLS search on an IDX feed.
+  </p>
+  <NetlifyForm name="assumable-alert" labelledBy="assumable-heading">
+    <div class="field-grid">
+      <div class="field">
+        <label for="assumable-name">Name</label>
+        <input id="assumable-name" name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for="assumable-email">Email</label>
+        <input id="assumable-email" name="email" type="email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for="assumable-phone">Phone</label>
+        <input id="assumable-phone" name="phone" type="tel" autocomplete="tel" required />
+      </div>
+      <div class="field">
+        <label for="assumable-timing">Timing</label>
+        <select id="assumable-timing" name="timing">
+          <option value="Just looking">Just looking</option>
+          <option value="0 to 3 months">0 to 3 months</option>
+          <option value="3 to 6 months">3 to 6 months</option>
+          <option value="6 months or more">6 months or more</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="assumable-budget">Price range</label>
+        <select id="assumable-budget" name="price-range">
+          <option value="Not sure">Not sure</option>
+          <option value="Under $400,000">Under $400,000</option>
+          <option value="$400,000 to $600,000">$400,000 to $600,000</option>
+          <option value="$600,000 to $900,000">$600,000 to $900,000</option>
+          <option value="$900,000 or more">$900,000 or more</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="assumable-cash">Cash available for the equity gap</label>
+        <select id="assumable-cash" name="equity-gap-cash">
+          <option value="Not sure">Not sure</option>
+          <option value="Under $50,000">Under $50,000</option>
+          <option value="$50,000 to $100,000">$50,000 to $100,000</option>
+          <option value="$100,000 to $200,000">$100,000 to $200,000</option>
+          <option value="$200,000 or more">$200,000 or more</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="assumable-loan-type">Loan type interest</label>
+        <select id="assumable-loan-type" name="loan-type">
+          <option value="Not sure">Not sure</option>
+          <option value="FHA">FHA</option>
+          <option value="VA">VA</option>
+          <option value="Either FHA or VA">Either FHA or VA</option>
+          <option value="I already have an address to review">I already have an address to review</option>
+        </select>
+      </div>
+    </div>
+    <fieldset class="field">
+      <legend>Cities</legend>
+      <div class="checks">
+        {cities.map((city) => (
+          <label class="check">
+            <input type="checkbox" name="cities" value={city.name} />
+            <span>{city.name}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="assumable-notes">Address to review, or anything else I should know</label>
+      <textarea id="assumable-notes" name="notes"></textarea>
+    </div>
+    <ConsentField id="assumable-consent" />
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Send my assumable home alert request</button>
+    </div>
+    <p class="form-help">I will follow up with homes that may fit, and with what still has to be verified. This is not a loan application.</p>
+  </NetlifyForm>
+</div>
