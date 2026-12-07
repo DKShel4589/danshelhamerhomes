@@ -62,11 +62,6 @@ export const harvestQueenCreek: CommunityGuide = {
       title: 'Housing and real estate',
       showHousingForms: true,
       blocks: [
-        { kind: 'h3', text: 'Homes and lots' },
-        {
-          kind: 'p',
-          text: 'Past builders other than the current Pulte offering below are not named here.',
-        },
         { kind: 'h3', text: 'HOA' },
         {
           kind: 'p',
@@ -152,7 +147,7 @@ export const harvestQueenCreek: CommunityGuide = {
       blocks: [
         {
           kind: 'p',
-          text: 'All entries are nearby in Queen Creek, not inside Harvest. Distances from Harvest are not stated.',
+          text: 'Nearby in Queen Creek, outside Harvest:',
         },
       ],
       favorites: [
@@ -244,7 +239,9 @@ export const harvestQueenCreek: CommunityGuide = {
     {
       question: 'Is new construction available in Harvest?',
       answer:
-        'As of December 7, 2026, Pulte Homes lists Harvest Enchantment Series homes from $719,990, with plans from 3,148 to 3,623 square feet: https://www.pulte.com/homes/arizona/phoenix/queen-creek/harvest-enchantment-series-210900',
+        'As of December 7, 2026, [Pulte Homes](https://www.pulte.com/homes/arizona/phoenix/queen-creek/harvest-enchantment-series-210900) lists Harvest Enchantment Series homes from $719,990, with plans from 3,148 to 3,623 square feet.',
+      schemaAnswer:
+        "As of December 7, 2026, Pulte Homes lists Harvest Enchantment Series homes from $719,990, with plans from 3,148 to 3,623 square feet, per Pulte's official page.",
     },
     {
       question: 'What school district is Harvest in?',

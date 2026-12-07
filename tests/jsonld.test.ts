@@ -144,7 +144,31 @@ test('community guides and the Mesa hub', () => {
   assert.equal(age?.acceptedAnswer.text, 'No. Blossom Rock is not an age-restricted community.');
 
   const harvest = fs.readFileSync(path.join(dist, 'communities', 'harvest-queen-creek', 'index.html'), 'utf8');
-  assert.ok(harvest.includes('As of December 7, 2026, Pulte Homes lists Harvest Enchantment Series homes from $719,990'));
+  assert.ok(
+    harvest.includes(
+      'As of December 7, 2026, <a href="https://www.pulte.com/homes/arizona/phoenix/queen-creek/harvest-enchantment-series-210900">Pulte Homes</a> lists Harvest Enchantment Series homes from $719,990, with plans from 3,148 to 3,623 square feet.',
+    ),
+  );
+  const harvestFaq = jsonLdBlocks(harvest)
+    .flatMap((block) => {
+      const record = block as { '@graph'?: Record<string, unknown>[] };
+      return record['@graph'] ?? [record as Record<string, unknown>];
+    })
+    .find((node) => node['@type'] === 'FAQPage') as {
+    mainEntity: { name: string; acceptedAnswer: { text: string } }[];
+  };
+  const harvestNew = harvestFaq.mainEntity.find((item) => item.name === 'Is new construction available in Harvest?');
+  assert.equal(
+    harvestNew?.acceptedAnswer.text,
+    "As of December 7, 2026, Pulte Homes lists Harvest Enchantment Series homes from $719,990, with plans from 3,148 to 3,623 square feet, per Pulte's official page.",
+  );
+  assert.equal(harvest.includes('square feet: https://'), false);
+  const mesaGraph = jsonLdBlocks(mesa).flatMap((block) => {
+    const record = block as { '@graph'?: Record<string, unknown>[] };
+    return record['@graph'] ?? [record as Record<string, unknown>];
+  });
+  const mesaPage = mesaGraph.find((node) => node['@type'] === 'CollectionPage');
+  assert.equal(mesaPage?.name, 'Mesa Community Guides: Eastmark, Las Sendas, Cadence | Dan Shelhamer');
   assert.equal(harvest.includes('From Dan'), false);
   assert.equal(blossom.includes('From Dan'), false);
   assert.equal(harvest.includes('final opportunity'), false);

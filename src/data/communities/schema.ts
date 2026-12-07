@@ -148,7 +148,7 @@ export function communityJsonLd(guide: CommunityGuide): Record<string, unknown> 
       mainEntity: guide.faqs.map((faq) => ({
         '@type': 'Question',
         name: faq.question,
-        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        acceptedAnswer: { '@type': 'Answer', text: faq.schemaAnswer ?? faq.answer },
       })),
     },
   ];
@@ -186,7 +186,7 @@ export function mesaHubJsonLd(description: string): Record<string, unknown> {
         '@type': 'CollectionPage',
         '@id': `${pageUrl}#webpage`,
         url: pageUrl,
-        name: 'Mesa, AZ Communities and Neighborhoods | Dan Shelhamer',
+        name: 'Mesa Community Guides: Eastmark, Las Sendas, Cadence | Dan Shelhamer',
         description,
         dateModified: LAST_VERIFIED_ISO,
         isPartOf: { '@id': `${site.url}/#website` },

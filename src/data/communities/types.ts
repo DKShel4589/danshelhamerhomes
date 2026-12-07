@@ -82,7 +82,10 @@ export type GuideSection = {
 
 export type Faq = {
   question: string;
+  /** Visible answer. Markdown links render as links. */
   answer: string;
+  /** Plain-text FAQPage answer when it should differ from the visible answer. */
+  schemaAnswer?: string;
 };
 
 export type SourceLink = {

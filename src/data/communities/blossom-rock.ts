@@ -53,7 +53,7 @@ export const blossomRock: CommunityGuide = {
         { kind: 'h3', text: 'History and development' },
         {
           kind: 'p',
-          text: "The developer's March 2026 community blog says Blossom Rock opened in April 2024, and that the community had surpassed 500 home sales and welcomed almost 1,000 residents by that date. A January 2026 recap marked the community's first year and described 2025 as the year Painted Sky Park was recognized and The Dutch Clubhouse and Pool Pavilion opened. As of December 7, 2026, new homes are still being sold, additional parks and trails are planned, and a public charter school is under construction for a fall 2027 opening. The 2027 governance package says about 300 additional homes are expected to close in 2027.",
+          text: "The developer's March 2026 community blog says Blossom Rock opened in April 2024. A January 2026 recap marked the community's first year and described 2025 as the year Painted Sky Park was recognized and The Dutch Clubhouse and Pool Pavilion opened. As of December 7, 2026, new homes are still being sold, additional parks and trails are planned, and a public charter school is under construction for a fall 2027 opening. The 2027 governance package says about 300 additional homes are expected to close in 2027.",
         },
         {
           kind: 'p',
@@ -177,7 +177,7 @@ export const blossomRock: CommunityGuide = {
             '[Meritage Homes, Reserve Series](https://www.meritagehomes.com/state/az/phoenix/blossom-rock-reserve-series), as of December 7, 2026: priced from $469,990.',
             '[Pulte Homes](https://www.pulte.com/homes/arizona/phoenix/apache-junction/blossom-rock-211220), as of December 7, 2026: starting from $484,990, with plan sizes from 1,671 to 3,344 square feet.',
             'Richmond American Homes, as of December 7, 2026: [Fusion](https://www.richmondamerican.com/arizona/phoenix-new-homes/apache-junction/fusion-at-blossom-rock/) from $452,990, [Portfolio](https://www.richmondamerican.com/arizona/phoenix-new-homes/apache-junction/portfolio-at-blossom-rock/) from $527,990, and [Sanctuary](https://www.richmondamerican.com/arizona/phoenix-new-homes/apache-junction/sanctuary-at-blossom-rock/) from $684,990.',
-            '[Shea Homes, Emblem at Blossom Rock](https://www.sheahomes.com/new-homes/arizona/phoenix-area/apache-junction/emblem-at-blossom-rock), as of December 7, 2026: priced from $668,990, with plans about 2,653 to 3,507 square feet.',
+            '[Shea Homes, Emblem at Blossom Rock](https://www.sheahomes.com/new-homes/arizona/phoenix-area/apache-junction/emblem-at-blossom-rock), as of December 7, 2026: priced from $668,990, with plans from 2,654 to 3,507 square feet.',
             '[Tri Pointe Homes](https://www.tripointehomes.com/az/phoenix-metro/blossom-rock), as of December 7, 2026: priced from the high $700s. Three move-in-ready homes were listed at $791,251, $798,975, and $874,957. The page says the neighborhood has 70 homesites averaging 9,450 square feet.',
             '[Risewell Homes](https://www.blossomrock.com/builders-models/risewell-homes/), as of December 7, 2026: Legacy Collection from the mid-$400s. The Towns collection is marked coming soon.',
             '[DRB Homes](https://www.blossomrock.com/builders-models/drb-homes/) is listed on the builders page and was still marked coming soon on December 7, 2026. No starting price was posted.',
