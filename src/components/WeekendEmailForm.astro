@@ -1,0 +1,44 @@
+---
+import ConsentField from './ConsentField.astro';
+import NetlifyForm from './NetlifyForm.astro';
+
+interface Props {
+  communityName?: string;
+  communitySlug?: string;
+  citySlug?: string;
+  id?: string;
+}
+
+const { communityName = '', communitySlug = '', citySlug = '', id = 'weekend-email' } = Astro.props;
+const headingId = `${id}-heading`;
+const showLocal = Boolean(communityName) && communitySlug !== 'events-hub';
+---
+
+<div class="form-card" id={id}>
+  <p class="eyebrow">Weekend email</p>
+  <h2 id={headingId}>This Weekend in the East Valley</h2>
+  <p class="form-intro">
+    Want a short list of upcoming East Valley events? I’ll email it later in the week, using events I’ve checked with the organizers. You can ask to stop at any time.
+  </p>
+  {
+    showLocal && (
+      <p class="form-intro">It includes public events in and near {communityName} when I have them.</p>
+    )
+  }
+  <NetlifyForm name="weekend-email" formType="weekend-email" community={communitySlug} city={citySlug} labelledBy={headingId}>
+    <div class="field-grid">
+      <div class="field">
+        <label for={`${id}-name`}>Name</label>
+        <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for={`${id}-email`}>Email</label>
+        <input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+      </div>
+    </div>
+    <ConsentField id={`${id}-consent`} channel="email" />
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Send me the weekend list</button>
+    </div>
+  </NetlifyForm>
+</div>

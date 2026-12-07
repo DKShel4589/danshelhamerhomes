@@ -11,8 +11,68 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   />
   <section class="section">
     <div class="wrap prose" style="max-width: 680px;">
-      <p>If you asked what a home is worth, that follow-up is a personal analysis from me, not an automated estimate. If you asked about a cash offer, nothing is promised until I have looked at the property and we have talked.</p>
+      <p id="thanks-extra">
+        If you asked what a home is worth, that follow-up is a personal analysis from me, not an automated estimate. If you asked about a cash offer, nothing is promised until I have looked at the property and we have talked.
+      </p>
       <p><a class="btn btn-primary" href="/">Back home</a></p>
     </div>
   </section>
 </BaseLayout>
+
+<script is:inline>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var form = params.get('form') || '';
+    var community = params.get('community') || '';
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(form)) return;
+    if (community && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(community)) community = '';
+
+    var names = {
+      eastmark: 'Eastmark',
+      'las-sendas': 'Las Sendas',
+      agritopia: 'Agritopia',
+      'cadence-at-gateway': 'Cadence at Gateway',
+      'harvest-queen-creek': 'Harvest Queen Creek',
+      'blossom-rock': 'Blossom Rock',
+      'events-hub': 'East Valley',
+    };
+
+    function placeName(slug) {
+      if (!slug) return '';
+      if (names[slug]) return names[slug];
+      return slug.split('-').map(function (word, index) {
+        if (index > 0 && (word === 'at' || word === 'of' || word === 'the')) return word;
+        return word.charAt(0).toUpperCase() + word.slice(1);
+      }).join(' ');
+    }
+
+    var place = placeName(community);
+    var title = document.querySelector('.page-hero h1');
+    var lede = document.querySelector('.page-hero .lede');
+    var extra = document.getElementById('thanks-extra');
+    var seller = form === 'home-value' || form === 'home-valuation' || form === 'cash-offer';
+
+    if (form === 'weekend-email') {
+      if (title) title.textContent = "You're on the list.";
+      if (lede) lede.textContent = "I'll email a short note about upcoming East Valley events, usually later in the week. You can ask to stop at any time.";
+      if (extra) extra.hidden = true;
+      return;
+    }
+
+    if (form === 'listing-alert') {
+      var where = place || 'that community';
+      if (lede) lede.textContent = "Thanks. I'll watch for new " + where + " listings and email you when I see a match. This is a personal alert from me, not an automatic listing feed.";
+      if (extra) extra.hidden = true;
+      return;
+    }
+
+    if (form === 'tour') {
+      var spot = place || 'that community';
+      if (lede) lede.textContent = 'I have your note and will follow up to arrange a time to look at ' + spot + ' together.';
+      if (extra) extra.hidden = true;
+      return;
+    }
+
+    if (!seller && extra) extra.hidden = true;
+  })();
+</script>

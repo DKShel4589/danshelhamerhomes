@@ -1,6 +1,7 @@
 ---
 import ConsentField from './ConsentField.astro';
 import NetlifyForm from './NetlifyForm.astro';
+import WeekendOptIn from './WeekendOptIn.astro';
 
 interface Props {
   id?: string;
@@ -36,6 +37,7 @@ const headingId = `${id}-heading`;
       </div>
     </div>
     <ConsentField id={`${id}-consent`} channel="email" />
+    <WeekendOptIn id={`${id}-weekend`} />
     <div class="form-actions">
       <button class="btn btn-primary" type="submit">{button}</button>
     </div>

@@ -1,6 +1,10 @@
 ---
+import AskDanForm from '../components/AskDanForm.astro';
 import ConsentField from '../components/ConsentField.astro';
+import HomeValueForm from '../components/HomeValueForm.astro';
+import ListingAlertForm from '../components/ListingAlertForm.astro';
 import PageHero from '../components/PageHero.astro';
+import WeekendEmailForm from '../components/WeekendEmailForm.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const colors = [
@@ -125,6 +129,22 @@ const colors = [
           <button class="btn btn-primary" type="submit">Sample button</button>
         </div>
       </form>
+    </div>
+  </section>
+
+  <section class="section" id="lead-forms" style="padding-top: 0;">
+    <div class="wrap-narrow">
+      <h2>Community lead forms</h2>
+      <p class="lede">
+        Shown here for review. The sample community is Eastmark in Mesa. These are real Netlify forms, detected from this page. Community pages are not published yet. After deploy, the new form names need the same email notification as the forms already on the site.
+      </p>
+      <div class="lead-forms">
+        <WeekendEmailForm communityName="Eastmark" communitySlug="eastmark" citySlug="mesa" />
+        <HomeValueForm communityName="Eastmark" communitySlug="eastmark" citySlug="mesa" />
+        <ListingAlertForm communityName="Eastmark" communitySlug="eastmark" citySlug="mesa" />
+        <AskDanForm mode="ask-dan" communityName="Eastmark" communitySlug="eastmark" citySlug="mesa" />
+        <AskDanForm mode="tour" communityName="Eastmark" communitySlug="eastmark" citySlug="mesa" />
+      </div>
     </div>
   </section>
 </BaseLayout>

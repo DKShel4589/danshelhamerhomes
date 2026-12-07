@@ -3,6 +3,11 @@
  * The measurement id lives here so it can be changed in one place.
  * BaseLayout includes gtag.js only when Netlify's CONTEXT is "production"
  * (not local dev, deploy-preview, or branch-deploy).
+ *
+ * generate_lead fires once on the thank-you page after a form submit.
+ * Parameters are form_name, form_type, community (only when the form has one),
+ * and page_path. page_path is the page that held the form when that path
+ * was passed through. No name, email, phone, address, or message is sent.
  */
 export const measurementId = 'G-5KWG8896HT';
 
@@ -18,8 +23,9 @@ export function gtagConfigSnippet(): string {
  * event helper also bails out unless window.gtag is a function.
  * Debug mode logs the event and does not send it. The flag is remembered
  * in sessionStorage so it still applies on the thank-you page after a
- * normal form POST. The stored value is only the form name, never field
- * values.
+ * normal form POST. The stored value is the form name, form type, community
+ * slug, and page path. Field values are never stored.
+ * A thank-you refresh does not send the event again.
  */
 export const leadTrackingScript = `
 (function () {
@@ -33,8 +39,12 @@ export const leadTrackingScript = `
     window.gtag = function () {};
   }
 
-  function validFormName(value) {
+  function validSlug(value) {
     return typeof value === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
+  }
+
+  function validPath(value) {
+    return typeof value === 'string' && /^\\/[a-z0-9/_-]{0,180}$/.test(value);
   }
 
   function debugRequested() {
@@ -53,9 +63,52 @@ export const leadTrackingScript = `
     }
   }
 
-  function trackGenerateLead(formName) {
-    if (!validFormName(formName)) return;
-    var payload = { form_name: formName, page_path: window.location.pathname };
+  function hiddenValue(form, name) {
+    var el = form.querySelector('input[type="hidden"][name="' + name + '"]');
+    return el && typeof el.value === 'string' ? el.value : '';
+  }
+
+  function actionParams(form) {
+    var empty = { type: '', community: '', page: '' };
+    try {
+      var action = form.getAttribute('action') || '';
+      var url = new URL(action, window.location.origin);
+      return {
+        type: url.searchParams.get('type') || '',
+        community: url.searchParams.get('community') || '',
+        page: url.searchParams.get('page') || ''
+      };
+    } catch (err) {
+      return empty;
+    }
+  }
+
+  function leadContext(form, formName) {
+    var fromAction = actionParams(form);
+    var formType = hiddenValue(form, 'form_type') || fromAction.type || formName;
+    var community = hiddenValue(form, 'community') || fromAction.community;
+    var pagePath = hiddenValue(form, 'page_path') || fromAction.page || window.location.pathname;
+    return {
+      form_name: formName,
+      form_type: formType,
+      community: community,
+      page_path: pagePath
+    };
+  }
+
+  function buildPayload(ctx) {
+    if (!ctx || !validSlug(ctx.form_name)) return null;
+    var payload = { form_name: ctx.form_name };
+    var formType = validSlug(ctx.form_type) ? ctx.form_type : ctx.form_name;
+    payload.form_type = formType;
+    if (validSlug(ctx.community)) payload.community = ctx.community;
+    payload.page_path = validPath(ctx.page_path) ? ctx.page_path : window.location.pathname;
+    return payload;
+  }
+
+  function trackGenerateLead(ctx) {
+    var payload = buildPayload(ctx);
+    if (!payload) return;
     if (debugOn()) {
       console.log('generate_lead', payload);
       return;
@@ -71,7 +124,7 @@ export const leadTrackingScript = `
     var hidden = form.querySelector('input[name="form-name"]');
     var fromHidden = hidden && hidden.value;
     var fromAttr = form.getAttribute('name') || '';
-    var formName = validFormName(fromHidden) ? fromHidden : (validFormName(fromAttr) ? fromAttr : '');
+    var formName = validSlug(fromHidden) ? fromHidden : (validSlug(fromAttr) ? fromAttr : '');
     if (!formName) return '';
     var action = form.getAttribute('action') || '';
     var postsToThanks = action.indexOf('/thank-you') !== -1;
@@ -85,7 +138,7 @@ export const leadTrackingScript = `
     var formName = netlifyFormName(form);
     if (!formName) return;
     try {
-      sessionStorage.setItem(FORM_KEY, formName);
+      sessionStorage.setItem(FORM_KEY, JSON.stringify(leadContext(form, formName)));
     } catch (err) {}
     if (!debugOn()) return;
     try {
@@ -101,25 +154,31 @@ export const leadTrackingScript = `
   if (path !== '/thank-you') return;
 
   var params = new URLSearchParams(window.location.search);
-  var queryForm = params.get('form');
-  var storedForm = '';
+  var stored = null;
   try {
-    storedForm = sessionStorage.getItem(FORM_KEY) || '';
+    var raw = sessionStorage.getItem(FORM_KEY) || '';
     sessionStorage.removeItem(FORM_KEY);
-  } catch (err) {}
+    if (raw.charAt(0) === '{') stored = JSON.parse(raw);
+    else if (validSlug(raw)) stored = { form_name: raw };
+  } catch (err) {
+    stored = null;
+  }
 
-  var formName = '';
-  if (validFormName(storedForm)) {
-    formName = storedForm;
-  } else if (validFormName(queryForm)) {
+  if (!stored || !validSlug(stored.form_name)) {
     var navType = 'navigate';
     try {
       var nav = performance.getEntriesByType('navigation')[0];
       if (nav && nav.type) navType = nav.type;
     } catch (err) {}
-    if (navType === 'navigate') formName = queryForm;
+    if (navType !== 'navigate' || !validSlug(params.get('form'))) return;
+    stored = {
+      form_name: params.get('form'),
+      form_type: params.get('type') || '',
+      community: params.get('community') || '',
+      page_path: params.get('page') || ''
+    };
   }
 
-  if (formName) trackGenerateLead(formName);
+  trackGenerateLead(stored);
 })();
 `.trim();

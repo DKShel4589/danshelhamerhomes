@@ -1,0 +1,61 @@
+---
+import ConsentField from './ConsentField.astro';
+import NetlifyForm from './NetlifyForm.astro';
+import WeekendOptIn from './WeekendOptIn.astro';
+
+interface Props {
+  mode?: 'ask-dan' | 'tour';
+  communityName: string;
+  communitySlug: string;
+  citySlug?: string;
+  id?: string;
+}
+
+const { mode = 'ask-dan', communityName, communitySlug, citySlug = '', id = mode } = Astro.props;
+const headingId = `${id}-heading`;
+const isTour = mode === 'tour';
+const formName = isTour ? 'tour' : 'ask-dan';
+const topic = isTour ? `A community tour of ${communityName}` : `A question about ${communityName}`;
+---
+
+<div class="form-card" id={id}>
+  <p class="eyebrow">{isTour ? 'Tour' : 'Question'}</p>
+  <h2 id={headingId}>Talk with Dan about {communityName}</h2>
+  <p class="form-intro">
+    {
+      isTour
+        ? `Curious about a home in or near ${communityName}? Request a community tour. There is no obligation. I can show you the public parts of the community. Resident-only amenities stay closed to visitors.`
+        : `Curious about a home in or near ${communityName}? Ask a question or tell me what you want to know. There is no obligation.`
+    }
+  </p>
+  <NetlifyForm name={formName} formType={formName} community={communitySlug} city={citySlug} labelledBy={headingId}>
+    <input type="hidden" name="topic" value={topic} />
+    <div class="field-grid">
+      <div class="field">
+        <label for={`${id}-name`}>Name</label>
+        <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for={`${id}-email`}>Email</label>
+        <input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for={`${id}-phone`}>Phone</label>
+        <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" required />
+      </div>
+    </div>
+    <div class="field">
+      <label for={`${id}-message`}>Message</label>
+      <textarea id={`${id}-message`} name="message"></textarea>
+    </div>
+    <ConsentField id={`${id}-consent`} />
+    <WeekendOptIn id={`${id}-weekend`} />
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">{isTour ? 'Request a tour' : 'Send to Dan'}</button>
+    </div>
+    <p class="form-help">I follow up myself. There is no obligation.</p>
+    <p class="form-help">
+      You can also use the <a class="text-link" href="/contact/">contact page</a> or the <a class="text-link" href="/property-search/">home search form</a>.
+    </p>
+  </NetlifyForm>
+</div>
