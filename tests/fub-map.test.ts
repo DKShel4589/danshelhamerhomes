@@ -29,8 +29,12 @@ test('weekend-email is a Registration with the weekend list tag', () => {
     consent: 'Agreed to email',
   });
   assert.equal(event.type, 'Registration');
+  assert.equal(event.source, 'danshelhamerhomes.com');
+  assert.equal(event.system, 'danshelhamerhomes.com');
   assert.equal(event.source, FUB_SOURCE);
   assert.equal(event.system, FUB_SYSTEM);
+  assert.equal(event.pageUrl, 'https://danshelhamerhomes.com/style-guide/');
+  assert.equal(event.pageTitle, undefined);
   assert.equal(event.person.assignedUserId, DAN_ASSIGNED_USER_ID);
   assert.equal(event.person.firstName, 'Ada');
   assert.equal(event.person.lastName, 'Lovelace');
@@ -63,6 +67,7 @@ test('home-value not sure sends both interest tags and the property address', ()
     timeframe: 'Just curious',
   });
   assert.equal(event.type, 'Seller Inquiry');
+  assert.equal(event.pageUrl, 'https://danshelhamerhomes.com/style-guide/');
   assert.deepEqual(event.property, { street: '1 Eastmark Way', city: 'Mesa', state: 'AZ' });
   assert.equal('addresses' in event.person, false);
   assert.ok(event.person.tags.includes('form-home-value'));
@@ -107,6 +112,9 @@ test('listing-alert includes propertySearch and a budget tag only when a range i
     page_path: '/style-guide/',
   });
   assert.equal(ranged.type, 'Property Inquiry');
+  assert.equal(ranged.source, 'danshelhamerhomes.com');
+  assert.equal(ranged.system, 'danshelhamerhomes.com');
+  assert.equal(ranged.pageUrl, 'https://danshelhamerhomes.com/style-guide/');
   assert.deepEqual(ranged.propertySearch, {
     state: 'AZ',
     neighborhood: 'Las Sendas',
@@ -261,6 +269,88 @@ test('legacy submission payload uses payload.form_name when data omits it', () =
   });
   assert.equal(event.type, 'Registration');
   assert.ok(event.person.tags.includes('form-newsletter'));
+});
+
+test('pageUrl is the full site URL and an existing pageUrl or pageTitle is kept', () => {
+  const relative = mapSubmission({
+    'form-name': 'contact',
+    email: 'ada@example.com',
+    page_path: 'communities/mesa/',
+  });
+  assert.equal(relative.source, 'danshelhamerhomes.com');
+  assert.equal(relative.system, 'danshelhamerhomes.com');
+  assert.equal(relative.pageUrl, 'https://danshelhamerhomes.com/communities/mesa/');
+  assert.equal(relative.pageTitle, undefined);
+  assert.equal(relative.message.includes('pageTitle'), false);
+  assert.equal(relative.message.includes('https://danshelhamerhomes.com/communities/mesa/'), false);
+  assert.match(relative.message, /Page: communities\/mesa\//);
+
+  const home = mapSubmission({ 'form-name': 'contact', email: 'ada@example.com', page_path: '/' });
+  assert.equal(home.pageUrl, 'https://danshelhamerhomes.com/');
+
+  const titled = mapSubmission({
+    'form-name': 'contact',
+    email: 'ada@example.com',
+    page_path: '/contact/',
+    page_title: 'Contact Dan Shelhamer',
+  });
+  assert.equal(titled.pageUrl, 'https://danshelhamerhomes.com/contact/');
+  assert.equal(titled.pageTitle, 'Contact Dan Shelhamer');
+  assert.equal(titled.message.includes('Contact Dan Shelhamer'), false);
+
+  const preset = mapSubmission({
+    'form-name': 'contact',
+    email: 'ada@example.com',
+    pageUrl: 'https://danshelhamerhomes.com/already/',
+    page_path: '/contact/',
+    pageTitle: 'Already titled',
+  });
+  assert.equal(preset.pageUrl, 'https://danshelhamerhomes.com/already/');
+  assert.equal(preset.pageTitle, 'Already titled');
+  assert.equal(preset.source, 'danshelhamerhomes.com');
+  assert.equal(preset.system, 'danshelhamerhomes.com');
+
+  const missing = mapSubmission({ 'form-name': 'contact', email: 'ada@example.com' });
+  assert.equal(missing.pageUrl, undefined);
+  assert.equal(missing.pageTitle, undefined);
+  assert.equal(missing.source, 'danshelhamerhomes.com');
+  assert.equal(missing.system, 'danshelhamerhomes.com');
+});
+
+test('events POST sends source, system, and pageUrl and keeps the X-System header', async () => {
+  const seen: Array<{ url: string; headers: Headers; body: Record<string, unknown> }> = [];
+  const result = await deliverToFollowUpBoss(
+    {
+      'form-name': 'contact',
+      name: 'Ada Lovelace',
+      email: 'ada@example.com',
+      page_path: '/contact/',
+      pageTitle: 'Contact Dan Shelhamer',
+    },
+    { FUB_DRY_RUN: 'false', FUB_API_KEY: 'test-key-not-real' },
+    {
+      fetch: async (url, init) => {
+        seen.push({
+          url: String(url),
+          headers: new Headers(init?.headers),
+          body: JSON.parse(String(init?.body ?? '{}')) as Record<string, unknown>,
+        });
+        return new Response(JSON.stringify({ personId: 9 }), { status: 201 });
+      },
+      log: () => undefined,
+      error: () => undefined,
+    },
+  );
+  assert.equal(result.ok, true);
+  assert.equal(seen.length, 1);
+  assert.equal(seen[0].url, FUB_EVENTS_URL);
+  assert.equal(seen[0].body.source, 'danshelhamerhomes.com');
+  assert.equal(seen[0].body.system, 'danshelhamerhomes.com');
+  assert.equal(seen[0].body.pageUrl, 'https://danshelhamerhomes.com/contact/');
+  assert.equal(seen[0].body.pageTitle, 'Contact Dan Shelhamer');
+  assert.equal(seen[0].headers.get('X-System'), 'danshelhamerhomes-netlify');
+  assert.equal(seen[0].headers.get('Authorization'), `Basic ${btoa('test-key-not-real:')}`);
+  assert.equal(JSON.stringify(seen[0].body).includes('test-key'), false);
 });
 
 test('dry run logs no personal data and does not call fetch', async () => {

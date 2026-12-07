@@ -30,10 +30,12 @@
  * are added when those answers are present. "Under $400,000" is budget-0-400.
  * "$900,000 or more" is budget-900-plus.
  *
- * Every lead also gets source-danshelhamerhomes. Dan's API key cannot set
- * the Follow Up Boss source field (it is stored as unspecified), so this
- * tag is what identifies a site lead. The event still sends source
- * danshelhamerhomes.com. The tag website-test is never applied.
+ * Every lead also gets source-danshelhamerhomes. The event sends top-level
+ * source and system as danshelhamerhomes.com so Follow Up Boss records that
+ * lead source instead of <unspecified>. pageUrl is https://danshelhamerhomes.com
+ * plus the form page path, and pageTitle is included when the submission has
+ * one. An existing pageUrl or pageTitle is left as it is. The X-System header
+ * stays danshelhamerhomes-netlify. The tag website-test is never applied.
  *
  * Action plans (one per lead, started only after a successful event):
  * - home-value, home-valuation -> plan 5, for every "I want" answer
@@ -59,7 +61,8 @@
  */
 
 export const FUB_SOURCE = 'danshelhamerhomes.com';
-export const FUB_SYSTEM = 'danshelhamerhomes-netlify';
+export const FUB_SYSTEM = 'danshelhamerhomes.com';
+export const FUB_SITE_ORIGIN = 'https://danshelhamerhomes.com';
 export const DAN_ASSIGNED_USER_ID = 79;
 export const SOURCE_TAG = 'source-danshelhamerhomes';
 
@@ -107,6 +110,8 @@ export type FubEvent = {
   system: string;
   type: FubEventType;
   message: string;
+  pageUrl?: string;
+  pageTitle?: string;
   person: {
     firstName?: string;
     lastName?: string;
@@ -240,6 +245,12 @@ const SKIP_FIELDS = new Set([
   'page_path',
   'page-path',
   'page',
+  'pageUrl',
+  'page_url',
+  'page-url',
+  'pageTitle',
+  'page_title',
+  'page-title',
 ]);
 
 const MULTI_FIELDS = new Set(['cities', 'areas']);
@@ -316,6 +327,9 @@ export function mapSubmission(input: unknown): FubEvent {
   if (email) person.emails = [{ value: email }];
   if (phone) person.phones = [{ value: phone }];
 
+  const pageUrl = pageUrlFor(fields, pagePath);
+  const pageTitle = pageTitleFor(fields);
+
   const event: FubEvent = {
     source: FUB_SOURCE,
     system: FUB_SYSTEM,
@@ -330,6 +344,8 @@ export function mapSubmission(input: unknown): FubEvent {
     }),
     person,
   };
+  if (pageUrl && !event.pageUrl) event.pageUrl = pageUrl;
+  if (pageTitle && !event.pageTitle) event.pageTitle = pageTitle;
 
   if (address && SELLER_FORMS.has(formName)) {
     event.property = {
@@ -465,6 +481,34 @@ function humanize(slug: string): string {
       return word.charAt(0).toUpperCase() + word.slice(1);
     })
     .join(' ');
+}
+
+function pageUrlFor(fields: Record<string, unknown>, pagePath: string): string {
+  const explicit = firstText(fields, ['pageUrl', 'page_url', 'page-url']);
+  if (isSitePageUrl(explicit)) return explicit.trim();
+  return fullPageUrl(pagePath || explicit);
+}
+
+function pageTitleFor(fields: Record<string, unknown>): string {
+  return firstText(fields, ['pageTitle', 'page_title', 'page-title']);
+}
+
+function isSitePageUrl(value: string): boolean {
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === 'https:' && url.hostname === 'danshelhamerhomes.com';
+  } catch {
+    return false;
+  }
+}
+
+function fullPageUrl(pagePath: string): string {
+  const raw = pagePath.trim();
+  if (!raw) return '';
+  if (isSitePageUrl(raw)) return raw;
+  if (raw.startsWith('//') || /^[a-z][a-z0-9+.-]*:/i.test(raw)) return '';
+  const path = raw.startsWith('/') ? raw : `/${raw}`;
+  return `${FUB_SITE_ORIGIN}${path}`;
 }
 
 function firstText(fields: Record<string, unknown>, keys: string[]): string {
