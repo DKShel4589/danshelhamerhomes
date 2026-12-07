@@ -108,10 +108,6 @@ export const agritopia: CommunityGuide = {
           kind: 'p',
           text: 'Closed sales in the 12 months ending December 7, 2026 were all recorded as single-family homes, including sales in The Cottages at Agritopia (based on information from ARMLS for the period December 7, 2025 through December 7, 2026).',
         },
-        {
-          kind: 'p',
-          text: 'Wikipedia reports 452 lots with single-family homes, cottages and bungalows, built from 2003 onward. The year-built range in this 12-month ARMLS sample (2002 to 2008) differs from that Wikipedia note. The 452-lot count is not confirmed by the sales pull, which covers sales rather than a total lot count.',
-        },
         { kind: 'h3', text: 'HOA' },
         {
           kind: 'p',
@@ -399,11 +395,6 @@ export const agritopia: CommunityGuide = {
       question: 'What is Agritopia Farm Night?',
       answer:
         'A free evening farm market held the first and third Wednesday of each month from September through May, except January, at 3000 E. Ray Road. The next listed date is December 16, 2026.',
-    },
-    {
-      question: 'How many homes are in Agritopia?',
-      answer:
-        'Wikipedia reports 452 lots. That count is not confirmed by the ARMLS pull, which covers sales rather than a total lot count. Confirm with the association, the Town of Gilbert or a plat.',
     },
     { question: 'What is the average home price in Agritopia?', answer: priceAnswer },
     {

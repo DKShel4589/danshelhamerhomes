@@ -330,7 +330,7 @@ export const eastmark: CommunityGuide = {
           name: 'Jingle Jog (Eastmark Cares)',
           when: 'Saturday, December 12, 2026, 9:00 to 11:00 a.m.',
           where:
-            'The Eastmark Great Park, Eastmark, Mesa. The organizer\'s registration page lists 10100 E. Ray Road. The community calendar lists 5100 S. Eastmark Parkway.',
+            'The Eastmark Great Park, Eastmark, Mesa. Check the [official registration page](https://www.eventcreate.com/e/eastmark-cares-jingle-jog-468970) for the meeting location.',
           cost: '$10.00 per person for a Participant Jingle Wristband, plus a $0.61 checkout fee, as shown on the organizer\'s EventCreate checkout page on December 7, 2026. Extra Jingle Bell Wristbands are $5.00 plus a $0.46 fee. Each event ticket includes one set of bells. All proceeds from the wristband purchase are donated to House of Refuge.',
           detail:
             'A 10th annual costume-friendly fun run and walk around the Great Park. Proceeds support House of Refuge, a Mesa nonprofit that provides transitional housing.',
@@ -347,11 +347,9 @@ export const eastmark: CommunityGuide = {
           organizer: 'Eastmark Community Life',
           organizerUrl: 'https://residents.eastmark.com/',
           offerPrice: '10.00',
-          streetAddress: '5100 S. Eastmark Parkway',
           locality: 'Mesa',
-          postalCode: '85212',
           schemaDescription:
-            'Tenth annual costume-friendly fun run and walk around The Eastmark Great Park. Proceeds support House of Refuge. Participant wristband $10.00 plus a $0.61 checkout fee, as of December 7, 2026. The registration page and the community calendar list different meeting addresses.',
+            'Tenth annual costume-friendly fun run and walk around The Eastmark Great Park. Proceeds support House of Refuge. Participant wristband $10.00 plus a $0.61 checkout fee, as of December 7, 2026. Check the official registration page for the meeting location.',
         },
         {
           name: 'Eastmark Farmers Market',
