@@ -1,0 +1,77 @@
+---
+import ConsentField from './ConsentField.astro';
+import NetlifyForm from './NetlifyForm.astro';
+import WeekendOptIn from './WeekendOptIn.astro';
+
+interface Props {
+  communityName: string;
+  communitySlug: string;
+  citySlug?: string;
+  id?: string;
+}
+
+const { communityName, communitySlug, citySlug = '', id = 'home-value' } = Astro.props;
+const headingId = `${id}-heading`;
+---
+
+<div class="form-card" id={id}>
+  <p class="eyebrow">Home value</p>
+  <h2 id={headingId}>What’s your {communityName} home worth?</h2>
+  <p class="form-intro">
+    Request a personal market analysis. This is not an automated estimate, and it does not promise a sale price. I follow up myself. If you want, we can also compare a listing with a direct cash offer.
+  </p>
+  <NetlifyForm name="home-value" formType="home-value" community={communitySlug} city={citySlug} labelledBy={headingId}>
+    <div class="field-grid">
+      <div class="field">
+        <label for={`${id}-name`}>Name</label>
+        <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for={`${id}-email`}>Email</label>
+        <input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for={`${id}-phone`}>Phone</label>
+        <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" required />
+      </div>
+      <div class="field" style="grid-column: 1 / -1;">
+        <label for={`${id}-address`}>Property address</label>
+        <input id={`${id}-address`} name="property-address" type="text" autocomplete="street-address" required />
+      </div>
+    </div>
+    <fieldset class="field">
+      <legend>I want</legend>
+      <div class="choices">
+        <label class="choice">
+          <input type="radio" name="interest" value="A personal market analysis" required />
+          <span>A personal market analysis</span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="interest" value="To compare a listing and a cash offer" />
+          <span>To compare a listing and a cash offer</span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="interest" value="Not sure yet" />
+          <span>Not sure yet</span>
+        </label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for={`${id}-timing`}>Timing</label>
+      <select id={`${id}-timing`} name="timeframe" required>
+        <option value="">Select one</option>
+        <option value="Just curious">Just curious</option>
+        <option value="1 to 3 months">1 to 3 months</option>
+        <option value="3 to 6 months">3 to 6 months</option>
+        <option value="I have a date in mind">I have a date in mind</option>
+      </select>
+    </div>
+    <ConsentField id={`${id}-consent`} />
+    <WeekendOptIn id={`${id}-weekend`} />
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Request a personal analysis</button>
+    </div>
+    <p class="form-help">I follow up myself. You will not get an instant online value.</p>
+    <p class="form-help"><a class="text-link" href="/home-valuation/">Full home valuation form</a></p>
+  </NetlifyForm>
+</div>

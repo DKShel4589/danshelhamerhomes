@@ -1,6 +1,7 @@
 ---
 import ConsentField from './ConsentField.astro';
 import NetlifyForm from './NetlifyForm.astro';
+import WeekendOptIn from './WeekendOptIn.astro';
 import { cities } from '../data/site';
 ---
 
@@ -42,6 +43,7 @@ import { cities } from '../data/site';
       <textarea id="cash-condition" name="notes"></textarea>
     </div>
     <ConsentField id="cash-consent" />
+    <WeekendOptIn id="cash-weekend" />
     <div class="form-actions">
       <button class="btn btn-primary" type="submit">Request a conversation</button>
     </div>

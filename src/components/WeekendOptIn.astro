@@ -1,0 +1,14 @@
+---
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<div class="field">
+  <div class="consent">
+    <input id={id} type="checkbox" name="weekend-email-optin" value="yes" />
+    <label for={id}>Also send me the weekly East Valley weekend events email.</label>
+  </div>
+</div>

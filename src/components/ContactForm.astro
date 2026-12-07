@@ -1,6 +1,7 @@
 ---
 import ConsentField from './ConsentField.astro';
 import NetlifyForm from './NetlifyForm.astro';
+import WeekendOptIn from './WeekendOptIn.astro';
 ---
 
 <div class="form-card" id="contact-form">
@@ -40,6 +41,7 @@ import NetlifyForm from './NetlifyForm.astro';
       <textarea id="contact-message" name="message" required></textarea>
     </div>
     <ConsentField id="contact-consent" />
+    <WeekendOptIn id="contact-weekend" />
     <div class="form-actions">
       <button class="btn btn-primary" type="submit">Send message</button>
     </div>

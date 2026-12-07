@@ -1,6 +1,7 @@
 ---
 import ConsentField from './ConsentField.astro';
 import NetlifyForm from './NetlifyForm.astro';
+import WeekendOptIn from './WeekendOptIn.astro';
 import { cities } from '../data/site';
 ---
 
@@ -39,6 +40,7 @@ import { cities } from '../data/site';
       <textarea id="inv-notes" name="notes"></textarea>
     </div>
     <ConsentField id="inv-consent" />
+    <WeekendOptIn id="inv-weekend" />
     <div class="form-actions">
       <button class="btn btn-primary" type="submit">Send the inquiry</button>
     </div>

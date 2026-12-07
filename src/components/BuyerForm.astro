@@ -1,6 +1,7 @@
 ---
 import ConsentField from './ConsentField.astro';
 import NetlifyForm from './NetlifyForm.astro';
+import WeekendOptIn from './WeekendOptIn.astro';
 import { cities } from '../data/site';
 
 interface Props {
@@ -85,6 +86,7 @@ const { showAssumableInterest = false } = Astro.props;
       <textarea id="buyer-notes" name="notes"></textarea>
     </div>
     <ConsentField id="buyer-consent" />
+    <WeekendOptIn id="buyer-weekend" />
     <div class="form-actions">
       <button class="btn btn-primary" type="submit">Send my criteria</button>
     </div>

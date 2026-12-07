@@ -1,6 +1,7 @@
 ---
 import ConsentField from './ConsentField.astro';
 import NetlifyForm from './NetlifyForm.astro';
+import WeekendOptIn from './WeekendOptIn.astro';
 import { cities } from '../data/site';
 ---
 
@@ -59,6 +60,7 @@ import { cities } from '../data/site';
       <textarea id="cma-notes" name="notes"></textarea>
     </div>
     <ConsentField id="cma-consent" />
+    <WeekendOptIn id="cma-weekend" />
     <div class="form-actions">
       <button class="btn btn-primary" type="submit">Request a personal analysis</button>
     </div>

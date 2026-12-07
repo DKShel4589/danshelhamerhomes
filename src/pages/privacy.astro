@@ -18,16 +18,34 @@ import { site } from '../data/site';
       <h2>Who this describes</h2>
       <p>This policy covers danshelhamerhomes.com, the site for {site.name}, and the forms on it. My brokerage is {site.brokerage}.</p>
       <h2>What you send</h2>
-      <p>Depending on the form, that can include your name, email, phone, a property address, the cities and timing you choose, and a record of what you agreed to. A newsletter signup is email only. Other requests may include permission to follow up by phone call, text, and email.</p>
+      <p>
+        Depending on the form, that can include your name, email, phone, a property address, a price range, the city or community you were reading about, timing, and a record of what you agreed to. The weekend events signup and the market notes signup are email only. Other requests may include permission to follow up by phone call, text message, and email.
+      </p>
       <h2>How I use it</h2>
-      <p>I use it to answer you: a valuation, a buyer search, a cash-offer conversation, an investment note, a newsletter, or a general question.</p>
+      <p>
+        I use what you send so I can answer you. That might be a home value conversation, a listing note, the weekend events email, a buyer search, a cash-offer conversation, an investment question, or a general question. I follow up myself.
+      </p>
+      <p>
+        Agreeing to a call, a text, or an email about a request does not add you to the weekend events list. That list has its own checkbox, and it is left empty unless you check it.
+      </p>
+      <h2>Email and texts</h2>
+      <p>You can stop emails with the unsubscribe link in the message. You can stop texts about a request by replying STOP.</p>
       <h2>Analytics</h2>
-      <p>I use Google Analytics to understand how people use this site. Google Analytics uses cookies. I do not send the contents of any form to Google.</p>
-      <p>You can read <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google's privacy policy</a> and opt out with the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer">Google Analytics opt-out add-on</a>.</p>
-      <h2>Hosting</h2>
-      <p>The site is hosted on Netlify, which stores form submissions so I can read them and reply.</p>
-      <h2>Contact</h2>
-      <p>Questions can go through the <a href="/contact/">contact page</a>{site.email ? <>, or by email at <a href={`mailto:${site.email}`}>{site.email}</a></> : ''}.</p>
+      <p>
+        This site uses Google Analytics 4. It uses cookies to understand aggregated usage, such as which pages people visit. I do not send the contents of any form to Google.
+      </p>
+      <p>
+        You can read <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google's privacy policy</a> and opt out with the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener noreferrer">Google Analytics opt-out add-on</a>.
+      </p>
+      <h2>Where your note goes</h2>
+      <p>
+        The site is hosted on Netlify. Netlify stores form submissions and emails them to me{site.email ? <> at <a href={`mailto:${site.email}`}>{site.email}</a></> : ''}. I also send those submissions to Follow Up Boss, my CRM, so I can follow up with you.
+      </p>
+      <h2>Deletion and questions</h2>
+      <p>
+        To ask me to delete information you sent, or to ask a privacy question, use the <a href="/contact/">contact page</a>{site.email ? <> or email me at <a href={`mailto:${site.email}`}>{site.email}</a></> : ''}.
+      </p>
+      <p>Last updated December 2026.</p>
     </div>
   </section>
 </BaseLayout>

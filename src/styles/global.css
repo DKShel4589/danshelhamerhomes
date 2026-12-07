@@ -875,6 +875,12 @@ body.nav-open .nav-toggle__icon::after {
   margin: 0.2rem 0 0.7rem;
 }
 
+.lead-forms {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+
 .form-intro,
 .form-help {
   margin: 0 0 1rem;

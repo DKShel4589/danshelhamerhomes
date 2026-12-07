@@ -2,24 +2,52 @@
 interface Props {
   name: string;
   labelledBy?: string;
+  /** GA and Follow Up Boss form type. Defaults to the Netlify form name. */
+  formType?: string;
+  /** Community slug, for example eastmark. */
+  community?: string;
+  /** City slug, for example mesa. */
+  city?: string;
 }
 
-const { name, labelledBy } = Astro.props;
-// Form name only. Field values stay in the POST body Netlify already receives.
-const action = `/thank-you/?form=${encodeURIComponent(name)}`;
+const { name, labelledBy, formType = name, community = '', city = '' } = Astro.props;
+
+function toSlug(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80);
+}
+
+const typeSlug = toSlug(formType) || toSlug(name);
+const communitySlug = toSlug(community);
+const citySlug = toSlug(city);
+const pagePath = Astro.url.pathname;
+const params = new URLSearchParams();
+params.set('form', toSlug(name) || name);
+params.set('type', typeSlug);
+if (communitySlug) params.set('community', communitySlug);
+params.set('page', pagePath);
+const action = `/thank-you/?${params.toString()}`;
 ---
 
 <form
   name={name}
   method="POST"
   action={action}
-  netlify
   data-netlify="true"
   data-netlify-honeypot="bot-field"
   netlify-honeypot="bot-field"
   aria-labelledby={labelledBy}
 >
   <input type="hidden" name="form-name" value={name} />
+  <input type="hidden" name="form_type" value={typeSlug} />
+  {communitySlug && <input type="hidden" name="community" value={communitySlug} />}
+  {citySlug && <input type="hidden" name="city" value={citySlug} />}
+  <input type="hidden" name="page_path" value={pagePath} />
+  <input type="hidden" name="source" value="danshelhamerhomes.com" />
   <p class="honeypot" aria-hidden="true">
     <label>
       Don’t fill this out if you're human

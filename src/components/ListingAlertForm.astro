@@ -1,0 +1,56 @@
+---
+import ConsentField from './ConsentField.astro';
+import NetlifyForm from './NetlifyForm.astro';
+import WeekendOptIn from './WeekendOptIn.astro';
+
+interface Props {
+  communityName: string;
+  communitySlug: string;
+  citySlug?: string;
+  id?: string;
+}
+
+const { communityName, communitySlug, citySlug = '', id = 'listing-alert' } = Astro.props;
+const headingId = `${id}-heading`;
+---
+
+<div class="form-card" id={id}>
+  <p class="eyebrow">Listing alert</p>
+  <h2 id={headingId}>Get notified when homes hit the market in {communityName}</h2>
+  <p class="form-intro">
+    There is no live listing feed on this site yet. If you’d like, I’ll watch for new {communityName} homes and email you when I see a match.
+  </p>
+  <NetlifyForm name="listing-alert" formType="listing-alert" community={communitySlug} city={citySlug} labelledBy={headingId}>
+    <div class="field-grid">
+      <div class="field">
+        <label for={`${id}-name`}>Name</label>
+        <input id={`${id}-name`} name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for={`${id}-email`}>Email</label>
+        <input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for={`${id}-phone`}>Phone</label>
+        <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" required />
+      </div>
+      <div class="field">
+        <label for={`${id}-price`}>Price range</label>
+        <select id={`${id}-price`} name="price-range">
+          <option value="Not sure">Not sure</option>
+          <option value="Under $400,000">Under $400,000</option>
+          <option value="$400,000 to $600,000">$400,000 to $600,000</option>
+          <option value="$600,000 to $900,000">$600,000 to $900,000</option>
+          <option value="$900,000 or more">$900,000 or more</option>
+        </select>
+      </div>
+    </div>
+    <ConsentField id={`${id}-consent`} />
+    <WeekendOptIn id={`${id}-weekend`} />
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Notify me about new {communityName} homes</button>
+    </div>
+    <p class="form-help">This is a personal alert from me, not an automatic listing feed.</p>
+    <p class="form-help"><a class="text-link" href="/property-search/">Search more than one city</a></p>
+  </NetlifyForm>
+</div>
