@@ -5,9 +5,9 @@
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { leadTrackingScript } from '../../src/lib/analytics.ts';
-import { deliverToFollowUpBoss, FUB_EVENTS_URL, loggableTag } from './fub-deliver.ts';
-import { DAN_ASSIGNED_USER_ID, FUB_SOURCE, FUB_SYSTEM, mapSubmission } from './fub-map.ts';
+import { leadTrackingScript } from '../src/lib/analytics.ts';
+import { deliverToFollowUpBoss, FUB_EVENTS_URL, loggableTag } from '../netlify/functions/submission-created/fub-deliver.ts';
+import { actionPlanIdFor, DAN_ASSIGNED_USER_ID, FORM_EVENT_TYPES, FUB_SOURCE, FUB_SYSTEM, mapSubmission } from '../netlify/functions/submission-created/fub-map.ts';
 
 process.env.FUB_DRY_RUN = 'true';
 delete process.env.FUB_API_KEY;
@@ -37,11 +37,13 @@ test('weekend-email is a Registration with the weekend list tag', () => {
   assert.deepEqual(event.person.emails, [{ value: 'ada@example.com' }]);
   assert.equal(event.person.phones, undefined);
   assert.deepEqual(event.person.tags, [
+    'source-danshelhamerhomes',
     'form-weekend-email',
     'newsletter-weekend-events',
     'community-eastmark',
     'city-mesa',
   ]);
+  assert.equal(event.person.tags.includes('website-test'), false);
   assert.match(event.message, /Weekend events email/);
   assert.match(event.message, /Community: eastmark/);
   assert.match(event.message, /Page: \/style-guide\//);
@@ -216,6 +218,8 @@ test('existing forms keep a sensible event type and form-<name> tag', () => {
     assert.equal(event.type, type, formName);
     assert.ok(event.person.tags.includes(tag), formName);
     assert.equal(event.person.assignedUserId, 79);
+    assert.ok(event.person.tags.includes('source-danshelhamerhomes'), formName);
+    assert.equal(event.person.tags.includes('website-test'), false, formName);
     assert.equal(event.person.tags.includes('newsletter-weekend-events'), false, formName);
   }
 });
@@ -345,13 +349,34 @@ test('a real send uses the mock fetch and treats 204 and non-2xx as failures', a
   assert.equal(failed.status, 500);
 });
 
-test('missing key and network errors do not throw', async () => {
+test('an unset API key logs a skip, does not call fetch, and does not throw', async () => {
+  const logs: string[] = [];
+  let called = false;
   const missing = await deliverToFollowUpBoss(
-    { 'form-name': 'contact', email: 'ada@example.com' },
+    {
+      'form-name': 'contact',
+      name: 'Ada Lovelace',
+      email: 'ada@example.com',
+      phone: '480-555-0100',
+    },
     { FUB_DRY_RUN: 'false' },
-    { error: () => undefined },
+    {
+      fetch: async () => {
+        called = true;
+        throw new Error('live call');
+      },
+      log: (message) => logs.push(message),
+      error: (message) => logs.push(message),
+    },
   );
+  assert.equal(called, false);
   assert.equal(missing.skipped, 'missing-key');
+  assert.equal(missing.ok, false);
+  const logged = logs.join('\n');
+  assert.equal(logged, 'FUB submission skipped: FUB_API_KEY is not set');
+  assert.equal(logged.includes('ada@example.com'), false);
+  assert.equal(logged.includes('Ada'), false);
+  assert.equal(logged.includes('480'), false);
 
   const network = await deliverToFollowUpBoss(
     { 'form-name': 'contact', email: 'ada@example.com' },
@@ -381,7 +406,7 @@ test('the submission handler dry-run path does not call fetch', async () => {
   console.log = () => undefined;
   console.error = () => undefined;
   try {
-    const { default: handler } = await import('./submission-created.mts');
+    const { default: handler } = await import('../netlify/functions/submission-created/index.mts');
     await handler.formSubmitted({
       data: {
         'form-name': 'weekend-email',
@@ -399,6 +424,164 @@ test('the submission handler dry-run path does not call fetch', async () => {
     process.env.FUB_DRY_RUN = 'true';
     delete process.env.FUB_API_KEY;
   }
+});
+
+test('action plan ids match the approved form map', () => {
+  const expected: Record<string, number | null> = {
+    'home-value': 5,
+    'home-valuation': 5,
+    'listing-alert': 3,
+    'buyer-criteria': 3,
+    tour: 3,
+    'relocation-guide': 3,
+    'weekend-email': null,
+    newsletter: null,
+    'assumable-alert': null,
+    'ask-dan': null,
+    contact: null,
+    'cash-offer': null,
+    'investment-inquiry': null,
+  };
+  for (const [formName, planId] of Object.entries(expected)) {
+    assert.equal(actionPlanIdFor(formName), planId, formName);
+    const event = mapSubmission({
+      'form-name': formName,
+      email: 'ada@example.com',
+      interest: 'To compare a listing and a cash offer',
+    });
+    assert.ok(event.person.tags.includes('source-danshelhamerhomes'), formName);
+    assert.equal(event.person.tags.includes('website-test'), false, formName);
+  }
+  for (const formName of Object.keys(FORM_EVENT_TYPES)) {
+    assert.equal(mapSubmission({ 'form-name': formName, email: 'a@example.com' }).person.tags.includes('website-test'), false);
+  }
+  assert.equal(actionPlanIdFor('market-report'), null);
+});
+
+test('action plans apply once when enabled and skip when the kill switch is off', async () => {
+  const calls: Array<{ url: string; method: string; body: string }> = [];
+  const logs: string[] = [];
+  const fetchImpl: typeof fetch = async (url, init) => {
+    const method = init?.method ?? 'GET';
+    const body = typeof init?.body === 'string' ? init.body : '';
+    calls.push({ url: String(url), method, body });
+    if (String(url).includes('/v1/events')) {
+      return new Response(JSON.stringify({ personId: 42 }), { status: 201 });
+    }
+    if (method === 'GET') {
+      return new Response(JSON.stringify({ actionPlansPeople: [], _metadata: { total: 0 } }), { status: 200 });
+    }
+    return new Response('{}', { status: 201 });
+  };
+
+  const applied = await deliverToFollowUpBoss(
+    { 'form-name': 'home-value', email: 'ada@example.com', interest: 'Not sure yet' },
+    { FUB_DRY_RUN: 'false', FUB_API_KEY: 'test-key-not-real' },
+    { fetch: fetchImpl, log: (message) => logs.push(message), error: (message) => logs.push(message) },
+  );
+  assert.equal(applied.actionPlan, 'applied');
+  const planPosts = calls.filter((call) => call.method === 'POST' && call.url.includes('actionPlansPeople'));
+  assert.equal(planPosts.length, 1);
+  assert.equal(planPosts[0].body, JSON.stringify({ personId: 42, actionPlanId: 5 }));
+  assert.equal(calls.filter((call) => call.method === 'GET').length, 1);
+  assert.equal(logs.join('\n').includes('ada@example.com'), false);
+  assert.match(logs.join('\n'), /FUB action plan applied: plan 5/);
+
+  calls.length = 0;
+  const buyer = await deliverToFollowUpBoss(
+    { 'form-name': 'buyer-criteria', email: 'ada@example.com' },
+    { FUB_DRY_RUN: 'false', FUB_API_KEY: 'test-key-not-real' },
+    { fetch: fetchImpl, log: () => undefined, error: () => undefined },
+  );
+  assert.equal(buyer.actionPlan, 'applied');
+  assert.equal(calls.filter((call) => call.method === 'POST' && call.url.includes('actionPlansPeople')).length, 1);
+  assert.match(calls.find((call) => call.method === 'POST' && call.url.includes('actionPlansPeople'))?.body ?? '', /"actionPlanId":3/);
+
+  calls.length = 0;
+  const valuation = await deliverToFollowUpBoss(
+    { 'form-name': 'home-valuation', email: 'ada@example.com', interest: 'To compare a listing and a cash offer' },
+    { FUB_DRY_RUN: 'false', FUB_API_KEY: 'test-key-not-real' },
+    { fetch: fetchImpl, log: () => undefined, error: () => undefined },
+  );
+  assert.equal(valuation.actionPlan, 'applied');
+  const valuationPosts = calls.filter((call) => call.method === 'POST' && call.url.includes('actionPlansPeople'));
+  assert.equal(valuationPosts.length, 1);
+  assert.match(valuationPosts[0].body, /"actionPlanId":5/);
+
+  calls.length = 0;
+  const off = await deliverToFollowUpBoss(
+    { 'form-name': 'home-valuation', email: 'ada@example.com', interest: 'To compare a listing and a cash offer' },
+    { FUB_DRY_RUN: 'false', FUB_API_KEY: 'test-key-not-real', FUB_ACTION_PLANS_ENABLED: 'false' },
+    { fetch: fetchImpl, log: (message) => logs.push(message), error: () => undefined },
+  );
+  assert.equal(off.actionPlan, 'disabled');
+  assert.equal(calls.some((call) => call.url.includes('actionPlansPeople')), false);
+  assert.equal(calls.filter((call) => call.url.includes('/v1/events')).length, 1);
+});
+
+test('a plan already on the person, a failed list, a 204, or a missing person id does not POST a plan', async () => {
+  async function run(eventsStatus: number, eventsBody: string, list?: { status: number; body: string }) {
+    const calls: string[] = [];
+    const logs: string[] = [];
+    const result = await deliverToFollowUpBoss(
+      { 'form-name': 'listing-alert', email: 'ada@example.com' },
+      { FUB_DRY_RUN: 'false', FUB_API_KEY: 'test-key-not-real' },
+      {
+        fetch: async (url, init) => {
+          const method = init?.method ?? 'GET';
+          calls.push(`${method} ${String(url).split('?')[0]}`);
+          if (String(url).includes('/v1/events')) {
+            return new Response(eventsStatus === 204 ? null : eventsBody, { status: eventsStatus });
+          }
+          if (method === 'GET') return new Response(list?.body ?? '', { status: list?.status ?? 500 });
+          return new Response('{}', { status: 201 });
+        },
+        log: (message) => logs.push(message),
+        error: (message) => logs.push(message),
+      },
+    );
+    return { result, calls, logs: logs.join('\n') };
+  }
+
+  const attached = await run(201, JSON.stringify({ personId: 7 }), {
+    status: 200,
+    body: JSON.stringify({ actionPlansPeople: [{ actionPlanId: 3, status: 'Finished' }], _metadata: { total: 1 } }),
+  });
+  assert.equal(attached.result.actionPlan, 'already-attached');
+  assert.equal(attached.calls.some((call) => call.startsWith('POST') && call.includes('actionPlansPeople')), false);
+  assert.match(attached.logs, /already attached/);
+  assert.equal(attached.logs.includes('ada@example.com'), false);
+
+  const listFailed = await run(201, JSON.stringify({ person: { id: 7 } }), { status: 500, body: '' });
+  assert.equal(listFailed.result.actionPlan, 'skipped');
+  assert.equal(listFailed.calls.filter((call) => call.startsWith('POST')).length, 1);
+  assert.match(listFailed.logs, /list status 500/);
+
+  const listDown = await run(201, JSON.stringify({ personId: 7 }), { status: 200, body: 'not-json' });
+  assert.equal(listDown.result.actionPlan, 'skipped');
+  assert.match(listDown.logs, /list unreadable/);
+
+  const ignored = await run(204, '');
+  assert.equal(ignored.result.ok, false);
+  assert.equal(ignored.result.status, 204);
+  assert.equal(ignored.calls.length, 1);
+
+  const noPerson = await run(201, '{}');
+  assert.equal(noPerson.result.ok, true);
+  assert.equal(noPerson.result.actionPlan, 'skipped');
+  assert.match(noPerson.logs, /no person id/);
+  assert.equal(noPerson.calls.length, 1);
+
+  const noPlan = await deliverToFollowUpBoss(
+    { 'form-name': 'weekend-email', email: 'ada@example.com' },
+    { FUB_DRY_RUN: 'false', FUB_API_KEY: 'test-key-not-real' },
+    {
+      fetch: async () => new Response(JSON.stringify({ personId: 7 }), { status: 201 }),
+      log: () => undefined,
+      error: () => undefined,
+    },
+  );
+  assert.equal(noPlan.actionPlan, 'none');
 });
 
 test('generate_lead script is valid and carries the extra parameters', () => {

@@ -30,6 +30,17 @@
  * are added when those answers are present. "Under $400,000" is budget-0-400.
  * "$900,000 or more" is budget-900-plus.
  *
+ * Every lead also gets source-danshelhamerhomes. Dan's API key cannot set
+ * the Follow Up Boss source field (it is stored as unspecified), so this
+ * tag is what identifies a site lead. The event still sends source
+ * danshelhamerhomes.com. The tag website-test is never applied.
+ *
+ * Action plans (one per lead, started only after a successful event):
+ * - home-value, home-valuation -> plan 5, for every "I want" answer
+ * - listing-alert, buyer-criteria, tour, relocation-guide -> plan 3
+ * - weekend-email, newsletter, assumable-alert, ask-dan, contact,
+ *   cash-offer, investment-inquiry, and anything else -> no plan
+ *
  * person.assignedUserId is 79 (Dan Shelhamer). Follow Up Boss documents that
  * field on POST /v1/events as "ID of the agent assigned to this person."
  * The same docs de-duplicate people by email or phone and leave source
@@ -50,6 +61,27 @@
 export const FUB_SOURCE = 'danshelhamerhomes.com';
 export const FUB_SYSTEM = 'danshelhamerhomes-netlify';
 export const DAN_ASSIGNED_USER_ID = 79;
+export const SOURCE_TAG = 'source-danshelhamerhomes';
+
+/**
+ * One Follow Up Boss action plan id per form. null means do not start a plan.
+ * A lead never receives more than one plan from a single submission.
+ */
+export const ACTION_PLAN_BY_FORM = {
+  'home-value': 5,
+  'home-valuation': 5,
+  'listing-alert': 3,
+  'buyer-criteria': 3,
+  tour: 3,
+  'relocation-guide': 3,
+  'weekend-email': null,
+  newsletter: null,
+  'assumable-alert': null,
+  'ask-dan': null,
+  contact: null,
+  'cash-offer': null,
+  'investment-inquiry': null,
+} as const;
 
 export const FORM_EVENT_TYPES = {
   'weekend-email': 'Registration',
@@ -258,7 +290,7 @@ export function mapSubmission(input: unknown): FubEvent {
   const address = firstText(fields, ['property-address', 'address']);
   const pagePath = firstText(fields, ['page_path', 'page-path', 'page']);
 
-  const tags: string[] = [];
+  const tags: string[] = [SOURCE_TAG];
   if (formName) tags.push(`form-${formName}`);
   if (formName !== 'tour' && /\btour\b/i.test(topicRaw)) tags.push('form-tour');
   if (formName === 'weekend-email' || optedIntoWeekendEmail(fields)) tags.push('newsletter-weekend-events');
@@ -323,6 +355,11 @@ export function mapSubmission(input: unknown): FubEvent {
 export function eventTypeFor(formName: string): FubEventType {
   const known = FORM_EVENT_TYPES[formName as keyof typeof FORM_EVENT_TYPES];
   return known ?? 'General Inquiry';
+}
+
+export function actionPlanIdFor(formName: string): number | null {
+  if (!Object.prototype.hasOwnProperty.call(ACTION_PLAN_BY_FORM, formName)) return null;
+  return ACTION_PLAN_BY_FORM[formName as keyof typeof ACTION_PLAN_BY_FORM];
 }
 
 export function parsePriceRange(value: string): { min?: number; max?: number; tag: string } | null {

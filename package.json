@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test:fub": "node --experimental-strip-types --test netlify/functions/fub-map.test.ts"
+    "test:fub": "node --experimental-strip-types --test tests/fub-map.test.ts"
   },
   "engines": {
     "node": ">=22"
