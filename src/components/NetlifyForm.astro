@@ -5,12 +5,14 @@ interface Props {
 }
 
 const { name, labelledBy } = Astro.props;
+// Form name only. Field values stay in the POST body Netlify already receives.
+const action = `/thank-you/?form=${encodeURIComponent(name)}`;
 ---
 
 <form
   name={name}
   method="POST"
-  action="/thank-you/"
+  action={action}
   netlify
   data-netlify="true"
   data-netlify-honeypot="bot-field"

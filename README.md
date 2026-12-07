@@ -70,7 +70,7 @@ After deploy, confirm the names under **Forms** in Netlify and turn on email not
 
 - **IDX / MLS search.** `/property-search/` explains that and collects buyer criteria.
 - **CRM.** Form notifications can later be connected to Follow Up Boss. Nothing is wired up now.
-- **Analytics.** `src/lib/analytics.ts` is the slot. No tracking id is included.
+- **Analytics.** Google Analytics 4 loads from `src/lib/analytics.ts` only when Netlify's `CONTEXT` is `production`. A successful form sends `generate_lead` with the form name and page path. Add `?ga_debug=1` to log that event in the console instead of sending it.
 
 ## Logo files
 

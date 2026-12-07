@@ -164,7 +164,7 @@ Every public form posts to Netlify with a honeypot field named `bot-field` and a
 
 Do not add a popup. Do not gate articles behind a form.
 
-Future, not built: Follow Up Boss (or another CRM) receiving these form notifications, and a live IDX search. Both are called out in the README. Analytics has an empty slot in `src/lib/analytics.ts`. Nothing loads until a provider and an id are set, and the privacy policy has to name them first.
+Future, not built: Follow Up Boss (or another CRM) receiving these form notifications, and a live IDX search. Both are called out in the README. Google Analytics 4 is loaded on production builds from `src/lib/analytics.ts`. The privacy policy names it.
 
 ## SEO architecture
 

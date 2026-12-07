@@ -66,7 +66,7 @@ That can use the contact form until the page is expanded.
 
 ### Analytics
 
-`src/lib/analytics.ts` has no provider and no id. Name the tool in the privacy policy before adding an id.
+Google Analytics 4 is wired in `src/lib/analytics.ts`. The tag is included only when `CONTEXT` is `production`. The privacy policy names Google Analytics.
 
 ## Later phases (not in this pass)
 
@@ -91,6 +91,6 @@ That can use the contact form until the page is expanded.
 
 - IDX property search. Until then, “Start Your Home Search” is the request form. Do not link a button to a nonfunctional search.
 - CRM integration and a test that a lead email actually arrives.
-- Google Search Console and analytics, after the privacy policy names the tool.
+- Google Search Console. Google Analytics 4 is already installed for production.
 - Full community guides and a real market-insights library.
 - Traffic and conversion review after the site has data.
