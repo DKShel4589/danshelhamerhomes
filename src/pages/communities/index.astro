@@ -3,6 +3,7 @@ import { getCollection } from 'astro:content';
 import FinalCta from '../../components/FinalCta.astro';
 import PageHero from '../../components/PageHero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { communityGroups } from '../../data/communities';
 import { cities } from '../../data/site';
 
 const entries = await getCollection('communities');
@@ -28,7 +29,40 @@ if (missing.length || extra.length) {
     lede="Greater Phoenix cities where I work with buyers, sellers, and investors."
   />
   <section class="section">
-    <div class="wrap city-grid">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Guides</p>
+        <h2>Community guides</h2>
+        <p>The communities I have written up so far, grouped by city.</p>
+      </div>
+      <div class="guide-groups">
+        {
+          communityGroups.map((group) => (
+            <section>
+              <h3>
+                {group.href ? <a href={group.href}>{group.name}</a> : group.name}
+              </h3>
+              <div class="city-grid">
+                {group.guides.map((guide) => (
+                  <a class="city-card" href={`/communities/${guide.slug}/`}>
+                    <span>{group.name}</span>
+                    <strong>{guide.name}</strong>
+                    <p>{guide.cardText}</p>
+                  </a>
+                ))}
+              </div>
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Cities</h2>
+      </div>
+      <div class="city-grid">
       {
         cities.map((city) => (
           <a class="city-card" href={`/communities/${city.slug}/`}>
@@ -37,6 +71,7 @@ if (missing.length || extra.length) {
           </a>
         ))
       }
+      </div>
     </div>
   </section>
   <FinalCta />

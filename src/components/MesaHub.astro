@@ -1,0 +1,34 @@
+---
+import PageHero from './PageHero.astro';
+import { guidesForCity } from '../data/communities';
+
+const guides = guidesForCity('mesa');
+---
+
+<PageHero
+  kicker="Mesa"
+  title="Mesa communities"
+  lede="Eastmark, Las Sendas, and Cadence at Gateway are the Mesa communities with guides here."
+  crumbs={[
+    { href: '/', label: 'Home' },
+    { href: '/communities/', label: 'Communities' },
+    { label: 'Mesa' },
+  ]}
+  longTitle={true}
+/>
+
+<section class="section">
+  <div class="wrap">
+    <div class="city-grid">
+      {
+        guides.map((guide) => (
+          <a class="city-card" href={`/communities/${guide.slug}/`}>
+            <span>Mesa</span>
+            <strong>{guide.name}</strong>
+            <p>{guide.cardText}</p>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

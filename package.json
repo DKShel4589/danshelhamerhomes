@@ -8,7 +8,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test:fub": "node --experimental-strip-types --test tests/fub-map.test.ts"
+    "test:fub": "node --experimental-strip-types --test tests/fub-map.test.ts",
+    "test:jsonld": "node --experimental-strip-types --test tests/jsonld.test.ts",
+    "test": "npm run test:fub && npm run test:jsonld"
   },
   "engines": {
     "node": ">=22"
