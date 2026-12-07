@@ -466,7 +466,7 @@ test('action plans apply once when enabled and skip when the kill switch is off'
     const body = typeof init?.body === 'string' ? init.body : '';
     calls.push({ url: String(url), method, body });
     if (String(url).includes('/v1/events')) {
-      return new Response(JSON.stringify({ personId: 42 }), { status: 201 });
+      return new Response(JSON.stringify({ personId: 42, person: { id: 42, assignedUserId: 79 } }), { status: 201 });
     }
     if (method === 'GET') {
       return new Response(JSON.stringify({ actionPlansPeople: [], _metadata: { total: 0 } }), { status: 200 });
@@ -533,6 +533,9 @@ test('a plan already on the person, a failed list, a 204, or a missing person id
           if (String(url).includes('/v1/events')) {
             return new Response(eventsStatus === 204 ? null : eventsBody, { status: eventsStatus });
           }
+          if (String(url).includes('/v1/people/')) {
+            return new Response(JSON.stringify({ id: 7, assignedUserId: 79 }), { status: 200 });
+          }
           if (method === 'GET') return new Response(list?.body ?? '', { status: list?.status ?? 500 });
           return new Response('{}', { status: 201 });
         },
@@ -582,6 +585,77 @@ test('a plan already on the person, a failed list, a 204, or a missing person id
     },
   );
   assert.equal(noPlan.actionPlan, 'none');
+});
+
+test('an action plan is applied only when the person is assigned to Dan', async () => {
+  const key = 'test-key-not-real';
+
+  async function run(eventsBody: unknown, people?: { status: number; body: string; throw?: boolean }) {
+    const calls: string[] = [];
+    const logs: string[] = [];
+    const result = await deliverToFollowUpBoss(
+      { 'form-name': 'home-value', email: 'ada@example.com' },
+      { FUB_DRY_RUN: 'false', FUB_API_KEY: key },
+      {
+        fetch: async (url, init) => {
+          const method = init?.method ?? 'GET';
+          const target = String(url).split('?')[0];
+          calls.push(`${method} ${target}`);
+          if (target.endsWith('/v1/events')) return new Response(JSON.stringify(eventsBody), { status: 201 });
+          if (target.includes('/v1/people/')) {
+            if (people?.throw) throw new Error('socket hang up');
+            return new Response(people?.body ?? '', { status: people?.status ?? 200 });
+          }
+          if (method === 'GET') {
+            return new Response(JSON.stringify({ actionPlansPeople: [], _metadata: { total: 0 } }), { status: 200 });
+          }
+          return new Response('{}', { status: 201 });
+        },
+        log: (message) => logs.push(message),
+        error: (message) => logs.push(message),
+      },
+    );
+    return { result, calls, logs: logs.join('\n') };
+  }
+
+  const danOnEvent = await run({ personId: 42, person: { id: 42, assignedUserId: 79 } });
+  assert.equal(danOnEvent.result.actionPlan, 'applied');
+  assert.equal(danOnEvent.calls.filter((call) => call.startsWith('POST') && call.includes('actionPlansPeople')).length, 1);
+  assert.equal(danOnEvent.calls.some((call) => call.includes('/v1/people/')), false);
+  assert.equal(danOnEvent.logs.includes(key), false);
+  assert.equal(danOnEvent.logs.includes('ada@example.com'), false);
+
+  const danOnLookup = await run({ personId: 42 }, { status: 200, body: JSON.stringify({ id: 42, assignedUserId: 79 }) });
+  assert.equal(danOnLookup.result.actionPlan, 'applied');
+  assert.equal(danOnLookup.calls.filter((call) => call.startsWith('GET') && call.includes('/v1/people/')).length, 1);
+
+  const someoneElse = await run({ personId: 42, person: { id: 42, assignedUserId: 12 } });
+  assert.equal(someoneElse.result.ok, true);
+  assert.equal(someoneElse.result.actionPlan, 'skipped');
+  assert.match(someoneElse.logs, /person not assigned to user 79/);
+  assert.equal(someoneElse.calls.some((call) => call.includes('actionPlansPeople')), false);
+  assert.equal(someoneElse.logs.includes(key), false);
+
+  const unassigned = await run({ personId: 42, person: { id: 42, assignedUserId: null } });
+  assert.equal(unassigned.result.actionPlan, 'skipped');
+  assert.match(unassigned.logs, /person not assigned to user 79/);
+  assert.equal(unassigned.calls.some((call) => call.includes('actionPlansPeople')), false);
+
+  const pond = await run({ personId: 42 }, { status: 200, body: JSON.stringify({ id: 42, assignedUserId: 15 }) });
+  assert.equal(pond.result.actionPlan, 'skipped');
+  assert.match(pond.logs, /person not assigned to user 79/);
+  assert.equal(pond.calls.some((call) => call.includes('actionPlansPeople')), false);
+
+  const lookupFailed = await run({ personId: 42 }, { status: 500, body: '' });
+  assert.equal(lookupFailed.result.actionPlan, 'skipped');
+  assert.match(lookupFailed.logs, /owner status 500/);
+  assert.equal(lookupFailed.calls.some((call) => call.includes('actionPlansPeople')), false);
+  assert.equal(lookupFailed.logs.includes(key), false);
+
+  const lookupDown = await run({ personId: 42 }, { status: 200, body: '', throw: true });
+  assert.equal(lookupDown.result.actionPlan, 'skipped');
+  assert.match(lookupDown.logs, /owner lookup failed/);
+  assert.equal(lookupDown.calls.some((call) => call.includes('actionPlansPeople')), false);
 });
 
 test('generate_lead script is valid and carries the extra parameters', () => {
