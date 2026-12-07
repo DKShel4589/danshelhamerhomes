@@ -1,25 +1,4 @@
-import { ARMLS_SOURCE_LINE, money, moneyCents } from './format';
-import type { CommunityGuide, MarketRow } from './types';
-
-/**
- * Blossom Rock market figures may change soon.
- * Edit `singleFamily`, `sizes`, and `hoaListings` in this file.
- * The December 7, 2026 pull included Radiance at Superstition Vistas.
- */
-const singleFamily: MarketRow = {
-  propertyType: 'Single-family',
-  closedSales: 205,
-  medianSoldPrice: 514_990,
-  soldPriceMin: 359_990,
-  soldPriceMax: 1_248_967,
-  medianPricePerSqFt: 249.41,
-  medianDaysOnMarket: 42,
-  activeListings: 89,
-};
-
-const hoaListings = { count: 294, median: 143, min: 141, max: 175 };
-
-const priceAnswer = `The median sold price for single-family homes in the 12 months ending December 7, 2026 was ${money(singleFamily.medianSoldPrice)}, with a range of ${money(singleFamily.soldPriceMin)} to ${money(singleFamily.soldPriceMax)}. Those figures come from an ARMLS pull that also included Radiance at Superstition Vistas, a separate community in the same Superstition Vistas planning area, so they are not limited to Blossom Rock alone. New-construction starting prices on builder sites as of December 7, 2026, ranged from $365,990 at Lennar to the high $700s at Tri Pointe Homes, and change often. ${ARMLS_SOURCE_LINE}`;
+import type { CommunityGuide } from './types';
 
 export const blossomRock: CommunityGuide = {
   slug: 'blossom-rock',
@@ -45,7 +24,7 @@ export const blossomRock: CommunityGuide = {
     { label: 'Type', value: 'Master-planned community still under construction, with new homes for sale' },
     {
       label: 'Developer',
-      value: 'Brookfield Residential, in a joint venture with North America Sekisui House, LLC (NASH), and managed by Brookfield Residential',
+      value: 'Brookfield Residential.',
     },
     {
       label: 'HOA',
@@ -56,27 +35,6 @@ export const blossomRock: CommunityGuide = {
       value: 'Yes. The official builders page lists nine builders. One of them, DRB Homes, is still marked coming soon.',
     },
   ],
-  market: {
-    scope:
-      'Closed sales from December 7, 2025 to December 7, 2026, and active listings as of December 7, 2026, for parcels in the Superstition Vistas match used for this pull. That match included Blossom Rock Phase 1 through 3, Inspiration, Discovery, Cottages, Premier, Horizon, Signature, Parcel A1, and Radiance at Superstition Vistas. Official community materials treat Radiance as a separate D.R. Horton community in the same Superstition Vistas planning area, not as part of Blossom Rock. The figures below therefore cover both communities, not Blossom Rock alone.',
-    rows: [singleFamily],
-    sizes: [
-      {
-        label: 'Homes',
-        lead: 'Those homes ranged',
-        sqftMin: 969,
-        sqftMax: 3835,
-        lotMin: 2998,
-        lotMax: 12695,
-        yearMin: 2024,
-        yearMax: 2026,
-      },
-    ],
-    notes: [
-      'All 205 closed sales in this period were single-family homes, and most were new builder deliveries. No townhouse or condo sales appeared in the pull. Prices vary by neighborhood, builder, and home type.',
-      "New-construction prices on this page are builder asking or starting prices, not ARMLS sold prices. The developer's March 21, 2026 blog said the community had surpassed 500 home sales and welcomed almost 1,000 residents by that date. That figure is not a current count, and it is not the same as the 12-month ARMLS closed-sales total above. The 2027 governance package says about 300 additional homes are expected to close in 2027.",
-    ],
-  },
   sections: [
     {
       id: 'overview',
@@ -90,12 +48,12 @@ export const blossomRock: CommunityGuide = {
         },
         {
           kind: 'p',
-          text: "Blossom Rock is one of the first two master-planned communities in Superstition Vistas, a large planning area in north-central Pinal County on land associated with the Arizona State Land Department. Brookfield's Superstition Vistas page says those first two communities, Blossom Rock and Radiance at Superstition Vistas (by D.R. Horton), sit on a 2,783-acre parcel in Apache Junction, close to the eastern Mesa border, just south of Elliot Road, west of Meridian Road, east of Idaho Road, and north of Ray Road. That 2,783-acre figure is for the parcel that contains both communities, not a published size for Blossom Rock alone. This page does not state a standalone acreage for Blossom Rock, because no official Blossom Rock-only figure was found. Official materials treat Radiance as a separate community. The market snapshot later on this page uses an ARMLS Superstition Vistas match that included Radiance, so those figures are not limited to Blossom Rock alone.",
+          text: "Blossom Rock is one of the first two master-planned communities in Superstition Vistas, a large planning area in north-central Pinal County on land associated with the Arizona State Land Department. Brookfield's Superstition Vistas page says those first two communities, Blossom Rock and Radiance at Superstition Vistas (by D.R. Horton), sit on a 2,783-acre parcel in Apache Junction, close to the eastern Mesa border, just south of Elliot Road, west of Meridian Road, east of Idaho Road, and north of Ray Road. That 2,783-acre figure is for the parcel that contains both communities, not a published size for Blossom Rock alone.",
         },
         { kind: 'h3', text: 'History and development' },
         {
           kind: 'p',
-          text: "The developer's March 2026 community blog says Blossom Rock opened in April 2024. A January 2026 recap marked the community's first year and described 2025 as the year Painted Sky Park was recognized and The Dutch Clubhouse and Pool Pavilion opened. As of December 7, 2026, new homes are still being sold, additional parks and trails are planned, and a public charter school is under construction for a fall 2027 opening.",
+          text: "The developer's March 2026 community blog says Blossom Rock opened in April 2024, and that the community had surpassed 500 home sales and welcomed almost 1,000 residents by that date. A January 2026 recap marked the community's first year and described 2025 as the year Painted Sky Park was recognized and The Dutch Clubhouse and Pool Pavilion opened. As of December 7, 2026, new homes are still being sold, additional parks and trails are planned, and a public charter school is under construction for a fall 2027 opening. The 2027 governance package says about 300 additional homes are expected to close in 2027.",
         },
         {
           kind: 'p',
@@ -113,7 +71,7 @@ export const blossomRock: CommunityGuide = {
             'It is a new master-planned community in Apache Junction from the Brookfield team that also developed [Eastmark](/communities/eastmark/) in southeast Mesa. Eastmark\'s website now points new-home shoppers to Blossom Rock.',
             'Painted Sky Park, the first of three planned community parks, is a 16-acre public park with a lake, playgrounds, game courts, and a dog park.',
             'The Dutch Clubhouse and Pool Pavilion, at the lake in Painted Sky Park, is a resident-only clubhouse and pool that is now open.',
-            'New homes are for sale from multiple builders, with published starting prices (as of December 7, 2026) that range from the mid-$300,000s at Lennar to the high $700,000s at Tri Pointe Homes, which marks its neighborhood a final opportunity.',
+            'New homes are for sale from multiple builders, with published starting prices as of December 7, 2026 that range from the mid-$300,000s at [Lennar](https://www.lennar.com/new-homes/arizona/phoenix/apache-junction/blossom-rock) to the high $700,000s at [Tri Pointe Homes](https://www.tripointehomes.com/az/phoenix-metro/blossom-rock).',
             'Great Hearts Blossom Rock, a tuition-free public charter school, broke ground in 2026 and is planned to open in fall 2027.',
           ],
         },
@@ -128,15 +86,7 @@ export const blossomRock: CommunityGuide = {
         { kind: 'h3', text: 'Homes and lots' },
         {
           kind: 'p',
-          text: 'Blossom Rock is still being built, so much of the housing stock is new construction from 2024 onward. The official FAQ also refers to attached and detached single-family options, and the Superstition Vistas page mentions multifamily homes as part of the planned mix. This page does not claim that multifamily homes are currently for sale, because that was not verified on a current builder listing.',
-        },
-        {
-          kind: 'p',
-          text: 'In the 12 months ending December 7, 2026, every closed sale in the ARMLS pull described in the market snapshot was a single-family home, and most were new builder deliveries. The pull also included Radiance at Superstition Vistas, a separate D.R. Horton community in the same planning area, so the size ranges in the snapshot are not limited to Blossom Rock alone.',
-        },
-        {
-          kind: 'p',
-          text: "Current builder-published plan ranges, as of December 7, 2026, go from Lennar plans as small as 969 square feet up through larger Richmond American and Shea Homes plans in the 3,000- to 3,800-square-foot range. Lot sizes vary by neighborhood. Tri Pointe Homes says its 70 homesites average 9,450 square feet.",
+          text: 'Blossom Rock is still being built, so much of the housing stock is new construction from 2024 onward. The official FAQ also refers to attached and detached single-family options, and the Superstition Vistas page mentions multifamily homes as part of the planned mix.',
         },
         { kind: 'h3', text: 'HOA' },
         {
@@ -168,7 +118,7 @@ export const blossomRock: CommunityGuide = {
         },
         {
           kind: 'p',
-          text: 'The 2027 governance package letter says the boards approved those 2027 rates on November 18, 2026. The PDF cover still shows a "DRAFT" stamp, while the fee schedule itself is marked adopted. This page uses the adopted schedule figures.',
+          text: "2027 figures are from the association's 2027 Governance Package, adopted November 18, 2026.",
         },
         {
           kind: 'p',
@@ -189,11 +139,7 @@ export const blossomRock: CommunityGuide = {
         },
         {
           kind: 'p',
-          text: 'The developer\'s public FAQ still says monthly HOA fees "will start at $130 a month." That matches the 2025 master rate described in the 2026 governance letter, before the January 2026 increase to $143. Do not use $130 as the current fee.',
-        },
-        {
-          kind: 'p',
-          text: `HOA dues reported in ARMLS single-family listings, December 7, 2025 to December 7, 2026 (${hoaListings.count} listings, including closed sales in that period and active listings as of December 7, 2026), were billed monthly. Those listings showed a median of ${moneyCents(hoaListings.median)} per month and a range of ${moneyCents(hoaListings.min)} to ${moneyCents(hoaListings.max)} per month, and they reported a single fee with no sub-association. The median matches the official 2026 combined master assessment of $143 per month. The association's published fee schedules, described above, also list special service area assessments in some neighborhoods and a 2027 bulk internet assessment on one parcel. ${ARMLS_SOURCE_LINE} Buyers should confirm current dues, any special service area assessment, and transfer fees with the association.`,
+          text: "The association's published fee schedules also list special service area assessments in some neighborhoods and a 2027 bulk internet assessment on one parcel. Buyers should confirm current dues, any special service area assessment, and transfer fees with the association.",
         },
         { kind: 'h3', text: 'Community Facilities District' },
         {
@@ -221,35 +167,30 @@ export const blossomRock: CommunityGuide = {
         { kind: 'h3', text: 'New construction' },
         {
           kind: 'p',
-          text: 'New homes are actively for sale. On December 7, 2026, the [builders and models page](https://www.blossomrock.com/builders-models/) listed nine builders. Plan sizes on that page and current starting prices on each builder\'s official community page are below. Builder prices, incentives, and availability change often. Confirm details with the builder before relying on a number. Base prices generally do not include lot premiums, upgrades, or closing costs.',
+          text: 'New homes are actively for sale. On December 7, 2026, the [builders and models page](https://www.blossomrock.com/builders-models/) listed nine builders. Each price below is as of December 7, 2026 and links to the builder page it came from. Prices and availability change often.',
         },
         {
           kind: 'ul',
           items: [
-            'Lennar. Official community page: actively selling, priced $365,990 to $550,990, with 38 homes shown as available. Collections: Cottage from $365,990, Premier from $438,990, Inspiration from $471,990, and Discovery from $497,990. Sales address listed: 10183 S. Gidiyup Trail, Apache Junction, AZ 85120. [Lennar](https://www.lennar.com/new-homes/arizona/phoenix/apache-junction/blossom-rock).',
-            'Brookfield Residential. Official Blossom Rock builder page: Wildflower Collection from the low $400s, Laurel Collection from the high $400s, and Mariposa Collection from the mid $500s. Sales office: 10078 Gold Stone Trail, Apache Junction, AZ 85120, (480) 637-5754. Model hours on that page: daily 10 a.m. to 6 p.m., Wednesdays 2 p.m. to 6 p.m., or a self-guided tour. [Brookfield Residential](https://www.blossomrock.com/builders-models/brookfield-residential/).',
-            'Meritage Homes, Reserve Series. Official Meritage page: priced from $469,990. Sales office listed as 494 W. Rock Needle Trl, Apache Junction, AZ (the page prints ZIP 85140). Phone (602) 851-9425. [Meritage](https://www.meritagehomes.com/state/az/phoenix/blossom-rock-reserve-series).',
-            'Pulte Homes. Official Pulte page: starting from $484,990, with plan sizes listed from 1,671 to 3,344 square feet. [Pulte](https://www.pulte.com/homes/arizona/phoenix/apache-junction/blossom-rock-211220).',
-            'Richmond American Homes. Official collection pages, starting prices as of December 7, 2026: Fusion from $452,990 (10066 S. Canyon Trail); Portfolio from $527,990 (359 W. Windlass Way); Sanctuary from $684,990 (9461 S. Reavis Ranch Trail). A Retreat collection is also shown among community model listings. This page does not include a starting price for Retreat. [Fusion](https://www.richmondamerican.com/arizona/phoenix-new-homes/apache-junction/fusion-at-blossom-rock/), [Portfolio](https://www.richmondamerican.com/arizona/phoenix-new-homes/apache-junction/portfolio-at-blossom-rock/), [Sanctuary](https://www.richmondamerican.com/arizona/phoenix-new-homes/apache-junction/sanctuary-at-blossom-rock/).',
-            'Shea Homes, Emblem at Blossom Rock. Official Shea page: priced from $668,990, plans about 2,654 to 3,507 square feet, 3 to 6 bedrooms. Model addresses on the community tour list include 9790 and 9788 S. Miners Run Trail. [Shea Homes](https://www.sheahomes.com/new-homes/arizona/phoenix-area/apache-junction/emblem-at-blossom-rock).',
-            'Tri Pointe Homes. Official page: "Final Opportunity," priced from the high $700s, single-story homes on 70 homesites averaging 9,450 square feet. Three move-in-ready homes were listed at $791,251, $798,975, and $874,957. Community address: 698 W. Ridge Rd., Apache Junction, AZ 85120. [Tri Pointe](https://www.tripointehomes.com/az/phoenix-metro/blossom-rock).',
-            'Risewell Homes. The Blossom Rock homepage says the Legacy Collection is now open. The official builder page lists models at 1159 W. Boulder Canyon Trail, Apache Junction (the page prints ZIP 85140), (480) 483-2100, with hours daily 10 a.m. to 5 p.m. and Wednesdays 1 p.m. to 5 p.m. The community builders page lists plans from 1,894 to 2,551 square feet. No public starting price was posted on that builder page as of December 7, 2026. [Risewell](https://www.blossomrock.com/builders-models/risewell-homes/).',
-            'DRB Homes. Listed on the official builders page (1,763 to 3,051 square feet), but the builder\'s Blossom Rock page still shows "Coming Soon" and an interest-list prompt as of December 7, 2026. [DRB Homes](https://www.blossomrock.com/builders-models/drb-homes/).',
+            '[Lennar](https://www.lennar.com/new-homes/arizona/phoenix/apache-junction/blossom-rock), as of December 7, 2026: priced $365,990 to $550,990, with 38 homes shown as available. Collections: Cottage from $365,990, Premier from $438,990, Inspiration from $471,990, and Discovery from $497,990.',
+            '[Brookfield Residential](https://www.blossomrock.com/builders-models/brookfield-residential/), as of December 7, 2026: Wildflower Collection from the low-$400s, Laurel Collection from the high-$400s, and Mariposa Collection from the mid-$500s.',
+            '[Meritage Homes, Reserve Series](https://www.meritagehomes.com/state/az/phoenix/blossom-rock-reserve-series), as of December 7, 2026: priced from $469,990.',
+            '[Pulte Homes](https://www.pulte.com/homes/arizona/phoenix/apache-junction/blossom-rock-211220), as of December 7, 2026: starting from $484,990, with plan sizes from 1,671 to 3,344 square feet.',
+            'Richmond American Homes, as of December 7, 2026: [Fusion](https://www.richmondamerican.com/arizona/phoenix-new-homes/apache-junction/fusion-at-blossom-rock/) from $452,990, [Portfolio](https://www.richmondamerican.com/arizona/phoenix-new-homes/apache-junction/portfolio-at-blossom-rock/) from $527,990, and [Sanctuary](https://www.richmondamerican.com/arizona/phoenix-new-homes/apache-junction/sanctuary-at-blossom-rock/) from $684,990.',
+            '[Shea Homes, Emblem at Blossom Rock](https://www.sheahomes.com/new-homes/arizona/phoenix-area/apache-junction/emblem-at-blossom-rock), as of December 7, 2026: priced from $668,990, with plans about 2,653 to 3,507 square feet.',
+            '[Tri Pointe Homes](https://www.tripointehomes.com/az/phoenix-metro/blossom-rock), as of December 7, 2026: priced from the high $700s. Three move-in-ready homes were listed at $791,251, $798,975, and $874,957. The page says the neighborhood has 70 homesites averaging 9,450 square feet.',
+            '[Risewell Homes](https://www.blossomrock.com/builders-models/risewell-homes/), as of December 7, 2026: Legacy Collection from the mid-$400s. The Towns collection is marked coming soon.',
+            '[DRB Homes](https://www.blossomrock.com/builders-models/drb-homes/) is listed on the builders page and was still marked coming soon on December 7, 2026. No starting price was posted.',
           ],
-        },
-        {
-          kind: 'p',
-          text: 'The community tour page describes 30 model homes from 8 builders. That count can lag the builder list. The Superstition Vistas page lists community sales hours as daily 10 a.m. to 6 p.m., Wednesdays 12 p.m. to 6 p.m., at 10075 S. Dutchman Dr., (480) 360-4227, info@blossomrock.com. Those hours differ from some individual builder pages, so confirm with the builder you plan to visit.',
         },
         {
           kind: 'p',
           text: 'For general guidance on new-home contracts, see [new construction in the East Valley](/new-construction/).',
         },
-        { kind: 'market' },
         { kind: 'h3', text: 'Homes for sale and recent sales' },
         {
           kind: 'p',
-          text: 'No IDX feed exists on the site yet, so this page does not show a live list of homes. Until one is added, use the two short forms below. For a broader, multi-city search, use the [home search form](/property-search/).',
+          text: 'I send current Blossom Rock listings and recent sales on request. Use the two short forms below, or the [home search form](/property-search/) for a multi-city search.',
         },
       ],
     },
@@ -263,7 +204,7 @@ export const blossomRock: CommunityGuide = {
           kind: 'ul',
           items: [
             "Painted Sky Park: the first of three planned community parks. The official park page calls it a 16-acre public park. Amenities listed by the developer include a 1.5-acre catch-and-release fishing lake, the 3.5-acre Miner's Run Adventure Playground (tree house, rope bridges, slides, swings, and climbing features), a smaller-kids' playground with a dirt trike track, a central plaza, game courts (bocce, cornhole, outdoor chess, and ping-pong), and Ruff Ranch Dog Park with three areas for activity, agility, and socialization, plus shaded seating. The 2024 amenities brochure also describes restrooms, shaded ramadas, and lakeside barbecue space, and states that Painted Sky Park is an inclusive space open to the public, with two more community parks to come. The City of Apache Junction has used 10109 S. Dutchman Dr. and 10200 S. Picacho Trail as event addresses at this park.",
-            'Neighborhood and linear parks: official pages describe a planned system of three community parks, linear parks, and dozens of neighborhood parks. A March 2026 developer blog named two linear parks, Ridgeline Trail and Ironwood Trail, and seven neighborhood parks then coming online: Oro Canyon Park, Officer Facio Park, Fremont Park, Sombrero Butte Park, Reavis Run, Galena Park, and Treasure Park, for a total of 12 neighborhood parks at that time. The official parks page also refers to a central linear park called Blossom Rock Trail. This page does not describe those smaller parks as open.',
+            'Neighborhood and linear parks: official pages describe a planned system of three community parks, linear parks, and dozens of neighborhood parks. A March 2026 developer blog named two linear parks, Ridgeline Trail and Ironwood Trail, and seven neighborhood parks then coming online: Oro Canyon Park, Officer Facio Park, Fremont Park, Sombrero Butte Park, Reavis Run, Galena Park, and Treasure Park, for a total of 12 neighborhood parks at that time. The official parks page also refers to a central linear park called Blossom Rock Trail. Additional neighborhood parks are planned or coming online.',
             'Future community parks: two additional community parks are planned. They are not described as open.',
           ],
         },
@@ -291,24 +232,7 @@ export const blossomRock: CommunityGuide = {
         },
         {
           kind: 'p',
-          text: 'This page does not assign a specific elementary school to Blossom Rock. Boundaries depend on the exact address and can change. Confirm the assigned schools and enrollment eligibility directly with AJUSD.',
-        },
-        { kind: 'h3', text: 'School list (names and grade levels only)' },
-        {
-          kind: 'p',
-          text: "AJUSD schools, from the district's official directory (addresses as published there):",
-        },
-        {
-          kind: 'ul',
-          items: [
-            '[The Early Learning Center](https://tlc.ajusd.org) (early childhood), 550 S. Ironwood Drive, Apache Junction, AZ 85120.',
-            '[The Classical Academy at Superstition Mountain](https://casm.ajusd.org), 550 S. Ironwood Drive, Apache Junction, AZ 85120.',
-            '[Desert Vista Elementary](https://dves.ajusd.org), 3701 E. Broadway Avenue, Apache Junction, AZ 85119.',
-            '[Four Peaks Elementary](https://fpes.ajusd.org), 1785 N. Idaho Rd., Apache Junction, AZ 85119.',
-            '[Peralta Trail Elementary](https://ptes.ajusd.org), 10965 E. Peralta Rd., Gold Canyon, AZ 85118.',
-            '[Cactus Canyon Junior High](https://ccjh.ajusd.org), 801 W. Southern Ave., Apache Junction, AZ 85120.',
-            '[Apache Junction High School](https://ajhs.ajusd.org), 2525 S. Ironwood Drive, Apache Junction, AZ 85120.',
-          ],
+          text: 'Boundaries depend on the exact address and can change. Confirm the assigned schools and enrollment eligibility directly with AJUSD.',
         },
         { kind: 'h3', text: 'Nearby charter schools' },
         {
@@ -322,7 +246,7 @@ export const blossomRock: CommunityGuide = {
         { kind: 'h3', text: 'Charter school planned inside the community' },
         {
           kind: 'p',
-          text: 'Great Hearts Blossom Rock is a tuition-free public charter school planned to open in fall 2027, serving grades K-5, with plans described by the developer to expand through eighth grade over time. Great Hearts\' official academy site lists a future address of 10100 South Miners Run Trail, Apache Junction, AZ 85120, and says the school will be accessible to families in Apache Junction and the far East Valley. A Great Hearts enrollment page states that, as a public charter, it welcomes students from all communities, not only Blossom Rock residents. Open enrollment for new families for the 2027-28 school year runs from November 2, 2026, through December 31, 2026, per Great Hearts Arizona and the community homepage. Official sites: [Great Hearts Blossom Rock](https://blossomrock.greatheartsamerica.org/) and [enrollment](https://enrollaz.greatheartsamerica.org/blossom_rock). Enrollment is not automatic for community residents. Confirm applications and offers with Great Hearts.',
+          text: 'Great Hearts Blossom Rock is a tuition-free public charter school planned to open in fall 2027, serving grades K-5, with plans described by the developer to expand through eighth grade over time. Great Hearts\' official academy site lists a future address of 10100 South Miners Run Trail, Apache Junction, AZ 85120, and says the school will be open to students in Apache Junction and the far East Valley. A Great Hearts enrollment page states that, as a public charter, it welcomes students from all communities, not only Blossom Rock residents. Open enrollment for new families for the 2027-28 school year runs from November 2, 2026, through December 31, 2026, per Great Hearts Arizona and the community homepage. Official sites: [Great Hearts Blossom Rock](https://blossomrock.greatheartsamerica.org/) and [enrollment](https://enrollaz.greatheartsamerica.org/blossom_rock). Enrollment is not automatic for community residents. Confirm applications and offers with Great Hearts.',
         },
         {
           kind: 'p',
@@ -330,7 +254,7 @@ export const blossomRock: CommunityGuide = {
         },
         {
           kind: 'p',
-          text: 'Charter, private, and other nearby public schools appear on the developer\'s "What\'s Nearby" list with driving distances the developer provides. Proximity is not the same as assignment. Do not treat that list as a school assignment guide.',
+          text: 'Charter, private, and other nearby public schools appear on the developer\'s "What\'s Nearby" list with driving distances the developer provides. Proximity is not the same as assignment.',
         },
         {
           kind: 'note',
@@ -356,8 +280,7 @@ export const blossomRock: CommunityGuide = {
         {
           kind: 'ul',
           items: [
-            "Phoenix-Mesa Gateway Airport: 8 miles on the FAQ, 10 miles on What's Nearby.",
-            "Phoenix Sky Harbor International Airport: 33.5 miles on What's Nearby.",
+            "Phoenix Sky Harbor International Airport: 33.5 miles, a developer figure on What's Nearby.",
             'Banner Goldfield Medical Center, 2050 W. Southern Ave., Apache Junction, AZ 85120, (480) 733-3300: about 6 miles on the developer\'s list. [Hospital page](https://www.bannerhealth.com/locations/apache-junction/banner-goldfield-medical-center).',
             "The developer's list also names Dignity Health Arizona General Hospital Mesa, Banner Ironwood Medical Center, and Mountain Vista Medical Center, among other clinics, with distances the developer provides. Confirm hours and services with each hospital.",
           ],
@@ -391,7 +314,8 @@ export const blossomRock: CommunityGuide = {
           kind: 'State park',
           address: 'Near Apache Junction, outside the community',
           url: 'https://azstateparks.com/lost-dutchman',
-          note: "Arizona State Parks site below the Superstition Mountains, with hiking trails, day-use areas, camping, and a seasonal program calendar. The park's page lists entrance fees of $10.00 per vehicle for one person and $20.00 per vehicle for two to four people, and trail hours of 6 a.m. to 8:00 p.m. The developer lists it about 13.5 miles away.",
+          schemaType: 'Park',
+          note: 'Arizona State Parks site below the Superstition Mountains, with hiking trails, day-use areas, camping, and a seasonal program calendar. See the park for current hours and fees.',
           locality: 'Apache Junction',
         },
         {
@@ -399,7 +323,8 @@ export const blossomRock: CommunityGuide = {
           kind: 'Attraction',
           address: '4650 N. Mammoth Mine Rd., Apache Junction, AZ 85119',
           url: 'https://goldfieldghosttown.com/',
-          note: 'A historic mining-town attraction on the Apache Trail (SR 88), with shops, a museum, mine and train tours, and gunfighter shows. Merchants 10 a.m. to 5 p.m. Train and mine tours 10 a.m. to 5 p.m., seven days a week, as posted on December 7, 2026. Phone (480) 983-0333.',
+          schemaType: 'TouristAttraction',
+          note: 'A historic mining-town attraction on the Apache Trail (SR 88), with shops, a museum, mine and train tours, and gunfighter shows. See the site for current hours.',
           locality: 'Apache Junction',
         },
         {
@@ -407,7 +332,7 @@ export const blossomRock: CommunityGuide = {
           kind: 'Mill and dining',
           address: 'Queen Creek, outside the community',
           url: 'https://www.queencreekolivemill.com/',
-          note: 'A working olive mill with a shop, dining, tours, and events. Confirm hours and tour times on that site. The developer lists it about 9 miles away.',
+          note: 'A working olive mill with a shop, dining, tours, and events. See the site for current hours.',
           locality: 'Queen Creek',
         },
         {
@@ -435,10 +360,10 @@ export const blossomRock: CommunityGuide = {
       events: [
         {
           name: 'Photos with Santa Paws (Painted Sky Dog Park)',
-          when: 'Saturday, December 19, 2026, 10:00 a.m. to 12:00 p.m. A second session the same day, 2:00 p.m. to 4:00 p.m., is at Dutchman Dog Park, 247 E. Superstition Blvd., Apache Junction, which is outside the community.',
+          when: 'Saturday, December 19, 2026, 10:00 a.m. to 12:00 p.m.',
           where: 'Painted Sky Dog Park, 10200 S. Picacho Trail, Apache Junction.',
           cost: 'Free. No registration required.',
-          detail: 'The city listing invites people to bring a dog for a free photo with Santa. The city page misspells the park as "Pained Sky." Host: City of Apache Junction.',
+          detail: 'The city listing invites people to bring a dog for a free photo with Santa. Host: City of Apache Junction.',
           url: 'https://www.apachejunctionaz.gov/Calendar.aspx?EID=2646',
           startDate: '2026-12-19T10:00:00-07:00',
           endDate: '2026-12-19T12:00:00-07:00',
@@ -452,7 +377,7 @@ export const blossomRock: CommunityGuide = {
         {
           name: 'Cops and Bobbers (Painted Sky Park)',
           when: 'Tuesday, December 22, 2026, 10:00 a.m. to 11:30 a.m.',
-          where: 'Painted Sky Park, 10109 S. Dutchman Dr., Apache Junction (ZIP printed as 85119 on the city calendar).',
+          where: 'Painted Sky Park, 10109 S. Dutchman Dr., Apache Junction.',
           cost: 'Free. Registration is encouraged.',
           detail: 'The city describes a free winter-break morning of fishing with officers. Fishing gear is provided. Host: Apache Junction Police Department, listed on the City of Apache Junction calendar.',
           url: 'https://www.apachejunctionaz.gov/Calendar.aspx?EID=2647',
@@ -471,88 +396,13 @@ export const blossomRock: CommunityGuide = {
           locality: 'Apache Junction',
           schemaDescription: 'Free winter-break fishing morning at Painted Sky Park, hosted by the Apache Junction Police Department. Registration is encouraged.',
         },
-        {
-          name: 'Movie in the Park: The Santa Clause 2 (outside Blossom Rock)',
-          when: 'Saturday, December 12, 2026, 7:00 p.m. to 9:00 p.m. The film is listed as starting at 7:00 p.m.',
-          where: 'Flatiron Community Park, 100 N. Apache Trail, Apache Junction, AZ 85119. Outside Blossom Rock.',
-          cost: 'See the city calendar.',
-          detail: 'Hosted by City of Apache Junction Parks.',
-          url: 'https://www.apachejunctionaz.gov/Calendar.aspx',
-          startDate: '2026-12-12T19:00:00-07:00',
-          endDate: '2026-12-12T21:00:00-07:00',
-          organizer: 'City of Apache Junction',
-          organizerUrl: 'https://www.apachejunctionaz.gov/',
-          streetAddress: '100 N. Apache Trail',
-          locality: 'Apache Junction',
-          postalCode: '85119',
-        },
-        {
-          name: 'Photos with Santa (outside Blossom Rock)',
-          when: 'Friday, December 18, 2026, 3:00 p.m. to 6:00 p.m.',
-          where: 'Apache Junction Multi-Generational Center, 1035 N. Idaho Rd., Apache Junction, AZ 85119. Outside Blossom Rock.',
-          cost: 'Free, with required pre-registration for a one-hour window (3 to 4, 4 to 5, or 5 to 6 p.m.). Bring your own camera.',
-          detail: 'A city photos-with-Santa session.',
-          url: 'https://www.apachejunctionaz.gov/Calendar.aspx?EID=2645',
-          startDate: '2026-12-18T15:00:00-07:00',
-          endDate: '2026-12-18T18:00:00-07:00',
-          isFree: true,
-          organizer: 'City of Apache Junction',
-          organizerUrl: 'https://www.apachejunctionaz.gov/',
-          streetAddress: '1035 N. Idaho Rd.',
-          locality: 'Apache Junction',
-          postalCode: '85119',
-        },
-        {
-          name: 'Santa Stories (outside Blossom Rock)',
-          when: 'Saturday, December 19, 2026, 10:00 a.m. to 12:00 p.m.',
-          where: 'Apache Junction Public Library, 1177 N. Idaho Rd., Apache Junction, AZ 85119. Outside Blossom Rock.',
-          cost: 'See the city calendar.',
-          detail: 'The city calendar describes a holiday puppet show and a story read by Santa, with a visit afterward.',
-          url: 'https://www.apachejunctionaz.gov/Calendar.aspx',
-          startDate: '2026-12-19T10:00:00-07:00',
-          endDate: '2026-12-19T12:00:00-07:00',
-          organizer: 'City of Apache Junction',
-          organizerUrl: 'https://www.apachejunctionaz.gov/',
-          streetAddress: '1177 N. Idaho Rd.',
-          locality: 'Apache Junction',
-          postalCode: '85119',
-        },
-        {
-          name: 'Christmas at Schnepf Farms (outside Blossom Rock)',
-          when: 'November 27 through December 27, 2026. See the Schnepf Farms listing under local favorites.',
-          where: 'Schnepf Farms, 24810 S. Rittenhouse Rd., Queen Creek, AZ 85142. Outside Blossom Rock.',
-          cost: 'Ticketed. See the organizer.',
-          detail: 'A seasonal event in Queen Creek.',
-          url: 'https://www.schnepfchristmas.com/',
-          streetAddress: '24810 S. Rittenhouse Rd.',
-          locality: 'Queen Creek',
-          postalCode: '85142',
-        },
-        {
-          name: 'Lost Dutchman State Park programs (outside Blossom Rock)',
-          when: 'The official park events page, read December 7, 2026, lists a recurring Star Party (monthly, October through March, times vary, registration required), Innovative Insects hikes on Saturday, December 12 and December 26 at 9:00 a.m., and a First Day Hike on January 1, 2027, 9:00 to 10:00 a.m., registration required, among other programs.',
-          where: 'Lost Dutchman State Park, outside Blossom Rock.',
-          cost: 'Confirm any program fee, plus the park entrance fee, on the park events page.',
-          detail: 'Confirm the exact time and meeting point on the park events page before going.',
-          url: 'https://azstateparks.com/lost-dutchman/events',
-        },
-        {
-          name: '2027 St. Jude Dream Home Giveaway at Blossom Rock',
-          when: "St. Jude's official Phoenix Dream Home page says tickets become available in February 2027 for $100, with the giveaway in April 2027.",
-          where: 'The official page says the home will be built in Portfolio at Blossom Rock in Apache Junction.',
-          cost: '$100 tickets, per the official St. Jude page, available in February 2027.',
-          detail:
-            'A December 2026 Blossom Rock blog gives more specific dates (tickets on sale February 24, weekend tours April 3 to 25, winner announced April 28) and a home description. Those details are not treated as final until they appear on the official St. Jude page.',
-          url: 'https://www.stjude.org/give/dream-home/phoenix.html',
-        },
       ],
     },
   ],
   faqs: [
-    { question: 'What is the average home price in Blossom Rock?', answer: priceAnswer },
     {
       question: 'How much are Blossom Rock HOA fees?',
-      answer: `The three master associations charge a combined $143 per month in 2026 and $157 per month from January 1, 2027, per the official fee schedules. Some neighborhoods also pay a special service area assessment (Auto Courts, Green Courts, or Wide Shallow). One parcel, The Beak in Phase 8, has an additional bulk internet assessment in 2027. The developer's FAQ figure of $130 per month is outdated. HOA dues reported in ARMLS single-family listings, December 7, 2025 to December 7, 2026 (${hoaListings.count} listings), showed a median of ${moneyCents(hoaListings.median)} per month and a range of ${moneyCents(hoaListings.min)} to ${moneyCents(hoaListings.max)} per month, with a single fee and no sub-association reported. Buyers should confirm current dues and any additional assessments with the association.`,
+      answer: "The three master associations charge a combined $143 per month in 2026 and $157 per month from January 1, 2027, per the official fee schedules. Some neighborhoods also pay a special service area assessment (Auto Courts, Green Courts, or Wide Shallow). One parcel, The Beak in Phase 8, has an additional bulk internet assessment in 2027. Buyers should confirm current dues and any additional assessments with the association.",
     },
     {
       question: 'Is new construction available in Blossom Rock?',
@@ -580,14 +430,13 @@ export const blossomRock: CommunityGuide = {
         'Yes. Blossom Rock is in Superstition Vistas Community Facilities District No. 2. The city\'s official page lists an operations-and-maintenance rate of $0.30 per $100 of net assessed value and a target general obligation debt rate of $5.00 per $100 of net assessed limited property value, plus a possible special assessment that appears as "PLOT" on the Pinal County tax bill. Confirm the amount for a specific lot with the city and the county.',
     },
     {
-      question: 'Where can I find events in Blossom Rock?',
-      answer:
-        'Public events at Painted Sky Park are sometimes listed on the City of Apache Junction calendar, including Photos with Santa Paws on December 19, 2026, and Cops and Bobbers on December 22, 2026. The association also runs resident programs that are not listed here as public events. Nearby options include city and library events in Apache Junction and seasonal events in Queen Creek.',
+      question: 'Is Blossom Rock age-restricted?',
+      answer: 'No. Blossom Rock is not an age-restricted community.',
     },
     {
-      question: 'Is Blossom Rock age-restricted?',
+      question: 'Where can I find events in Blossom Rock?',
       answer:
-        'No official source reviewed for this page describes Blossom Rock as an age-restricted community. The community legal footer notes that certain properties in certain jurisdictions have age restrictions, which is standard builder language, not a statement that this community is 55+.',
+        'Public events at Painted Sky Park are sometimes listed on the City of Apache Junction calendar, including Photos with Santa Paws on December 19, 2026, and Cops and Bobbers on December 22, 2026. The association also runs resident programs that are not listed here as public events.',
     },
   ],
   sources: [
@@ -671,7 +520,6 @@ export const blossomRock: CommunityGuide = {
     { label: 'City calendar', url: 'https://www.apachejunctionaz.gov/Calendar.aspx' },
     { label: 'Cops and Bobbers', url: 'https://www.apachejunctionaz.gov/Calendar.aspx?EID=2647' },
     { label: 'Photos with Santa Paws', url: 'https://www.apachejunctionaz.gov/Calendar.aspx?EID=2646' },
-    { label: 'Photos with Santa', url: 'https://www.apachejunctionaz.gov/Calendar.aspx?EID=2645' },
     { label: 'City of Apache Junction, SVCFD #2', url: 'https://apachejunctionaz.gov/1042/SVCFD-2-Blossom-Rock' },
     { label: 'Meritage Homes', url: 'https://www.meritagehomes.com/state/az/phoenix/blossom-rock-reserve-series' },
     { label: 'Pulte Homes', url: 'https://www.pulte.com/homes/arizona/phoenix/apache-junction/blossom-rock-211220' },
@@ -680,15 +528,9 @@ export const blossomRock: CommunityGuide = {
       url: 'https://www.sheahomes.com/new-homes/arizona/phoenix-area/apache-junction/emblem-at-blossom-rock',
     },
     { label: 'Risewell Homes', url: 'https://www.blossomrock.com/builders-models/risewell-homes/' },
-    { label: 'St. Jude Dream Home, Phoenix', url: 'https://www.stjude.org/give/dream-home/phoenix.html' },
-    {
-      label: 'St. Jude Dream Home blog, December 2026',
-      url: 'https://www.blossomrock.com/life-at-blossom-rock/blog/posts-by-date/2026/december/building-hope-at-blossom-rock-the-2027-st-jude-dream-home-giveaway/',
-    },
   ],
   related: [
     { href: '/communities/', label: 'All communities' },
-    { href: '/communities/apache-junction/', label: 'Apache Junction' },
     { href: '/communities/eastmark/', label: 'Eastmark' },
     { href: '/communities/cadence-at-gateway/', label: 'Cadence at Gateway' },
     { href: '/new-construction/', label: 'New construction' },

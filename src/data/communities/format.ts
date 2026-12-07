@@ -5,7 +5,7 @@ export const LAST_VERIFIED_LABEL = 'December 7, 2026';
 
 /** Required on every market snapshot. Do not paraphrase this sentence. */
 export const ARMLS_SOURCE_LINE =
-  'Based on information from the Arizona Regional Multiple Listing Service for the period December 7, 2025 through December 7, 2026. Data deemed reliable but not guaranteed.';
+  'Based on information from the Arizona Regional Multiple Listing Service for the period December 7, 2025 through December 7, 2026.';
 
 export const MARKET_AS_OF = 'December 7, 2026';
 export const MARKET_PERIOD = 'December 7, 2025 through December 7, 2026';

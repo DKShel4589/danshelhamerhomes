@@ -49,7 +49,7 @@ const hoaListings = { count: 358, median: 128, min: 102, max: 245, encore: 245 }
 
 const priceAnswer = `The median sold price for single-family homes in the 12 months ending December 7, 2026 was ${money(singleFamily.medianSoldPrice)} (range ${money(singleFamily.soldPriceMin)} to ${money(singleFamily.soldPriceMax)}). Townhomes had a median sold price of ${money(townhouse.medianSoldPrice)} (range ${money(townhouse.soldPriceMin)} to ${money(townhouse.soldPriceMax)}). ${ARMLS_SOURCE_LINE} Prices vary by neighborhood and home type, so ask me for a neighborhood-level breakdown.`;
 
-const hoaAnswer = `For most of Eastmark, the three master assessments total $128 per month in 2026 and $132.00 per month from January 1, 2027, per Eastmark's published fee schedules. HOA dues reported in ARMLS single-family listings, December 7, 2025 to December 7, 2026 (${hoaListings.count} listings), had a median of about ${moneyCents(hoaListings.median)} per month and a range of ${moneyCents(hoaListings.min)} to ${moneyCents(hoaListings.max)} per month. Encore at Eastmark, an age-restricted (55+) section, was reported at about ${moneyCents(hoaListings.encore)} per month. Some neighborhoods add their own monthly assessment, and The Estates at Eastmark and Encore at Eastmark have separate arrangements. Buyers should confirm current dues and any sub-association or transfer fees with the association.`;
+const hoaAnswer = `For most of Eastmark, the three master assessments total $128 per month in 2026 and $132.00 per month from January 1, 2027, per Eastmark's published fee schedules. HOA dues reported in ARMLS single-family listings, December 7, 2025 to December 7, 2026 (${hoaListings.count} listings), had a median of about ${moneyCents(hoaListings.median)} per month and a range of ${moneyCents(hoaListings.min)} to ${moneyCents(hoaListings.max)} per month. Encore at Eastmark, an age-restricted (55+) section, was reported at about ${moneyCents(hoaListings.encore)} per month. Some neighborhoods add their own monthly assessment, and The Estates at Eastmark and Encore at Eastmark have separate arrangements. ${ARMLS_SOURCE_LINE} Buyers should confirm current dues and any sub-association or transfer fees with the association.`;
 
 export const eastmark: CommunityGuide = {
   slug: 'eastmark',
@@ -76,7 +76,7 @@ export const eastmark: CommunityGuide = {
   ],
   market: {
     scope:
-      'Closed sales from December 7, 2025 to December 7, 2026, for all Eastmark parcels in the pull, including DU 3/4, DU 5/6, DU 7, Estates at Eastmark, Encore at Eastmark, Towns at Eastmark and Inspiration at Eastmark.',
+      'Closed sales from December 7, 2025 to December 7, 2026, for Eastmark neighborhoods in the pull, including The Estates at Eastmark, Encore at Eastmark and Towns at Eastmark.',
     rows: [singleFamily, townhouse],
     sizes: [singleFamilySize, townhouseSize],
     notes: [
@@ -124,11 +124,11 @@ export const eastmark: CommunityGuide = {
         { kind: 'h3', text: 'Homes and lots' },
         {
           kind: 'p',
-          text: 'Closed sales in the 12 months ending December 7, 2026 were mostly single-family homes (about 95.8%), with townhomes making up about 4.2% of those sales (based on information from ARMLS for the period December 7, 2025 through December 7, 2026).',
+          text: `Closed sales in the 12 months ending December 7, 2026 were mostly single-family homes (about 95.8%), with townhomes making up about 4.2% of those sales. ${ARMLS_SOURCE_LINE}`,
         },
         {
           kind: 'p',
-          text: 'Builders named in Eastmark or press sources include Lennar (Towns at Eastmark) and The New Home Company (Element at Eastmark), both named in the 2027 assessment schedule, and Landsea Homes, which announced lot purchases at Green Court and Auto Courts in February 2021. This is not a full builder list. Brookfield Residential is a co-owner and developer of the community.',
+          text: 'The 2027 assessment schedule names Lennar for Towns at Eastmark and The New Home Company for Element at Eastmark. This is not a full builder list. Brookfield Residential is a co-owner and developer of the community.',
         },
         { kind: 'h3', text: 'HOA' },
         {
@@ -167,7 +167,7 @@ export const eastmark: CommunityGuide = {
         { kind: 'h3', text: 'Homes for sale and recent sales' },
         {
           kind: 'p',
-          text: 'No IDX feed exists on the site yet, so this page does not show a live list of homes. Until one is added, use the two short forms below. For a broader, multi-city search, use the [home search form](/property-search/).',
+          text: 'I send current Eastmark listings and recent sales on request. Use the two short forms below, or the [home search form](/property-search/) for a multi-city search.',
         },
         {
           kind: 'p',
@@ -184,12 +184,11 @@ export const eastmark: CommunityGuide = {
         {
           kind: 'ul',
           items: [
-            'The Eastmark Great Park (City of Mesa, 5100 S. Eastmark Parkway): a splash pad (Eastmark lists it open 7 days a week, 8 a.m. to 10 p.m.), event pavilion, play structure, a lake with a stream, a fishing lake, open fields, paths and reservable ramadas. For park information call City of Mesa Parks and Recreation at (480) 644-2352.',
+            'The Eastmark Great Park (City of Mesa, 5100 S. Eastmark Parkway): a splash pad (seasonal hours on the [City of Mesa page](https://www.mesaaz.gov/Activities-Culture/Parks-Recreation-and-Community-Facilities/Parks-Facilities/Eastmark-Great-Park)), event pavilion, play structure, a lake with a stream, a fishing lake, open fields, paths and reservable ramadas. For park information call City of Mesa Parks and Recreation at (480) 644-2352.',
             'The Orange Monster: a climbing and play structure in the Great Park.',
-            'discO disc golf course: 18 holes, open to the public, free to play from sunrise to 10 p.m., off Everton Terrace just south of Elliot Road.',
-            'Eastmark skate park: a 3.4-acre skate park that the disclosure statement says is open to the public.',
+            'discO disc golf course: 18 holes, open to the public, off Everton Terrace just south of Elliot Road. See [Eastmark\'s park page](https://www.eastmark.com/life-at-eastmark/the-great-park/) for current hours.',
             'Lighted ball fields and courts. The disclosure statement lists lighted baseball fields, a multi-purpose field, lighted basketball and volleyball courts, and dog parks in the Great Park network.',
-            'Gateway Library (Mesa Public Library, 5036 S. Eastmark Parkway): open Monday to Thursday 10 a.m. to 8 p.m., Friday and Saturday 10 a.m. to 5 p.m., closed Sunday, per the library\'s hours page. Confirm hours before visiting.',
+            'Gateway Library (Mesa Public Library, 5036 S. Eastmark Parkway). See the [library\'s hours page](https://www.mesalibrary.org/about/hours-and-locations).',
             'Eastmark Farmers Market: Saturdays, 8 a.m. to noon.',
           ],
         },
@@ -329,9 +328,8 @@ export const eastmark: CommunityGuide = {
         {
           name: 'Jingle Jog (Eastmark Cares)',
           when: 'Saturday, December 12, 2026, 9:00 to 11:00 a.m.',
-          where:
-            'The Eastmark Great Park, Eastmark, Mesa. Check the [official registration page](https://www.eventcreate.com/e/eastmark-cares-jingle-jog-468970) for the meeting location.',
-          cost: '$10.00 per person for a Participant Jingle Wristband, plus a $0.61 checkout fee, as shown on the organizer\'s EventCreate checkout page on December 7, 2026. Extra Jingle Bell Wristbands are $5.00 plus a $0.46 fee. Each event ticket includes one set of bells. All proceeds from the wristband purchase are donated to House of Refuge.',
+          where: 'The Eastmark Great Park, 5100 S. Eastmark Parkway, Mesa.',
+          cost: '$10.00 per person wristband; see the registration page for current pricing.',
           detail:
             'A 10th annual costume-friendly fun run and walk around the Great Park. Proceeds support House of Refuge, a Mesa nonprofit that provides transitional housing.',
           url: 'https://www.eventcreate.com/e/eastmark-cares-jingle-jog-468970',
@@ -347,9 +345,11 @@ export const eastmark: CommunityGuide = {
           organizer: 'Eastmark Community Life',
           organizerUrl: 'https://residents.eastmark.com/',
           offerPrice: '10.00',
+          streetAddress: '5100 S. Eastmark Parkway',
           locality: 'Mesa',
+          postalCode: '85212',
           schemaDescription:
-            'Tenth annual costume-friendly fun run and walk around The Eastmark Great Park. Proceeds support House of Refuge. Participant wristband $10.00 plus a $0.61 checkout fee, as of December 7, 2026. Check the official registration page for the meeting location.',
+            'Tenth annual costume-friendly fun run and walk around The Eastmark Great Park. Participant wristband $10.00. See the registration page for current pricing and the meeting location.',
         },
         {
           name: 'Eastmark Farmers Market',
@@ -379,7 +379,7 @@ export const eastmark: CommunityGuide = {
     {
       question: 'Is The Eastmark Great Park open to the public?',
       answer:
-        "Yes. It is owned and operated by the City of Mesa. The 18-hole disc golf course and skate park are also open to the public. The 'Mark, Bus Stop and community pool are for residents with approved access.",
+        "Yes. It is owned and operated by the City of Mesa. The 18-hole disc golf course is also open to the public. The 'Mark, Bus Stop and community pool are for residents with approved access.",
     },
     {
       question: 'Which school district is Eastmark in?',
@@ -399,7 +399,7 @@ export const eastmark: CommunityGuide = {
     {
       question: 'Is Eastmark age-restricted?',
       answer:
-        "Eastmark overall is not. Encore at Eastmark within it is an age-restricted (55+) neighborhood, per its description in Eastmark's disclosure statement.",
+        "No. Eastmark as a whole is not age-restricted. Encore at Eastmark, one neighborhood within it, is an age-restricted (55+) community, per Eastmark's Master Disclosure Statement.",
     },
   ],
   sources: [
@@ -422,12 +422,12 @@ export const eastmark: CommunityGuide = {
     { label: 'Blossom Rock', url: 'https://www.blossomrock.com/' },
     { label: 'Eastmark New Resident Resources', url: 'https://residents.eastmark.com/new-resident-resources/' },
     { label: 'The Eastmark Great Park', url: 'https://www.eastmark.com/life-at-eastmark/the-great-park/' },
+    {
+      label: 'City of Mesa, Eastmark Great Park',
+      url: 'https://www.mesaaz.gov/Activities-Culture/Parks-Recreation-and-Community-Facilities/Parks-Facilities/Eastmark-Great-Park',
+    },
     { label: 'Eastmark Farmers Market', url: 'https://www.eastmarkmarketaz.com/' },
     { label: 'Eastmark community calendar', url: 'https://residents.eastmark.com/events/' },
-    {
-      label: 'East Valley Tribune, February 12, 2021, Landsea lot purchases',
-      url: 'https://www.eastvalleytribune.com/money/over-2k-new-homes-coming-to-southeast-valley/article_ebc396ba-6a52-11eb-a04e-53502e08e813.html',
-    },
     { label: 'Mesa Public Library hours and locations', url: 'https://www.mesalibrary.org/about/hours-and-locations' },
     { label: "The 'Mark", url: 'https://residents.eastmark.com/the-mark/' },
     {

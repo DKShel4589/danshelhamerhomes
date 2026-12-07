@@ -4,7 +4,16 @@ import FinalCta from '../../components/FinalCta.astro';
 import PageHero from '../../components/PageHero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { communityGroups } from '../../data/communities';
-import { cities } from '../../data/site';
+import { cities, site } from '../../data/site';
+
+const indexSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Communities', item: `${site.url}/communities/` },
+  ],
+};
 
 const entries = await getCollection('communities');
 const ids = new Set(entries.map((entry) => entry.id));
@@ -20,13 +29,13 @@ if (missing.length || extra.length) {
 
 <BaseLayout
   title="Greater Phoenix Communities Guide | Dan Shelhamer"
-  description="Greater Phoenix cities where Dan Shelhamer works with buyers, sellers, and investors."
+  description="Community guides to Eastmark, Las Sendas, Cadence at Gateway, Agritopia, Harvest and Blossom Rock, plus the Greater Phoenix cities Dan Shelhamer serves."
+  extraSchema={indexSchema}
 >
   <PageHero
     kicker="Communities"
     title="Communities I Serve Across Greater Phoenix"
-    subhead="The cities I work."
-    lede="Greater Phoenix cities where I work with buyers, sellers, and investors."
+    lede="The Greater Phoenix cities where I work."
   />
   <section class="section">
     <div class="wrap">

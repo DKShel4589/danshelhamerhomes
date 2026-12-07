@@ -9,15 +9,15 @@ import test from 'node:test';
 
 const dist = path.join(process.cwd(), 'dist');
 const SOURCE =
-  'Based on information from the Arizona Regional Multiple Listing Service for the period December 7, 2025 through December 7, 2026. Data deemed reliable but not guaranteed.';
+  'Based on information from the Arizona Regional Multiple Listing Service for the period December 7, 2025 through December 7, 2026.';
 
 const guides = [
-  { slug: 'eastmark', name: 'Eastmark', city: 'Mesa', citySlug: 'mesa', cityHref: '/communities/mesa/' },
-  { slug: 'las-sendas', name: 'Las Sendas', city: 'Mesa', citySlug: 'mesa', cityHref: '/communities/mesa/' },
-  { slug: 'cadence-at-gateway', name: 'Cadence at Gateway', city: 'Mesa', citySlug: 'mesa', cityHref: '/communities/mesa/' },
-  { slug: 'agritopia', name: 'Agritopia', city: 'Gilbert', citySlug: 'gilbert', cityHref: null },
-  { slug: 'harvest-queen-creek', name: 'Harvest Queen Creek', city: 'Queen Creek', citySlug: 'queen-creek', cityHref: null },
-  { slug: 'blossom-rock', name: 'Blossom Rock', city: 'Apache Junction', citySlug: 'apache-junction', cityHref: null },
+  { slug: 'eastmark', name: 'Eastmark', city: 'Mesa', citySlug: 'mesa', cityHref: '/communities/mesa/', armls: true },
+  { slug: 'las-sendas', name: 'Las Sendas', city: 'Mesa', citySlug: 'mesa', cityHref: '/communities/mesa/', armls: true },
+  { slug: 'cadence-at-gateway', name: 'Cadence at Gateway', city: 'Mesa', citySlug: 'mesa', cityHref: '/communities/mesa/', armls: true },
+  { slug: 'agritopia', name: 'Agritopia', city: 'Gilbert', citySlug: 'gilbert', cityHref: null, armls: true },
+  { slug: 'harvest-queen-creek', name: 'Harvest Queen Creek', city: 'Queen Creek', citySlug: 'queen-creek', cityHref: null, armls: false },
+  { slug: 'blossom-rock', name: 'Blossom Rock', city: 'Apache Junction', citySlug: 'apache-junction', cityHref: null, armls: false },
 ];
 
 function walk(dir: string): string[] {
@@ -70,7 +70,12 @@ test('community guides and the Mesa hub', () => {
       return record['@graph'] ?? [record];
     }) as Record<string, unknown>[];
 
-    assert.ok(html.includes(SOURCE), `${guide.slug} is missing the ARMLS source line`);
+    if (guide.armls) {
+      assert.ok(html.includes(SOURCE), `${guide.slug} is missing the ARMLS source line`);
+      assert.equal(html.includes(`${SOURCE} Data deemed reliable`), false);
+    } else {
+      assert.equal(html.includes('Arizona Regional Multiple Listing Service'), false, `${guide.slug} still has ARMLS stats`);
+    }
     assert.match(html, new RegExp(`rel="canonical" href="https://danshelhamerhomes.com/communities/${guide.slug}/"`));
     assert.equal(html.includes('—'), false, `${guide.slug} contains an em dash`);
     assert.equal(html.includes('[Dan to confirm'), false);
@@ -82,13 +87,19 @@ test('community guides and the Mesa hub', () => {
 
     const crumb = html.match(/<nav class="crumb"[\s\S]*?<\/nav>/);
     assert.ok(crumb, `${guide.slug} breadcrumb`);
+    const expectedNames = guide.cityHref
+      ? ['Home', 'Communities', guide.city, guide.name]
+      : ['Home', 'Communities', guide.name];
     assert.match(crumb[0], /Home/);
     assert.match(crumb[0], /Communities/);
-    assert.match(crumb[0], new RegExp(guide.city));
     if (guide.cityHref) {
       assert.match(crumb[0], new RegExp(`href="${guide.cityHref}"`));
     } else {
-      assert.doesNotMatch(crumb[0], /href="\/communities\/(gilbert|queen-creek|apache-junction)\/"/);
+      assert.equal((crumb[0].match(/<a /g) || []).length, 2, `${guide.slug} crumb has no city link`);
+      assert.match(crumb[0], new RegExp(`<span>${guide.name}</span>`));
+      const related = html.match(/<section class="guide-section" id="related">[\s\S]*?<\/section>/);
+      assert.ok(related, `${guide.slug} related links`);
+      assert.doesNotMatch(related[0], /href="\/communities\/(gilbert|queen-creek|apache-junction)\/"/);
     }
 
     const breadcrumbs = graph.find((node) => node['@type'] === 'BreadcrumbList');
@@ -96,15 +107,13 @@ test('community guides and the Mesa hub', () => {
     const items = breadcrumbs.itemListElement as { position: number; name: string; item?: string }[];
     assert.deepEqual(
       items.map((item) => item.name),
-      ['Home', 'Communities', guide.city, guide.name],
+      expectedNames,
     );
     assert.equal(items[0].item, 'https://danshelhamerhomes.com/');
     assert.equal(items[1].item, 'https://danshelhamerhomes.com/communities/');
-    assert.equal(items[3].item, `https://danshelhamerhomes.com/communities/${guide.slug}/`);
+    assert.equal(items.at(-1)?.item, `https://danshelhamerhomes.com/communities/${guide.slug}/`);
     if (guide.cityHref) {
       assert.equal(items[2].item, `https://danshelhamerhomes.com${guide.cityHref}`);
-    } else {
-      assert.equal(items[2].item, undefined);
     }
     assert.ok(graph.some((node) => node['@type'] === 'FAQPage'));
     assert.ok(graph.some((node) => node['@type'] === 'WebPage'));
@@ -121,4 +130,24 @@ test('community guides and the Mesa hub', () => {
   assert.ok(sitemap.includes('https://danshelhamerhomes.com/communities/mesa/'));
   assert.equal(sitemap.includes('https://danshelhamerhomes.com/communities/gilbert/'), false);
   assert.equal(sitemap.includes('https://danshelhamerhomes.com/communities/queen-creek/'), false);
+
+  const blossom = fs.readFileSync(path.join(dist, 'communities', 'blossom-rock', 'index.html'), 'utf8');
+  assert.ok(blossom.includes('No. Blossom Rock is not an age-restricted community.'));
+  const blossomGraph = jsonLdBlocks(blossom).flatMap((block) => {
+    const record = block as { '@graph'?: Record<string, unknown>[] };
+    return record['@graph'] ?? [record as Record<string, unknown>];
+  });
+  const blossomFaq = blossomGraph.find((node) => node['@type'] === 'FAQPage') as {
+    mainEntity: { name: string; acceptedAnswer: { text: string } }[];
+  };
+  const age = blossomFaq.mainEntity.find((item) => item.name === 'Is Blossom Rock age-restricted?');
+  assert.equal(age?.acceptedAnswer.text, 'No. Blossom Rock is not an age-restricted community.');
+
+  const harvest = fs.readFileSync(path.join(dist, 'communities', 'harvest-queen-creek', 'index.html'), 'utf8');
+  assert.ok(harvest.includes('As of December 7, 2026, Pulte Homes lists Harvest Enchantment Series homes from $719,990'));
+  assert.equal(harvest.includes('From Dan'), false);
+  assert.equal(blossom.includes('From Dan'), false);
+  assert.equal(harvest.includes('final opportunity'), false);
+  assert.equal(blossom.includes('final opportunity'), false);
+  assert.equal(blossom.includes('30 model homes'), false);
 });

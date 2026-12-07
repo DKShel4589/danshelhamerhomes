@@ -43,6 +43,8 @@ export type Favorite = {
   url: string;
   note: string;
   locality?: string;
+  /** schema.org type for the favorites list. Defaults to Place. */
+  schemaType?: string;
 };
 
 export type CommunityEvent = {
@@ -108,6 +110,9 @@ export type CommunityGuide = {
   sections: GuideSection[];
   faqs: Faq[];
   sources: SourceLink[];
-  market: MarketSnapshot;
+  /** Omit when the page has no ARMLS snapshot. */
+  market?: MarketSnapshot;
+  /** First-person note. The page renders nothing until this is set. */
+  fromDan?: string;
   related: { href: string; label: string }[];
 };

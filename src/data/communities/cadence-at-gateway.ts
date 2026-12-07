@@ -35,7 +35,7 @@ export const cadenceAtGateway: CommunityGuide = {
   quickFacts: [
     {
       label: 'Location',
-      value: 'Southeast Mesa, just off SR 24 at Ellsworth and Ray Roads. The HOA office and The Square are at 9760 E. Cadence Parkway, Mesa, AZ 85212.',
+      value: 'Southeast Mesa, in the Gateway corridor near SR 24. The HOA office and The Square are at 9760 E. Cadence Parkway, Mesa, AZ 85212.',
     },
     { label: 'Developer', value: 'Harvard Investments, which describes a 460-acre master-planned community' },
     {
@@ -73,7 +73,7 @@ export const cadenceAtGateway: CommunityGuide = {
         { kind: 'h3', text: 'Location and boundaries' },
         {
           kind: 'p',
-          text: 'The 2018 opening coverage places Cadence just off SR 24 at Ellsworth and Ray Roads in Mesa. The developer calls it a 460-acre community in the Gateway corridor of the southeast Valley. No official boundary map was found, so none is described here beyond that location.',
+          text: 'The developer places Cadence in the Gateway corridor of the southeast Valley, near SR 24. Harvard Investments describes it as a 460-acre community.',
         },
         { kind: 'h3', text: 'History and development' },
         {
@@ -123,20 +123,20 @@ export const cadenceAtGateway: CommunityGuide = {
         },
         {
           kind: 'p',
-          text: 'These are announcements from the sales period. Confirm actual lot sizes for any specific home. Homes that closed in the 12 months ending December 7, 2026 were all recorded as single-family (based on information from ARMLS for the period December 7, 2025 through December 7, 2026).',
+          text: `These are announcements from the sales period. Confirm actual lot sizes for any specific home. Homes that closed in the 12 months ending December 7, 2026 were all recorded as single-family. ${ARMLS_SOURCE_LINE}`,
         },
         { kind: 'h3', text: 'HOA' },
         {
           kind: 'p',
-          text: `The Cadence Homeowners Association states a monthly assessment of $${hoa.published}, due on the 1st of each month and delinquent after the 15th. The association's Pay Assessment page, checked December 7, 2026, also says benefitted parcels have additional assessments, but it does not publish those extra amounts. The association's 2024 audited financials, when the master assessment was $209 per month, listed additional monthly amounts of $9 for Parcel J (82 units), $25 for Parcel Q (115 units) and $25 for The Annex (135 units). Those 2024 parcel amounts have not been republished for 2026 on the public pages reviewed. The association's managing agent is CCMC. The association says it maintains common areas, walls, landscaping, parks, playground equipment and community amenities. Exterior changes need Design Review Committee approval. Older articles quote a much lower fee from 2018. Use the association's current master figure of $${hoa.published}.`,
+          text: `The Cadence Homeowners Association states a monthly assessment of $${hoa.published}, due on the 1st of each month and delinquent after the 15th. The association's Pay Assessment page, checked December 7, 2026, also says benefitted parcels have additional assessments. Ask me for the current additional amounts on a specific parcel. The association's 2024 audited financials, when the master assessment was $209 per month, listed additional monthly amounts of $9 for Parcel J (82 units), $25 for Parcel Q (115 units) and $25 for The Annex (135 units). The association's managing agent is CCMC. The association says it maintains common areas, walls, landscaping, parks, playground equipment and community amenities. Exterior changes need Design Review Committee approval.`,
         },
         {
           kind: 'p',
-          text: `HOA dues reported in ARMLS single-family listings, December 7, 2025 to December 7, 2026 (${hoa.count} listings, including closed sales in that period and active listings as of December 7, 2026), typically showed ${moneyCents(hoa.published)} per month, matching the association's published assessment. A small number of those listings reported ${moneyCents(hoa.outlier)} per month. This page does not treat ${moneyCents(hoa.outlier)} as the typical assessment, and it does not explain those lower figures. ${ARMLS_SOURCE_LINE} Buyers should confirm current dues and any sub-association or transfer fees with the association.`,
+          text: `HOA dues reported in ARMLS single-family listings, December 7, 2025 to December 7, 2026 (${hoa.count} listings, including closed sales in that period and active listings as of December 7, 2026), typically showed ${moneyCents(hoa.published)} per month, matching the association's published assessment. ${ARMLS_SOURCE_LINE} Buyers should confirm current dues and any sub-association or transfer fees with the association.`,
         },
         {
           kind: 'p',
-          text: 'Association office: 9760 E. Cadence Parkway; (480) 758-4045; office hours listed as Monday and Wednesday 8 a.m. to 3 p.m. and Tuesday, Thursday and Friday 10 a.m. to 5 p.m.',
+          text: 'Association office: 9760 E. Cadence Parkway.',
         },
         { kind: 'h3', text: 'New construction' },
         {
@@ -147,7 +147,7 @@ export const cadenceAtGateway: CommunityGuide = {
         { kind: 'h3', text: 'Homes for sale and recent sales' },
         {
           kind: 'p',
-          text: 'No IDX feed exists on the site yet, so this page does not show a live list of homes. Until one is added, use the two short forms below. For a broader, multi-city search, use the [home search form](/property-search/).',
+          text: 'I send current Cadence at Gateway listings and recent sales on request. Use the two short forms below, or the [home search form](/property-search/) for a multi-city search.',
         },
       ],
     },
@@ -159,7 +159,7 @@ export const cadenceAtGateway: CommunityGuide = {
         { kind: 'h3', text: 'Public amenities' },
         {
           kind: 'p',
-          text: 'No public amenities inside Cadence were confirmed. The Square, the parks and the courts are managed by the HOA for residents. See local favorites and events for public places nearby.',
+          text: 'The Square, the parks and the courts are HOA amenities for residents.',
         },
         { kind: 'h3', text: 'Resident-only amenities (access requires an amenity card)' },
         {
@@ -169,10 +169,10 @@ export const cadenceAtGateway: CommunityGuide = {
         {
           kind: 'ul',
           items: [
-            'Pools and spa: a play pool with slides (slides open Memorial Day to Labor Day), a lap pool and a spa, open 5 a.m. to 10 p.m.',
-            'MOTO Fitness Center (5 a.m. to 10 p.m.), including a spin room.',
-            'Flourish Community Center, Game On game room, STIR lounge (8 a.m. to 10 p.m.) and MIX Event Center (rentable, 8 a.m. to 10 p.m.).',
-            'Parks and sports courts (6 a.m. to 10 p.m.), including a dog park and courts for basketball, volleyball and tennis. The developer says there are 13 parks. The HOA amenities page says six, with more planned.',
+            'Pools and spa: a play pool with slides (slides open Memorial Day to Labor Day), a lap pool and a spa. See the HOA for current hours.',
+            'MOTO Fitness Center, including a spin room. See the HOA for current hours.',
+            'Flourish Community Center, Game On game room, STIR lounge and MIX Event Center (rentable). See the HOA for current hours.',
+            'Parks and sports courts, including a dog park and courts for basketball, volleyball and tennis. See the HOA for current hours.',
             'An amenity card requires homeowner verification (title, settlement statement or warranty deed) and liability waivers. Guests need waivers too.',
           ],
         },
@@ -209,18 +209,6 @@ export const cadenceAtGateway: CommunityGuide = {
           kind: 'p',
           text: 'The developer places Cadence in the Gateway corridor, with access to SR 24 and its surrounding employment. The Square is at 9760 E. Cadence Parkway. Nearby freeway access includes SR 24 (Gateway Freeway) and Loop 202 (Santan Freeway).',
         },
-        { kind: 'h3', text: 'Employment and airports' },
-        {
-          kind: 'p',
-          text: 'Approximate typical driving times, without live traffic, from 9760 E. Cadence Parkway, measured December 7, 2026 (America/Phoenix) with OpenStreetMap routing (OSRM). These are not live Google Maps traffic estimates and will vary with time of day.',
-        },
-        {
-          kind: 'ul',
-          items: [
-            'SR 24 (Gateway Freeway) in southeast Mesa: about 9 minutes and 4.7 miles.',
-            'Phoenix-Mesa Gateway Airport area (Sossaman Road): about 11 minutes and 5.4 miles, primarily via Ray Road and Sossaman Road.',
-          ],
-        },
       ],
     },
     {
@@ -230,7 +218,7 @@ export const cadenceAtGateway: CommunityGuide = {
       blocks: [
         {
           kind: 'p',
-          text: 'Cadence is a newer community with limited public businesses of its own that could be confirmed, so this list focuses on public places nearby. All three are outside Cadence.',
+          text: 'Public places near Cadence. All three are outside Cadence.',
         },
       ],
       favorites: [
@@ -268,7 +256,7 @@ export const cadenceAtGateway: CommunityGuide = {
       blocks: [
         {
           kind: 'p',
-          text: "No public events inside Cadence were confirmed. The Cadence HOA calendar lists mostly room rentals, fitness classes and resident activities, so none are published here. The events below are nearby, outside Cadence, and were read on the organizer's own page on December 7, 2026. See the [Eastmark guide](/communities/eastmark/) for events inside Eastmark.",
+          text: 'Nearby public events. See the [Eastmark guide](/communities/eastmark/) for events inside Eastmark.',
         },
       ],
       events: [
@@ -302,11 +290,11 @@ export const cadenceAtGateway: CommunityGuide = {
     {
       question: 'Where is Cadence at Gateway?',
       answer:
-        'In southeast Mesa, just off SR 24 at Ellsworth and Ray Roads. The HOA office and The Square are at 9760 E. Cadence Parkway, Mesa, AZ 85212.',
+        'In southeast Mesa, in the Gateway corridor near SR 24. The HOA office and The Square are at 9760 E. Cadence Parkway, Mesa, AZ 85212.',
     },
     {
       question: 'Does Cadence at Gateway have an HOA?',
-      answer: `Yes. The Cadence Homeowners Association states a $${hoa.published} monthly assessment, due on the 1st and delinquent after the 15th, and says benefitted parcels have additional assessments. HOA dues reported in ARMLS single-family listings, December 7, 2025 to December 7, 2026 (${hoa.count} listings), typically showed ${moneyCents(hoa.published)} per month, matching that official figure. A small number of those listings reported ${moneyCents(hoa.outlier)} per month. This page does not treat ${moneyCents(hoa.outlier)} as the typical assessment. The public pages reviewed on December 7, 2026 do not list the current additional amounts for benefitted parcels. Buyers should confirm current dues and any sub-association or transfer fees with the association.`,
+      answer: `Yes. The Cadence Homeowners Association states a $${hoa.published} monthly assessment, due on the 1st and delinquent after the 15th, and says benefitted parcels have additional assessments. HOA dues reported in ARMLS single-family listings, December 7, 2025 to December 7, 2026 (${hoa.count} listings), typically showed ${moneyCents(hoa.published)} per month, matching that official figure. ${ARMLS_SOURCE_LINE} Ask me for the current additional amounts on a specific parcel. Buyers should confirm current dues and any sub-association or transfer fees with the association.`,
     },
     {
       question: 'What amenities does Cadence at Gateway have?',
@@ -351,10 +339,6 @@ export const cadenceAtGateway: CommunityGuide = {
     {
       label: 'Cadence Homeowners Association 2024 audited financial statements',
       url: 'https://www.cadenceazlife.com/editor_upload/File/End%20of%20Year%20Financial%20Statements/2024%20Audit.pdf',
-    },
-    {
-      label: 'OpenStreetMap routing (OSRM), measured December 7, 2026 from 9760 E. Cadence Parkway',
-      url: 'https://router.project-osrm.org',
     },
   ],
   related: [

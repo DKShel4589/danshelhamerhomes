@@ -1,4 +1,5 @@
 import { site } from '../site';
+import { currentEvents } from './events';
 import { LAST_VERIFIED_ISO } from './format';
 import type { CommunityEvent, CommunityGuide, Favorite } from './types';
 
@@ -54,7 +55,7 @@ function eventNode(event: CommunityEvent, cityName: string): Record<string, unkn
 
 function favoriteItem(favorite: Favorite, index: number, cityName: string): Record<string, unknown> {
   const item: Record<string, unknown> = {
-    '@type': 'LocalBusiness',
+    '@type': favorite.schemaType ?? 'Place',
     name: favorite.name,
     url: favorite.url,
   };
@@ -78,28 +79,35 @@ export function communityJsonLd(guide: CommunityGuide): Record<string, unknown> 
   const pageUrl = `${site.url}/communities/${guide.slug}/`;
   const breadcrumbId = `${pageUrl}#breadcrumb`;
   const placeId = `${pageUrl}#place`;
-  const cityItem = guide.cityCrumbLinks
-    ? {
-        '@type': 'ListItem',
-        position: 3,
-        name: guide.cityName,
-        item: `${site.url}/communities/${guide.citySlug}/`,
-      }
-    : { '@type': 'ListItem', position: 3, name: guide.cityName };
+  const crumbItems: Record<string, unknown>[] = [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+    { '@type': 'ListItem', position: 2, name: 'Communities', item: `${site.url}/communities/` },
+  ];
+  if (guide.cityCrumbLinks) {
+    crumbItems.push({
+      '@type': 'ListItem',
+      position: 3,
+      name: guide.cityName,
+      item: `${site.url}/communities/${guide.citySlug}/`,
+    });
+  }
+  crumbItems.push({
+    '@type': 'ListItem',
+    position: crumbItems.length + 1,
+    name: guide.name,
+    item: pageUrl,
+  });
 
   const favorites = guide.sections.flatMap((section) => section.favorites ?? []);
-  const events = guide.sections.flatMap((section) => section.events ?? []).filter((event) => event.startDate);
+  const events = currentEvents(guide.sections.flatMap((section) => section.events ?? [])).filter(
+    (event) => event.startDate,
+  );
 
   const graph: Record<string, unknown>[] = [
     {
       '@type': 'BreadcrumbList',
       '@id': breadcrumbId,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
-        { '@type': 'ListItem', position: 2, name: 'Communities', item: `${site.url}/communities/` },
-        cityItem,
-        { '@type': 'ListItem', position: 4, name: guide.name, item: pageUrl },
-      ],
+      itemListElement: crumbItems,
     },
     {
       '@type': 'WebPage',

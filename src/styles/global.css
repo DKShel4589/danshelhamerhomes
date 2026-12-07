@@ -1544,6 +1544,19 @@ input[type='radio'] {
   color: var(--obsidian);
 }
 
+.brokerage-line {
+  margin: 0.35rem 0 0.8rem;
+  color: var(--olive);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.from-dan {
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
 .market-source {
   max-width: 42rem;
   margin-top: 1rem;

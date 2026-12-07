@@ -42,7 +42,7 @@ const { entry, guide } = Astro.props;
 if (!entry && !guide) throw new Error('Community route is missing its entry.');
 
 const mesaDescription =
-  'Guides to Eastmark, Las Sendas, and Cadence at Gateway in Mesa, Arizona: amenities, HOAs, schools, builders, and market figures.';
+  'Guides to Eastmark, Las Sendas and Cadence at Gateway in Mesa, Arizona: HOAs and fees, public versus resident amenities, schools and nearby places, from Dan Shelhamer.';
 
 let title = '';
 let description = '';
@@ -54,7 +54,7 @@ if (guide) {
   description = guide.description;
   extraSchema = communityJsonLd(guide);
 } else if (entry?.id === 'mesa') {
-  title = 'Mesa, AZ Communities and Neighborhoods | Dan Shelhamer';
+  title = 'Mesa Community Guides: Eastmark, Las Sendas, Cadence | Dan Shelhamer';
   description = mesaDescription;
   extraSchema = mesaHubJsonLd(mesaDescription);
 } else if (entry) {

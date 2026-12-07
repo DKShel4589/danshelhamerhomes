@@ -5,6 +5,7 @@ import Inline from './Inline.astro';
 import ListingAlertForm from './ListingAlertForm.astro';
 import PageHero from './PageHero.astro';
 import WeekendEmailForm from './WeekendEmailForm.astro';
+import { currentEvents } from '../data/communities/events';
 import { ARMLS_SOURCE_LINE, LAST_VERIFIED_LABEL, daysLabel, money, pricePerSqFt, sizeSentence } from '../data/communities/format';
 import GuideBlock from './GuideBlock.astro';
 import type { CommunityGuide } from '../data/communities/types';
@@ -17,11 +18,12 @@ const { guide } = Astro.props;
 const crumbs = [
   { href: '/', label: 'Home' },
   { href: '/communities/', label: 'Communities' },
-  guide.cityCrumbLinks
-    ? { href: `/communities/${guide.citySlug}/`, label: guide.cityName }
-    : { label: guide.cityName },
+  ...(guide.cityCrumbLinks
+    ? [{ href: `/communities/${guide.citySlug}/`, label: guide.cityName }]
+    : []),
   { label: guide.name },
 ];
+const market = guide.market;
 const jumps = [
   ...guide.sections.map((section) => ({ href: `#${section.id}`, label: section.jump })),
   { href: '#faqs', label: 'FAQs' },
@@ -61,10 +63,10 @@ const jumps = [
         <h2>{section.title}</h2>
         {
           section.blocks.map((block) =>
-            block.kind === 'market' ? (
+            block.kind === 'market' && market ? (
               <div class="market-snapshot">
               <h3>Market snapshot, 12 months ending {LAST_VERIFIED_LABEL}</h3>
-              <p><Inline text={guide.market.scope} /></p>
+              <p><Inline text={market.scope} /></p>
               <div class="table-scroll">
                 <table>
                   <caption>Closed sales from December 7, 2025 to December 7, 2026</caption>
@@ -80,7 +82,7 @@ const jumps = [
                     </tr>
                   </thead>
                   <tbody>
-                    {guide.market.rows.map((row) => (
+                    {market.rows.map((row) => (
                       <tr>
                         <th scope="row">{row.propertyType}</th>
                         <td>{row.closedSales.toLocaleString('en-US')}</td>
@@ -102,8 +104,8 @@ const jumps = [
                   </tbody>
                 </table>
               </div>
-              {guide.market.sizes.map((size) => <p>{sizeSentence(size)}</p>)}
-              {guide.market.notes.map((note) => <p><Inline text={note} /></p>)}
+              {market.sizes.map((size) => <p>{sizeSentence(size)}</p>)}
+              {market.notes.map((note) => <p><Inline text={note} /></p>)}
               <p class="market-source">{ARMLS_SOURCE_LINE}</p>
               </div>
             ) : (
@@ -127,9 +129,9 @@ const jumps = [
           )
         }
         {
-          section.events && section.events.length > 0 && (
+          currentEvents(section.events).length > 0 && (
             <div class="event-list">
-              {section.events.map((event) => (
+              {currentEvents(section.events).map((event) => (
                 <article class="event-card">
                   <h3>{event.name}</h3>
                   <p><span class="event-label">When.</span> {event.when}</p>
@@ -147,6 +149,14 @@ const jumps = [
                   </p>
                 </article>
               ))}
+            </div>
+          )
+        }
+        {
+          section.id === 'overview' && guide.fromDan && (
+            <div class="from-dan">
+              <h2>From Dan</h2>
+              <p>{guide.fromDan}</p>
             </div>
           )
         }

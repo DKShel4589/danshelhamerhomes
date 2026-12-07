@@ -104,7 +104,7 @@ export const lasSendas: CommunityGuide = {
         { kind: 'h3', text: 'Location and boundaries' },
         {
           kind: 'p',
-          text: 'The Las Sendas Community Association describes the community as located at the foothills of Usery Mountain Regional Park and bordering the Tonto National Forest. The association office, called the Trailhead Members Club, is at 7900 E. Eagle Crest Drive, Mesa, AZ 85207. The association publishes a [community map](https://www.mylassendas.org/editor_upload/File/_Community%20Map_2023_02_13.pdf) showing enclaves, trails and statues, dated February 2023. Its FAQ describes the Trailridge, Windsong and Grayfox enclaves as south of McDowell Road. A detailed boundary description is not stated in the sources reviewed, so none is given here.',
+          text: 'The Las Sendas Community Association describes the community as located at the foothills of Usery Mountain Regional Park and bordering the Tonto National Forest. The association office, called the Trailhead Members Club, is at 7900 E. Eagle Crest Drive, Mesa, AZ 85207. The association publishes a [community map](https://www.mylassendas.org/editor_upload/File/_Community%20Map_2023_02_13.pdf) showing enclaves, trails and statues, dated February 2023. Its FAQ describes the Trailridge, Windsong and Grayfox enclaves as south of McDowell Road.',
         },
         { kind: 'h3', text: 'History and development' },
         {
@@ -114,15 +114,15 @@ export const lasSendas: CommunityGuide = {
         { kind: 'h3', text: 'Architecture and layout' },
         {
           kind: 'p',
-          text: "Las Sendas is organized into enclaves. The association's FAQ refers to reprogramming all 62 gates and describes each home having its own gate code. The association's governing documents list separate design guidelines for production homes, existing custom homes and new custom construction, plus separate declarations for Windsong and Las Sendas Mountain. For Cachet Condominiums, the association directs owners to United Community Management for additional assessments or fees. No single architectural style is documented in the sources reviewed, so none is claimed.",
+          text: "Las Sendas is organized into enclaves. The association's FAQ refers to reprogramming all 62 gates and describes each home having its own gate code. The association's governing documents list separate design guidelines for production homes, existing custom homes and new custom construction, plus separate declarations for Windsong and Las Sendas Mountain. For Cachet Condominiums, the association directs owners to United Community Management for additional assessments or fees. ",
         },
         { kind: 'h3', text: 'What makes Las Sendas distinct' },
         {
           kind: 'ul',
           items: [
-            "A desert-edge setting next to a regional park and national forest, with trails inside the community and the Hawes Trail bordering it.",
+            'A desert-edge setting next to a regional park and national forest, with trails inside the community.',
             'An association-owned collection of bronze sculptures displayed at sites around the community.',
-            "A semi-private golf club on the community's edge that sells public tee times.",
+            "As of December 7, 2026, a golf club on the community's edge describes itself as semi-private and sells public tee times.",
           ],
         },
         {
@@ -140,7 +140,7 @@ export const lasSendas: CommunityGuide = {
         { kind: 'h3', text: 'Homes and lots' },
         {
           kind: 'p',
-          text: 'Closed sales in the 12 months ending December 7, 2026 were about 92.5% single-family homes and about 7.5% attached homes (townhouses and one condo) (based on information from ARMLS for the period December 7, 2025 through December 7, 2026).',
+          text: `Closed sales in the 12 months ending December 7, 2026 were about 92.5% single-family homes and about 7.5% attached homes (townhouses and one condo). ${ARMLS_SOURCE_LINE}`,
         },
         {
           kind: 'p',
@@ -182,7 +182,7 @@ export const lasSendas: CommunityGuide = {
         { kind: 'h3', text: 'Homes for sale and recent sales' },
         {
           kind: 'p',
-          text: 'No IDX feed exists on the site yet, so this page does not show a live list of homes. Until one is added, use the two short forms below. For a broader, multi-city search, use the [home search form](/property-search/).',
+          text: 'I send current Las Sendas listings and recent sales on request. Use the two short forms below, or the [home search form](/property-search/) for a multi-city search.',
         },
       ],
     },
@@ -195,7 +195,7 @@ export const lasSendas: CommunityGuide = {
         {
           kind: 'ul',
           items: [
-            'Las Sendas Golf Club (7555 Eagle Crest Drive): the club describes itself as semi-private and offers tee times to the general public. Non-members can call the pro shop or use its online portal. The club lists a collared-shirt dress code.',
+            'Las Sendas Golf Club (7555 Eagle Crest Drive): as of December 7, 2026, the club describes itself as semi-private and offers tee times to the general public. Non-members can call the pro shop or use its online portal. See the club for the current dress code.',
             'The Patio & Grille at the golf club: the club says the restaurant is open to the public and takes reservations through OpenTable.',
             'Usery Mountain Regional Park (Maricopa County Parks, 3939 N. Usery Pass Road): a Maricopa County regional park next to the community. See the county page for trails, hours and fees.',
             'Tonto National Forest: a national forest that borders the community.',
@@ -205,11 +205,10 @@ export const lasSendas: CommunityGuide = {
         {
           kind: 'ul',
           items: [
-            'Association pools and courts: the Trailhead pool and Boulder Mountain Pool, plus tennis and pickleball courts, are opened with a pool access card. Each property receives one complimentary card, with up to three per property and extra cards at $50 each.',
+            'Association pools and courts: the Trailhead pool and Boulder Mountain Pool, plus tennis and pickleball courts, are opened with a pool access card. Each property receives one complimentary card, with up to three per property. See the association for the current fee for an extra card.',
             "Bocce and court reservations: tennis, pickleball and bocce courts, ramadas and park fields are reserved through the association's reservation system.",
             'The Trailhead Members Club: association offices and banquet rooms. Rentals follow association policies and pricing that differ for residents and non-residents.',
-            'Pickleball capacity: the association has an ad-hoc working group evaluating additional pickleball court capacity, with meeting minutes posted through November 2026.',
-            'Las Sendas Spa & Fitness Center: a separate fitness and spa business with its own membership. Check its site for who can join.',
+            'Pickleball capacity: the association has an ad-hoc working group evaluating additional pickleball court capacity. Its page lists meeting minutes through November 13, 2026.',
           ],
         },
       ],
@@ -232,7 +231,7 @@ export const lasSendas: CommunityGuide = {
         {
           kind: 'ul',
           items: [
-            '[Las Sendas Elementary](https://lassendas.mpsaz.org/), located within the community, per the association\'s Chamber of Commerce listing.',
+            '[Las Sendas Elementary](https://lassendas.mpsaz.org/).',
             '[Fremont Junior High School](https://fremont.mpsaz.org/) (grades 7 to 8).',
             '[Red Mountain High School](https://rmhs.mpsaz.org/o/rmhs/) (grades 9 to 12).',
           ],
@@ -253,24 +252,13 @@ export const lasSendas: CommunityGuide = {
           kind: 'p',
           text: 'The association office and golf club are on Eagle Crest Drive, and Usery Mountain Regional Park is reached from Usery Pass Road. The nearest freeway from the Trailhead Members Club is Loop 202 (Red Mountain Freeway), reached by local streets including Power Road or McDowell Road.',
         },
-        { kind: 'h3', text: 'Airports' },
-        {
-          kind: 'p',
-          text: 'Approximate typical driving times, without live traffic, from the Trailhead Members Club at 7900 E. Eagle Crest Drive, measured December 7, 2026 (America/Phoenix) with OpenStreetMap routing (OSRM). These are not live Google Maps traffic estimates and will vary with time of day.',
-        },
-        {
-          kind: 'ul',
-          items: [
-            'Phoenix Sky Harbor International Airport: about 33 minutes and 22.6 miles, primarily via Loop 202 (Red Mountain Freeway).',
-            'Phoenix-Mesa Gateway Airport area (Sossaman Road): about 27 minutes and 17.4 miles, primarily via Loop 202 (Red Mountain and Santan Freeways) and Sossaman Road.',
-          ],
-        },
       ],
     },
     {
       id: 'favorites',
       jump: 'Local favorites',
       title: 'Local favorites',
+      showWeekendForm: true,
       blocks: [],
       favorites: [
         {
@@ -278,64 +266,32 @@ export const lasSendas: CommunityGuide = {
           kind: 'Golf, semi-private',
           address: '7555 Eagle Crest Dr, Mesa',
           url: 'https://www.lassendas.com/',
-          note: 'A par 72 desert course designed by Robert Trent Jones, Jr., with public tee times alongside member play.',
+          schemaType: 'GolfCourse',
+          note: 'A par 72 desert course designed by Robert Trent Jones, Jr. As of December 7, 2026, the club offers public tee times alongside member play.',
         },
         {
           name: 'The Patio & Grille',
           kind: 'Restaurant',
           address: '7555 Eagle Crest Dr, Mesa',
           url: 'https://www.lassendas.com/dining/',
-          note: 'Outdoor dining at the golf club, open to the public. The club lists a Saturday and Sunday brunch from 8 a.m. to 2 p.m.',
+          schemaType: 'Restaurant',
+          note: 'Outdoor dining at the golf club, open to the public. See the club for current hours.',
         },
         {
           name: 'Usery Mountain Regional Park',
           kind: 'County park',
           address: '3939 N. Usery Pass Rd, Mesa',
           url: 'https://www.maricopacountyparks.net/park-locator/usery-mountain-regional-park/',
-          note: 'A Maricopa County regional park near the community. The county page has current trail, hours and fee information.',
+          schemaType: 'Park',
+          note: 'A Maricopa County regional park near the community. See the county page for trails, hours and fees.',
         },
         {
           name: 'Tonto National Forest',
           kind: 'National forest',
           address: 'Borders the community',
           url: 'https://www.fs.usda.gov/r03/tonto',
+          schemaType: 'TouristAttraction',
           note: 'A national forest that borders the community. The Forest Service site has recreation and camping information.',
-        },
-        {
-          name: 'Las Sendas Spa & Fitness Center',
-          kind: 'Fitness and spa',
-          address: 'See the business site',
-          url: 'https://www.lsfitspa.com/',
-          note: 'A separate fitness and spa business that lists group fitness, personal training and spa services. Membership terms are on its site.',
-        },
-        {
-          name: 'Hawes Trail',
-          kind: 'Trail',
-          address: 'Borders the community',
-          url: 'https://www.mylassendas.org/faq/',
-          note: "The association's FAQ points hikers to the Hawes Trail, which connects to community trails. An official trail-alliance site was not confirmed, so this link goes to the association FAQ.",
-        },
-      ],
-    },
-    {
-      id: 'events',
-      jump: 'Events',
-      title: 'Upcoming events',
-      showWeekendForm: true,
-      blocks: [
-        {
-          kind: 'p',
-          text: 'Few public events are verified. Only organizer-confirmed public items appear. Golf leagues, members-only dinners and association events labeled members-only are not listed. A December 26 "Public Play Day" on the club calendar carries a Members Only tag, so it is not shown here.',
-        },
-      ],
-      events: [
-        {
-          name: 'Weekend brunch at The Patio & Grille',
-          when: 'Saturdays and Sundays, 8:00 a.m. to 2:00 p.m. The club calendar lists December 12, 13, 19, 20, 26 and 27, 2026.',
-          where: 'Las Sendas Golf Club, 7555 Eagle Crest Drive, Mesa, AZ 85207.',
-          cost: 'Priced from the menu. Reservations are recommended through OpenTable or the club.',
-          detail: 'A recurring restaurant service at the golf club, open to the public. This is not a ticketed event.',
-          url: 'https://www.lassendas.com/event/saturday-brunch/2026-12-12/',
         },
       ],
     },
@@ -343,7 +299,7 @@ export const lasSendas: CommunityGuide = {
   faqs: [
     {
       question: 'Does Las Sendas have an HOA?',
-      answer: `Yes. Las Sendas Community Association is a nonprofit governed by a homeowner-elected board. For 2026, most lots pay ${moneyCents(hoa.quarterly)} per quarter, rising to $554.17 per quarter in 2027. Windsong and Las Sendas Mountain lots pay an added amount. HOA dues reported in ARMLS single-family listings, December 7, 2025 to December 7, 2026 (${hoa.count} listings), showed the same ${moneyCents(hoa.quarterly)} quarterly master assessment, with a monthly equivalent range of ${moneyCents(hoa.monthlyMin)} to ${moneyCents(hoa.monthlyMax)}. Some gated enclaves add a sub-association fee. Windsong, for example, adds ${moneyCents(hoa.windsongQuarter)} per quarter. Buyers should confirm current dues and any sub-association or transfer fees with the association.`,
+      answer: `Yes. Las Sendas Community Association is a nonprofit governed by a homeowner-elected board. For 2026, most lots pay ${moneyCents(hoa.quarterly)} per quarter, rising to $554.17 per quarter in 2027. Windsong and Las Sendas Mountain lots pay an added amount. HOA dues reported in ARMLS single-family listings, December 7, 2025 to December 7, 2026 (${hoa.count} listings), showed the same ${moneyCents(hoa.quarterly)} quarterly master assessment, with a monthly equivalent range of ${moneyCents(hoa.monthlyMin)} to ${moneyCents(hoa.monthlyMax)}. Some gated enclaves add a sub-association fee. Windsong, for example, adds ${moneyCents(hoa.windsongQuarter)} per quarter. ${ARMLS_SOURCE_LINE} Buyers should confirm current dues and any sub-association or transfer fees with the association.`,
     },
     {
       question: 'Is Las Sendas a gated community?',
@@ -357,7 +313,7 @@ export const lasSendas: CommunityGuide = {
     },
     {
       question: 'Can the public play golf at Las Sendas?',
-      answer: 'Yes. The club describes itself as semi-private and offers tee times to the general public.',
+      answer: 'As of December 7, 2026, the club describes itself as semi-private and offers tee times to the general public.',
     },
     {
       question: 'What amenities does the Las Sendas HOA offer?',
@@ -377,7 +333,7 @@ export const lasSendas: CommunityGuide = {
     {
       question: 'Are there trails near Las Sendas?',
       answer:
-        'Yes. The association describes trails inside the community, and its FAQ refers hikers to the Hawes Trail that borders it. Usery Mountain Regional Park is also nearby.',
+        'The association describes trails inside the community. Usery Mountain Regional Park is also next to the community.',
     },
     { question: 'What is the average home price in Las Sendas?', answer: priceAnswer },
   ],
@@ -406,15 +362,10 @@ export const lasSendas: CommunityGuide = {
     },
     { label: 'Tonto National Forest', url: 'https://www.fs.usda.gov/r03/tonto' },
     { label: 'Pickleball Development Working Group', url: 'https://www.mylassendas.org/pickleball-development/' },
-    { label: 'Las Sendas Spa and Fitness Center', url: 'https://www.lsfitspa.com/' },
     { label: 'Mesa Public Schools', url: 'https://www.mpsaz.org/' },
     { label: 'Las Sendas Elementary', url: 'https://lassendas.mpsaz.org/' },
     { label: 'Fremont Junior High School', url: 'https://fremont.mpsaz.org/' },
     { label: 'Red Mountain High School', url: 'https://rmhs.mpsaz.org/o/rmhs/' },
-    {
-      label: 'OpenStreetMap routing (OSRM), measured December 7, 2026 from 7900 E. Eagle Crest Drive',
-      url: 'https://router.project-osrm.org',
-    },
   ],
   related: [
     { href: '/communities/mesa/', label: 'Mesa communities' },

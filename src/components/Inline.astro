@@ -5,17 +5,37 @@ interface Props {
 
 const { text } = Astro.props;
 const pattern = /\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)\s]+)\)/g;
-const parts: { text: string; href?: string }[] = [];
+const linked: { text: string; href?: string }[] = [];
 let last = 0;
 
 for (const match of text.matchAll(pattern)) {
   const index = match.index ?? 0;
-  if (index > last) parts.push({ text: text.slice(last, index) });
-  parts.push({ text: match[1], href: match[2] });
+  if (index > last) linked.push({ text: text.slice(last, index) });
+  linked.push({ text: match[1], href: match[2] });
   last = index + match[0].length;
 }
 
-if (last < text.length || parts.length === 0) parts.push({ text: text.slice(last) });
+if (last < text.length || linked.length === 0) linked.push({ text: text.slice(last) });
+
+const urlPattern = /https?:\/\/[^\s<>)]+/g;
+const parts: { text: string; href?: string }[] = [];
+for (const part of linked) {
+  if (part.href) {
+    parts.push(part);
+    continue;
+  }
+  let cursor = 0;
+  for (const match of part.text.matchAll(urlPattern)) {
+    const index = match.index ?? 0;
+    if (index > cursor) parts.push({ text: part.text.slice(cursor, index) });
+    const raw = match[0];
+    const href = raw.replace(/[.,;:]+$/, '');
+    parts.push({ text: href, href });
+    if (href.length < raw.length) parts.push({ text: raw.slice(href.length) });
+    cursor = index + raw.length;
+  }
+  if (cursor < part.text.length) parts.push({ text: part.text.slice(cursor) });
+}
 ---
 
 {
