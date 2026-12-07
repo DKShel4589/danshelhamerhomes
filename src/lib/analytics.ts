@@ -64,12 +64,26 @@ export const leadTrackingScript = `
     window.gtag('event', 'generate_lead', payload);
   }
 
+  // Netlify removes the netlify and data-netlify attributes from the
+  // published HTML. The form name and the thank-you action stay.
+  function netlifyFormName(form) {
+    if (!form || String(form.nodeName).toUpperCase() !== 'FORM') return '';
+    var hidden = form.querySelector('input[name="form-name"]');
+    var fromHidden = hidden && hidden.value;
+    var fromAttr = form.getAttribute('name') || '';
+    var formName = validFormName(fromHidden) ? fromHidden : (validFormName(fromAttr) ? fromAttr : '');
+    if (!formName) return '';
+    var action = form.getAttribute('action') || '';
+    var postsToThanks = action.indexOf('/thank-you') !== -1;
+    var marked = form.hasAttribute('data-netlify') || form.hasAttribute('netlify');
+    if (!postsToThanks && !marked) return '';
+    return formName;
+  }
+
   document.addEventListener('submit', function (event) {
     var form = event.target;
-    if (!form || String(form.nodeName).toUpperCase() !== 'FORM') return;
-    if (!form.hasAttribute('data-netlify') && !form.hasAttribute('netlify')) return;
-    var formName = form.getAttribute('name') || '';
-    if (!validFormName(formName)) return;
+    var formName = netlifyFormName(form);
+    if (!formName) return;
     try {
       sessionStorage.setItem(FORM_KEY, formName);
     } catch (err) {}
