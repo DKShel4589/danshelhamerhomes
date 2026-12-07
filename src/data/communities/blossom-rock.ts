@@ -310,6 +310,15 @@ export const blossomRock: CommunityGuide = {
             '[Apache Junction High School](https://ajhs.ajusd.org), 2525 S. Ironwood Drive, Apache Junction, AZ 85120.',
           ],
         },
+        { kind: 'h3', text: 'Nearby charter schools' },
+        {
+          kind: 'p',
+          text: 'American Leadership Academy, Radiance (ALA Radiance) is a tuition-free public charter school serving PreK through 12 on one campus near Warner and Meridian roads, at 3301 West Warner Road, Apache Junction, AZ 85120. Official site: [ALA Radiance](https://www.alaschools.org/az/radiance). [Blossom Rock\'s What\'s Nearby page](https://www.blossomrock.com/visit-us/whats-nearby/) lists it about 2 miles from the community.',
+        },
+        {
+          kind: 'p',
+          text: 'Charter schools have their own enrollment and are not assigned by address, so families should check enrollment with the school.',
+        },
         { kind: 'h3', text: 'Charter school planned inside the community' },
         {
           kind: 'p',
@@ -643,6 +652,7 @@ export const blossomRock: CommunityGuide = {
     { label: 'Apache Junction Unified School District', url: 'https://www.ajusd.org/' },
     { label: 'AJUSD school directory', url: 'https://www.ajusd.org/school-directory' },
     { label: 'Blossom Rock schools', url: 'https://www.blossomrock.com/life-at-blossom-rock/schools/' },
+    { label: 'American Leadership Academy, Radiance', url: 'https://www.alaschools.org/az/radiance' },
     { label: 'Great Hearts enrollment', url: 'https://enrollaz.greatheartsamerica.org/blossom_rock' },
     {
       label: 'Great Hearts open enrollment',
