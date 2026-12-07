@@ -12,7 +12,7 @@ import Footer from '../components/Footer.astro';
 import { photos } from '../data/photos';
 import { entityJsonLd } from '../data/schema';
 import { site } from '../data/site';
-import { analyticsEnabled } from '../lib/analytics';
+import { gtagConfigSnippet, leadTrackingScript, measurementId } from '../lib/analytics';
 
 interface Props {
   title: string;
@@ -40,6 +40,9 @@ const headshot = await getImage({ src: photos.dan, width: photos.dan.width, form
 const headshotUrl = new URL(headshot.src, Astro.site).href;
 const schemaJson = JSON.stringify(entityJsonLd(headshotUrl)).replace(/</g, '\\u003c');
 const extraJson = extraSchema ? JSON.stringify(extraSchema).replace(/</g, '\\u003c') : '';
+// Netlify sets CONTEXT to production, deploy-preview, branch-deploy, or dev.
+// Local builds leave it unset. gtag.js is emitted only for production.
+const includeGoogleAnalytics = process.env.CONTEXT === 'production';
 ---
 
 <!doctype html>
@@ -70,8 +73,12 @@ const extraJson = extraSchema ? JSON.stringify(extraSchema).replace(/</g, '\\u00
     <meta name="twitter:image" content={image} />
     <script type="application/ld+json" set:html={schemaJson} />
     {extraJson && <script type="application/ld+json" set:html={extraJson} />}
-    <!-- Analytics: see src/lib/analytics.ts. No provider is loaded while the id is empty. -->
-    {analyticsEnabled() && <meta name="analytics-configured" content="true" />}
+    {
+      includeGoogleAnalytics && (
+        <script async is:inline src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
+      )
+    }
+    {includeGoogleAnalytics && <script is:inline set:html={gtagConfigSnippet()}></script>}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -80,5 +87,6 @@ const extraJson = extraSchema ? JSON.stringify(extraSchema).replace(/</g, '\\u00
       <slot />
     </main>
     <Footer />
+    <script is:inline set:html={leadTrackingScript}></script>
   </body>
 </html>
