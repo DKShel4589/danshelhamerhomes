@@ -1,51 +1,71 @@
-import { cities, filled, site } from './site';
+import { cities, site } from './site';
 
-/** RealEstateAgent + LocalBusiness. Blank fields are omitted, never filled with a stand-in. */
-export function agentJsonLd(imageUrl?: string): Record<string, unknown> {
-  const data: Record<string, unknown> = {
+const personId = `${site.url}/#person`;
+const businessId = `${site.url}/#dan-shelhamer`;
+
+/**
+ * Sitewide entity graph. areaServed stays on the business node,
+ * with the same city list the previous RealEstateAgent node used.
+ */
+export function entityJsonLd(imageUrl: string): Record<string, unknown> {
+  return {
     '@context': 'https://schema.org',
-    '@type': ['RealEstateAgent', 'LocalBusiness'],
-    '@id': `${site.url}/#dan-shelhamer`,
-    name: site.name,
-    url: site.url,
-    description: site.shortBio,
-    slogan: site.tagline,
-    areaServed: cities.map((city) => ({
-      '@type': 'City',
-      name: city.name,
-      containedInPlace: { '@type': 'State', name: 'Arizona' },
-    })),
-    worksFor: {
-      '@type': 'Organization',
-      name: site.brokerage,
-    },
+    '@graph': [
+      {
+        '@type': 'Person',
+        '@id': personId,
+        name: 'Dan Shelhamer',
+        jobTitle: 'REALTOR®',
+        url: `${site.url}/about/`,
+        image: imageUrl,
+        hasCredential: {
+          '@type': 'EducationalOccupationalCredential',
+          credentialCategory: 'Arizona Real Estate Salesperson License',
+          identifier: 'SA708630000',
+          recognizedBy: {
+            '@type': 'GovernmentOrganization',
+            name: 'Arizona Department of Real Estate',
+          },
+        },
+        worksFor: { '@id': businessId },
+        knowsAbout: [
+          'Assumable mortgages',
+          'FHA loan assumption',
+          'VA loan assumption',
+          'New construction homes',
+          'Cash home purchases',
+          'Real estate investing',
+        ],
+        sameAs: [
+          'https://www.linkedin.com/in/dan-shelhamer-33b01b37',
+          'https://www.swifthometeam.com/team/daniel-shelhamer',
+          'https://www.biggerpockets.com/users/dans89',
+        ],
+      },
+      {
+        '@type': ['RealEstateAgent', 'LocalBusiness'],
+        '@id': businessId,
+        name: 'Dan Shelhamer, Swift Home Team at Done Deal Realty',
+        url: `${site.url}/`,
+        telephone: site.phone.trim(),
+        areaServed: cities.map((city) => ({
+          '@type': 'City',
+          name: city.name,
+          containedInPlace: { '@type': 'State', name: 'Arizona' },
+        })),
+        founder: { '@id': personId },
+        parentOrganization: {
+          '@type': 'RealEstateAgent',
+          name: 'Done Deal Realty',
+        },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${site.url}/#website`,
+        url: `${site.url}/`,
+        name: 'Dan Shelhamer',
+        publisher: { '@id': businessId },
+      },
+    ],
   };
-
-  if (filled(site.phone)) data.telephone = site.phone.trim();
-  if (filled(site.email)) data.email = site.email.trim();
-  if (imageUrl) data.image = imageUrl;
-
-  if (filled(site.licenseNumber)) {
-    data.identifier = {
-      '@type': 'PropertyValue',
-      propertyID: 'Arizona real estate license',
-      value: site.licenseNumber.trim(),
-    };
-  }
-
-  const street = filled(site.brokerageStreet) ? site.brokerageStreet.trim() : '';
-  const city = filled(site.brokerageCity) ? site.brokerageCity.trim() : '';
-  const postalCode = filled(site.brokeragePostalCode) ? site.brokeragePostalCode.trim() : '';
-  if (street || city || postalCode) {
-    data.address = {
-      '@type': 'PostalAddress',
-      ...(street ? { streetAddress: street } : {}),
-      ...(city ? { addressLocality: city } : {}),
-      addressRegion: 'AZ',
-      ...(postalCode ? { postalCode } : {}),
-      addressCountry: 'US',
-    };
-  }
-
-  return data;
 }

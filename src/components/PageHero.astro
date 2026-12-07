@@ -2,11 +2,12 @@
 interface Props {
   kicker: string;
   title: string;
+  subhead?: string;
   lede?: string;
   parent?: { href: string; label: string };
 }
 
-const { kicker, title, lede, parent } = Astro.props;
+const { kicker, title, subhead, lede, parent } = Astro.props;
 ---
 
 <section class="page-hero">
@@ -25,6 +26,7 @@ const { kicker, title, lede, parent } = Astro.props;
       <span>{kicker}</span>
     </p>
     <h1>{title}</h1>
+    {subhead && <p class="subhead">{subhead}</p>}
     {lede && <p class="lede">{lede}</p>}
   </div>
 </section>
