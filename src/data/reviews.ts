@@ -9,16 +9,19 @@ export const googleReviews: Review[] = [
   {
     quote: "We worked with Dan from the Klaus team and had a great experience. From our first meeting where he went through the valuation and how he would market our house to the close date, Dan was professional and communicated on a regular basis. Because of his suggestion to list the property as coming soon we were able to receive an above list price offer before we went live! We were thrilled and could not have been happier with the whole process. This is the 5th home we have sold and would highly recommend Dan and the Klaus team.",
     name: "Jerry Samson",
+    stars: 5,
     placeholder: false,
   },
   {
     quote: "Curt and I had a great experience working with Dan and the Klaus team purchasing a condo. He guided us through every step and was able to answer all of our questions. He saved us money with his knowledge and negotiations to get us the best outcome. We would definitely recommend the Klaus Team for anyone needing a great realty team!!",
     name: "Carol W.",
+    stars: 5,
     placeholder: false,
   },
   {
     quote: "I had a very hard time going through my mother passing away, and Dan made things so much easier. He dealt with my ups and downs. He did everything he could to help me through the process. I live in North Carolina and my mother's home was in Mesa. He always stayed in contact with me. He was there to answer any question I had. He never stopped and he never gave up on me or the house. I could not ask for a better Realtor. I could not be more thankful to have had him in my corner.",
     name: "Linda Carter",
+    stars: 5,
     placeholder: false,
   },
   {
