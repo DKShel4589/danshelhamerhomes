@@ -1,10 +1,16 @@
 ---
+import { getCollection } from 'astro:content';
+import { communityGuides } from '../data/communities';
 import { nav } from '../data/site';
 
 const current = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 
 function active(href: string) {
   return current === href || (href !== '/' && current.startsWith(href));
+}
+
+function currentPage(href: string) {
+  return current === href;
 }
 
 const buyIndex = nav.findIndex((item) => item.href === '/buy/');
@@ -14,6 +20,22 @@ const primaryNav = [
   { href: '/new-construction/', label: 'New Construction' },
   ...nav.slice(buyIndex + 1),
   { href: '/reviews/', label: 'Reviews' },
+];
+
+const publishedCities = (await getCollection('communities'))
+  .filter((entry) => !entry.data.placeholder)
+  .sort((a, b) => a.data.order - b.data.order);
+
+/** Guides in published order, then city hubs that are no longer placeholders. */
+const communityMenu = [
+  ...communityGuides.map((guide) => ({
+    href: `/communities/${guide.slug}/`,
+    label: guide.name,
+  })),
+  ...publishedCities.map((entry) => ({
+    href: `/communities/${entry.id}/`,
+    label: entry.data.title,
+  })),
 ];
 ---
 
@@ -29,11 +51,43 @@ const primaryNav = [
     </button>
     <nav id="site-nav" class="site-nav" aria-label="Primary">
       {
-        primaryNav.map((item) => (
-          <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>
-            {item.label}
-          </a>
-        ))
+        primaryNav.map((item) =>
+          item.href === '/communities/' ? (
+            <div class="nav-dropdown" data-nav-dropdown>
+              <div class="nav-dropdown-bar">
+                <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
+                <button
+                  class="nav-caret-btn"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="communities-menu"
+                  data-nav-toggle
+                >
+                  <span class="sr-only" data-nav-toggle-label>Show community pages</span>
+                  <span class="nav-caret" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div id="communities-menu" class="nav-menu" data-nav-menu>
+                <a href="/communities/" aria-current={currentPage('/communities/') ? 'page' : undefined}>All Communities</a>
+                {
+                  communityMenu.map((link) => (
+                    <a href={link.href} aria-current={currentPage(link.href) ? 'page' : undefined}>
+                      {link.label}
+                    </a>
+                  ))
+                }
+                <div class="nav-menu-rule" role="separator"></div>
+                <a href="/east-valley/" aria-current={active('/east-valley/') ? 'page' : undefined}>East Valley Local</a>
+              </div>
+            </div>
+          ) : (
+            <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>
+              {item.label}
+            </a>
+          ),
+        )
       }
       <a class="btn btn-primary" href="/contact/" aria-current={active('/contact/') ? 'page' : undefined}>Let's Talk</a>
     </nav>
@@ -44,11 +98,43 @@ const primaryNav = [
   const toggle = document.querySelector('.nav-toggle');
   const navEl = document.querySelector('#site-nav');
   const label = toggle?.querySelector('[data-menu-label]');
+  const dropdown = document.querySelector('[data-nav-dropdown]');
+  const menuButton = dropdown?.querySelector('[data-nav-toggle]');
+  const menuLabel = dropdown?.querySelector('[data-nav-toggle-label]');
+  const menu = dropdown?.querySelector('[data-nav-menu]');
+  const desktopQuery = window.matchMedia('(min-width: 1240px)');
 
   function setOpen(open: boolean) {
     document.body.classList.toggle('nav-open', open);
     toggle?.setAttribute('aria-expanded', String(open));
     if (label) label.textContent = open ? 'Close menu' : 'Menu';
+    if (!open) closeDropdown();
+  }
+
+  let hoverOpen = false;
+  let pinned = false;
+  let suppressHover = false;
+
+  function dropdownOpen() {
+    return menuButton?.getAttribute('aria-expanded') === 'true';
+  }
+
+  function syncDropdown() {
+    const open = pinned || (hoverOpen && !suppressHover);
+    dropdown?.classList.toggle('is-open', open);
+    menuButton?.setAttribute('aria-expanded', String(open));
+    if (menuLabel) menuLabel.textContent = open ? 'Hide community pages' : 'Show community pages';
+  }
+
+  function closeDropdown() {
+    hoverOpen = false;
+    pinned = false;
+    suppressHover = false;
+    syncDropdown();
+  }
+
+  function desktop() {
+    return desktopQuery.matches;
   }
 
   toggle?.addEventListener('click', () => {
@@ -59,7 +145,58 @@ const primaryNav = [
     link.addEventListener('click', () => setOpen(false));
   });
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setOpen(false);
+  menuButton?.addEventListener('click', (event) => {
+    event.stopPropagation();
+    if (dropdownOpen()) {
+      pinned = false;
+      hoverOpen = false;
+      suppressHover = true;
+    } else {
+      pinned = true;
+      suppressHover = false;
+    }
+    syncDropdown();
   });
+
+  menuButton?.addEventListener('keydown', (event) => {
+    if (event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    pinned = true;
+    suppressHover = false;
+    syncDropdown();
+    menu?.querySelector('a')?.focus();
+  });
+
+  dropdown?.addEventListener('pointerenter', (event) => {
+    if (!desktop() || suppressHover) return;
+    if (event.pointerType === 'touch') return;
+    hoverOpen = true;
+    syncDropdown();
+  });
+
+  dropdown?.addEventListener('pointerleave', () => {
+    hoverOpen = false;
+    suppressHover = false;
+    if (!desktop()) return;
+    const active = document.activeElement;
+    if (pinned && active && dropdown.contains(active)) return;
+    if (!pinned) syncDropdown();
+  });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Node) || !dropdown?.contains(target)) closeDropdown();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (dropdownOpen()) {
+      closeDropdown();
+      menuButton?.focus();
+      return;
+    }
+    setOpen(false);
+  });
+
+  desktopQuery.addEventListener('change', () => closeDropdown());
 </script>
