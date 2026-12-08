@@ -38,6 +38,12 @@ export type City = {
   region: string;
 };
 
+/**
+ * Visible on community CTAs. Change this one string if the legal brokerage name changes.
+ */
+export const brokerageLine =
+  'Dan Shelhamer, REALTOR®, Swift Home Team at Done Deal Realty. Arizona license SA708630000.';
+
 export const site = {
   name: 'Dan Shelhamer',
   descriptor: 'Arizona Real Estate',

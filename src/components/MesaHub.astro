@@ -1,0 +1,81 @@
+---
+import PageHero from './PageHero.astro';
+import { guidesForCity } from '../data/communities';
+import { brokerageLine } from '../data/site';
+
+const guides = guidesForCity('mesa');
+---
+
+<PageHero
+  kicker="Mesa"
+  title="Mesa communities"
+  lede="Eastmark, Las Sendas, and Cadence at Gateway are the Mesa communities with guides here."
+  crumbs={[
+    { href: '/', label: 'Home' },
+    { href: '/communities/', label: 'Communities' },
+    { label: 'Mesa' },
+  ]}
+  longTitle={true}
+/>
+
+<section class="section">
+  <div class="wrap guide-copy">
+    <h2>How the three differ</h2>
+    <p>
+      These figures come from each community's own published schedules or website, not from a combined market pull.
+    </p>
+    <div class="table-scroll">
+      <table>
+        <caption>Official figures already used on the community guides</caption>
+        <thead>
+          <tr>
+            <th scope="col">Community</th>
+            <th scope="col">HOA</th>
+            <th scope="col">New homes</th>
+            <th scope="col">Amenities</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><a href="/communities/eastmark/">Eastmark</a></th>
+            <td>$128 per month in 2026, $132 in 2027, from the published fee schedules</td>
+            <td>Sold out, per Eastmark's site</td>
+            <td>The Eastmark Great Park is a City of Mesa park</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/communities/las-sendas/">Las Sendas</a></th>
+            <td>$534.99 per quarter in 2026, $554.17 in 2027</td>
+            <td>No production new homes advertised by the HOA</td>
+            <td>The golf club offers public tee times. Usery Mountain Regional Park is a county park</td>
+          </tr>
+          <tr>
+            <th scope="row"><a href="/communities/cadence-at-gateway/">Cadence at Gateway</a></th>
+            <td>$237 per month, per the HOA</td>
+            <td>The developer says each neighborhood sold out</td>
+            <td>The Square, parks, and courts are resident-only</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Sources: <a href="https://residents.eastmark.com/wp-content/uploads/2025/12/2026-Assessment-and-Fee-Schedule.pdf">Eastmark 2026 fee schedule</a>,
+      <a href="https://residents.eastmark.com/wp-content/uploads/2026/11/2027-Assessment-and-Fee-Schedule.pdf">Eastmark 2027 fee schedule</a>,
+      <a href="https://www.eastmark.com/">Eastmark</a>,
+      <a href="https://www.mylassendas.org/assessments-payments/">Las Sendas assessments</a>,
+      <a href="https://www.cadenceazlife.com/assessment/">Cadence assessments</a>,
+      and <a href="https://harvardinvestments.com/assets/cadence-at-gateway/">Harvard Investments</a>.
+    </p>
+    <div class="city-grid">
+      {
+        guides.map((guide) => (
+          <a class="city-card" href={`/communities/${guide.slug}/`}>
+            <span>Mesa</span>
+            <strong>{guide.name}</strong>
+            <p>{guide.cardText}</p>
+          </a>
+        ))
+      }
+    </div>
+    <p class="brokerage-line">{brokerageLine}</p>
+  </div>
+</section>

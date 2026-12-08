@@ -2,6 +2,7 @@
 import ConsentField from './ConsentField.astro';
 import NetlifyForm from './NetlifyForm.astro';
 import WeekendOptIn from './WeekendOptIn.astro';
+import { brokerageLine } from '../data/site';
 
 interface Props {
   mode?: 'ask-dan' | 'tour';
@@ -21,6 +22,7 @@ const topic = isTour ? `A community tour of ${communityName}` : `A question abou
 <div class="form-card" id={id}>
   <p class="eyebrow">{isTour ? 'Tour' : 'Question'}</p>
   <h2 id={headingId}>Talk with Dan about {communityName}</h2>
+  <p class="brokerage-line">{brokerageLine}</p>
   <p class="form-intro">
     {
       isTour
