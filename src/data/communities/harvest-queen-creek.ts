@@ -78,6 +78,10 @@ export const harvestQueenCreek: CommunityGuide = {
         },
         {
           kind: 'p',
+          text: 'For a dated, sourced list of what builders are offering, see [Phoenix builder incentives](/new-construction/phoenix-builder-incentives/).',
+        },
+        {
+          kind: 'p',
           text: "As of December 7, 2026, no other official builder sales page advertising an active Harvest collection was found. David Weekley Homes' official Queen Creek page listed only Suelo at Legado West and Tierra at Legado West, not Harvest. Lennar's official Queen Creek page listed Madera, not Harvest.",
         },
         {

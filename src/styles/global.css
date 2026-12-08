@@ -1928,6 +1928,12 @@ input[type='radio'] {
   border-bottom-color: var(--bronze);
 }
 
+.buyer-opportunity p a {
+  color: var(--ivory);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .buyer-opportunity__items {
   margin: 0 0 0.9rem;
   padding-left: 1.1rem;

@@ -1,0 +1,222 @@
+---
+import IncentiveOffers from '../../components/incentives/IncentiveOffers.astro';
+import PageHero from '../../components/PageHero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import incentiveFile from '../../data/incentives/builder-incentives.json';
+import incentiveSchema from '../../data/schema/phoenix-builder-incentives.json';
+import {
+  formatLongDate,
+  glanceEndLabel,
+  incentiveToday,
+  partitionOffers,
+  type IncentiveFile,
+} from '../../data/incentives/offers';
+import { brokerageLine } from '../../data/site';
+
+type FaqEntry = {
+  name: string;
+  acceptedAnswer: { text: string };
+};
+
+const data = incentiveFile as IncentiveFile;
+const today = incentiveToday(process.env.INCENTIVES_TODAY);
+const { current, expired } = partitionOffers(data.items, today);
+const checked = formatLongDate(data.as_of);
+const h1 = `Phoenix Builder Incentives, ${data.month_label}: Rates, Buydowns and Deadlines`;
+const pageSchema = structuredClone(incentiveSchema) as {
+  '@context': string;
+  '@graph': Record<string, unknown>[];
+};
+const article = pageSchema['@graph'].find((node) => node['@type'] === 'Article');
+if (article) {
+  article.headline = h1;
+  article.datePublished = data.as_of;
+  article.dateModified = data.as_of;
+}
+const faqNode = pageSchema['@graph'].find((node) => node['@type'] === 'FAQPage') as { mainEntity: FaqEntry[] };
+const faqs = faqNode.mainEntity;
+---
+
+<BaseLayout
+  title={`Phoenix Builder Incentives: ${data.month_label} | Dan Shelhamer`}
+  description="A dated, sourced list of Phoenix new home builder incentives checked December 8, 2026, with rates, APRs, lenders and deadlines, plus how to compare them."
+  ogType="article"
+  extraSchema={pageSchema}
+>
+  <PageHero
+    kicker="Builder incentives"
+    title={h1}
+    lede={`Last checked: ${checked} (Arizona time). Next scheduled check: December 22, 2026.`}
+    crumbs={[
+      { href: '/', label: 'Home' },
+      { href: '/new-construction/', label: 'New construction' },
+      { label: 'Phoenix builder incentives' },
+    ]}
+  />
+  <section class="section">
+    <article class="wrap prose guide">
+      <p>Builders advertise a lot of rates, credits and extras at the end of the year. This page collects the ones I could confirm on each builder's official website on December 8, 2026, in plain words, with the lender, the APR the builder shows, the deadline and a link to the source. It is a reference, not an offer from me. Builders can change or end an offer without notice, so confirm everything with the builder before you rely on it.</p>
+
+      <h2>What this page is</h2>
+      <ul>
+        <li>A dated list of builder-paid rate offers, buydowns and cash or option incentives in the Phoenix metro.</li>
+        <li>Only offers I could confirm on the builder's own page. If an offer is missing, it may be because the builder's page did not state clear terms. Ask me and I will check.</li>
+        <li>Not a ranking. I am not saying any offer is the best one. The right choice depends on your loan, how long you will keep it and what the home costs.</li>
+        <li>No rate or approval is guaranteed. Rates shown are the builder's advertised examples, and your own rate depends on your credit, down payment, loan type and lender.</li>
+      </ul>
+
+      <h2>At a glance</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Builder</th>
+              <th scope="col">Offer type</th>
+              <th scope="col">Last day to act (as stated)</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              current.map((offer) => (
+                <tr>
+                  <th scope="row">{offer.builder}</th>
+                  <td>{offer.rate_type}</td>
+                  <td>{glanceEndLabel(offer)}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <p>Dates are the last day the builder's own text allows for the stated step (usually signing a contract, sometimes closing). Always read the full deadline in each offer below.</p>
+
+      <h2>The offers, builder by builder</h2>
+      <p>Temporary buydowns are marked TEMPORARY. In a temporary buydown the payment is lower for one to three years and then rises to the full note rate.</p>
+      <IncentiveOffers offers={current} asOf={data.as_of} />
+
+      <h2>How to compare these offers</h2>
+      <h3>A buyer's agent and the builder</h3>
+      <p>The sales team at a builder works for the builder. I work for you. In practice that means I read the purchase contract before you sign, ask the builder to put every incentive in writing, compare the price and terms with comparable resale homes, and check what happens if the completion date slips. Some builders require your agent to be registered at your first visit. Tri Pointe's site, for example, says an agent must register the client in person on the client's first visit to each community to be eligible for a commission or referral fee, if available. So bring me before you tour, not after.</p>
+      <p>In most offers on this page the advertised rate requires the builder's affiliated lender. That is allowed, and it can be a good deal, but you are free to get a Loan Estimate from an outside lender and compare the two side by side.</p>
+
+      <h3>A buydown or a price cut</h3>
+      <p>A temporary buydown helps a lot at the start and then goes away. A price cut helps less each month but lasts as long as the loan. Here is simple arithmetic using Fulton Homes' published example, a $500,000 price on an FHA loan with 3.5% down. Fulton shows principal and interest of $2,120.46 in year 1, $2,368.48 in year 2 and $2,632.49 from year 3 on. Compared with the full payment, the buydown lowers the payment by about $6,144 in year 1 and about $3,168 in year 2, about $9,312 in total.</p>
+      <p>Now suppose the builder gave you a price reduction of that same $9,312 instead. On the same loan at the 4.99% note rate, the lower price would reduce the loan by about $9,144 and the payment by about $49 a month, for as long as you keep the loan. Over 30 years that adds up to roughly $17,650. Neither is better in every case. The buydown gives more help in the first two years. The price cut gives less each month but keeps giving. The answer depends on how long you will keep the loan, whether you can afford the full payment from year 3 on without counting on a refinance, and what else the builder will negotiate. This is my arithmetic for illustration, not a quote, and it leaves out taxes, insurance, mortgage insurance and the time value of money.</p>
+
+      <h3>Reading APR</h3>
+      <p>The interest rate is the cost of borrowing the money. The APR also includes points, fees and other loan costs, so it is usually higher (see the CFPB explanation linked below). When the APR is far above the rate, find out why. Three examples from this page: Richmond American's 3-2-1 buydown starts at 2.999% but shows a 6.749% APR, because the loan reaches 5.999% in year 4. Ashton Woods shows 3.25% with a 7.750% APR at Wales Ranch, on an adjustable rate. Starlight Homes shows 3.99% with a 4.22% APR on a fixed loan. A small gap and a large gap tell different stories, and neither is a payment. The Loan Estimate shows the real numbers for your loan.</p>
+
+      <h3>Questions to ask in writing</h3>
+      <ol>
+        <li>Which lender is required, and is the rate still available if I use another lender?</li>
+        <li>Is the rate fixed, adjustable or a temporary buydown? What is the payment in each year?</li>
+        <li>What is the APR, and what points or fees are inside it?</li>
+        <li>Is the incentive tied to a specific home, or to any home in the community?</li>
+        <li>Do the incentives combine, or do I pick one?</li>
+        <li>What are the contract and closing deadlines, and what happens to the incentive if closing slips?</li>
+        <li>If I ask for a price reduction instead of the incentive, what is the answer?</li>
+      </ol>
+
+      {
+        expired.length > 0 && (
+          <>
+            <h2>Expired offers</h2>
+            <p>Offers that have passed their stated end date move here automatically and stay for 30 days, then are removed. An expired offer is shown for reference only. Do not rely on it.</p>
+            <IncentiveOffers offers={expired} asOf={data.as_of} expired />
+          </>
+        )
+      }
+
+      <h2>How this page is kept current</h2>
+      <p>I recheck builders' official pages every two weeks and update the date on each offer. Offers move to Expired after their stated end date. If you spot an offer that is missing or out of date, send me a note and I will check it.</p>
+
+      <h2>Frequently asked questions</h2>
+      {
+        faqs.map((faq) => (
+          <>
+            <h3 set:html={faq.name} />
+            <p set:html={faq.acceptedAnswer.text} />
+          </>
+        ))
+      }
+
+      <h2>Sources</h2>
+      <p>Each offer above links to the builder's official page. Education sources:</p>
+      <ul class="sources">
+        <li>CFPB, What is the difference between a mortgage interest rate and an APR: <a href="https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/" rel="noopener noreferrer">https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/</a></li>
+        <li>CFPB, Compare and negotiate your loan offers: <a href="https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/" rel="noopener noreferrer">https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/</a></li>
+        <li>VA, Temporary buydowns: <a href="https://benefits.va.gov/homeloans/temporary-buydown.asp" rel="noopener noreferrer">https://benefits.va.gov/homeloans/temporary-buydown.asp</a></li>
+      </ul>
+      <p>Builder pages checked December 8, 2026.</p>
+      <p>{brokerageLine}</p>
+      <p>Builder information is as published by each builder and may change without notice. This page is not an offer to sell, a rate quote or a commitment to lend. Equal Housing Opportunity.</p>
+      <p><a href="/contact/">Bring me the builder and the community and I will read the contract with you</a></p>
+      <p><a href="/buy/">Buying a home</a></p>
+      <h2>Related pages</h2>
+      <ul>
+        <li><a href="/new-construction/">New construction</a></li>
+        <li><a href="/assumable-mortgages/">Assumable mortgages</a></li>
+        <li><a href="/assumable-mortgages/find-assumable-homes-east-valley/">Find assumable homes in the East Valley</a></li>
+        <li><a href="/communities/blossom-rock/">Blossom Rock</a></li>
+        <li><a href="/communities/mesa/">Mesa</a></li>
+        <li><a href="/communities/harvest-queen-creek/">Harvest in Queen Creek</a></li>
+      </ul>
+    </article>
+  </section>
+</BaseLayout>
+
+<style>
+  .guide {
+    max-width: 50rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 1rem 0 1.35rem;
+    border: 1px solid var(--line);
+    background: var(--white);
+  }
+
+  .table-wrap table {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .table-wrap th,
+  .table-wrap td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.7rem 0.8rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .table-wrap thead th {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: var(--ivory-deep);
+    color: var(--obsidian);
+  }
+
+  .table-wrap tbody th {
+    font-weight: 600;
+    color: var(--obsidian);
+    background: transparent;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.92rem;
+  }
+
+  .table-wrap td {
+    color: var(--muted);
+  }
+
+  .sources a {
+    overflow-wrap: anywhere;
+  }
+</style>

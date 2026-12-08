@@ -1,4 +1,5 @@
 ---
+import Inline from '../Inline.astro';
 import type { BuyerOpportunity } from '../../data/buyer-opportunities';
 import { buyerOpportunities } from '../../data/buyer-opportunities';
 
@@ -42,7 +43,7 @@ function formatVerifiedDate(iso: string): string {
           <article class="buyer-opportunity" data-reveal>
             <h3>{item.title}</h3>
             <p class="buyer-opportunity__summary">{item.summary}</p>
-            <p>{item.body}</p>
+            <p><Inline text={item.body} /></p>
             {item.items.length > 0 && (
               <ul class="buyer-opportunity__items">
                 {item.items.map((deal) => (

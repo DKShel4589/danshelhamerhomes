@@ -1,0 +1,97 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://danshelhamerhomes.com/new-construction/phoenix-builder-incentives/#article",
+      "headline": "Phoenix Builder Incentives, December 2026: Rates, Buydowns and Deadlines",
+      "description": "A dated, sourced list of Phoenix new home builder incentives checked December 8, 2026, with rates, APRs, lenders and deadlines, plus how to compare them.",
+      "mainEntityOfPage": "https://danshelhamerhomes.com/new-construction/phoenix-builder-incentives/",
+      "url": "https://danshelhamerhomes.com/new-construction/phoenix-builder-incentives/",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "en-US",
+      "author": {
+        "@id": "https://danshelhamerhomes.com/#person"
+      },
+      "publisher": {
+        "@id": "https://danshelhamerhomes.com/#dan-shelhamer"
+      },
+      "about": [
+        "New construction homes",
+        "Builder incentives",
+        "Mortgage rate buydowns",
+        "Phoenix, Arizona real estate"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://danshelhamerhomes.com/new-construction/phoenix-builder-incentives/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://danshelhamerhomes.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "New construction",
+          "item": "https://danshelhamerhomes.com/new-construction/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Phoenix builder incentives"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://danshelhamerhomes.com/new-construction/phoenix-builder-incentives/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between a temporary buydown and a permanent rate offer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A temporary buydown lowers your payment for the first one to three years, then the payment rises to the full note rate. A permanent offer, such as a fixed rate bought down with points, keeps the lower rate for the life of the loan. Both are usually paid for by the builder, but only one lasts."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a builder's advertised rate always better than getting my own loan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Compare the builder lender's Loan Estimate with one from an outside lender, using the same loan type, loan amount and down payment. Look at the interest rate, the APR, the cash needed at closing and the monthly payment in the years after any buydown ends."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the APR higher than the rate in some of these offers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The APR includes the interest rate plus points, fees and other loan costs, and for a temporary buydown or an adjustable loan it reflects the rate the loan reaches later. A large gap between the rate and the APR is a signal to read the fine print and ask for a Loan Estimate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need an agent to buy from a builder?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, but the builder's sales team works for the builder. A buyer's agent works for you and can read the contract, compare the incentive with a price reduction and compare the home with resale options. Some builders require the agent to be registered on your first visit, so bring your agent before you tour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How current is this page?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each offer shows the date it was last checked on the builder's official page. I recheck every two weeks, and an offer moves to the Expired section after its stated end date. Builders can change terms without notice, so confirm with the builder before you rely on any offer."
+          }
+        }
+      ]
+    }
+  ]
+}
