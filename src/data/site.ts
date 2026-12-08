@@ -42,7 +42,7 @@ export type City = {
  * Visible on community CTAs. Change this one string if the legal brokerage name changes.
  */
 export const brokerageLine =
-  'Dan Shelhamer, REALTOR®, Swift Home Team at Done Deal Realty. Arizona license SA708630000.';
+  'Dan Shelhamer, REALTOR®, Done Deal. Arizona license SA708630000.';
 
 export const site = {
   name: 'Dan Shelhamer',
@@ -51,7 +51,7 @@ export const site = {
   supporting: 'Local Expertise. Strategic Thinking. Real Results.',
   positioning: "A Realtor's Expertise. An Investor's Perspective.",
   promise: 'Helping people make smarter real estate decisions.',
-  brokerage: 'Done Deal Realty',
+  brokerage: 'Done Deal',
   url: 'https://danshelhamerhomes.com',
   state: 'Arizona',
 
@@ -59,7 +59,7 @@ export const site = {
   email: 'Dan@swifthometeam.com',
   // TODO: license number — your Arizona real estate license number.
   licenseNumber: '',
-  // TODO: brokerage street — Done Deal Realty street address.
+  // TODO: brokerage street — Done Deal street address.
   brokerageStreet: '',
   // TODO: brokerage city — office city. Do not guess.
   brokerageCity: '',

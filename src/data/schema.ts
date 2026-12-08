@@ -30,7 +30,7 @@ export function entityJsonLd(imageUrl: string): Record<string, unknown> {
         worksFor: { '@id': businessId },
         memberOf: {
           '@type': 'Organization',
-          name: 'Done Deal Realty',
+          name: 'Done Deal',
         },
         knowsAbout: [
           'Assumable mortgages',
@@ -42,7 +42,6 @@ export function entityJsonLd(imageUrl: string): Record<string, unknown> {
         ],
         sameAs: [
           'https://www.linkedin.com/in/dan-shelhamer-33b01b37',
-          'https://www.swifthometeam.com/team/daniel-shelhamer',
           'https://www.biggerpockets.com/users/dans89',
         ],
       },
@@ -60,7 +59,7 @@ export function entityJsonLd(imageUrl: string): Record<string, unknown> {
         founder: { '@id': personId },
         parentOrganization: {
           '@type': 'RealEstateAgent',
-          name: 'Done Deal Realty',
+          name: 'Done Deal',
         },
       },
       {

@@ -8,7 +8,7 @@ Do not invent reviews, statistics, credentials, listings, biography facts, rates
 
 - Phone: `(480) 973-5855`, links use `tel:+14809735855`
 - Email: `Dan@swifthometeam.com`
-- Employing broker shown in the footer: Done Deal Realty
+- Employing broker shown in the footer: Done Deal
 - No team name is shown. The email domain is the address only.
 
 ## Still needed from Dan
@@ -18,7 +18,7 @@ Do not invent reviews, statistics, credentials, listings, biography facts, rates
 - More photographs of Dan, if he wants them besides the approved portrait in `src/assets/photos/dan-shelhamer.png`. That portrait is on the homepage introduction, About, and Contact, and it is the default share image.
 - Longer biography in his own words (`longBio`). The public About page currently uses only the introduction from the website brief. It does not state years licensed, sales counts, or awards.
 - Arizona real estate license number (`licenseNumber`). It is omitted until then. Do not print “to be added.”
-- Done Deal Realty office street, city, and ZIP (`brokerageStreet`, `brokerageCity`, `brokeragePostalCode`). Omitted until then.
+- Done Deal office street, city, and ZIP (`brokerageStreet`, `brokerageCity`, `brokeragePostalCode`). Omitted until then.
 - Brokerage-approved principal-buyer disclosure (`principalBuyerDisclosure`). The cash-offer page states in plain language that a direct purchase is as principal buyer, not as the seller’s agent. Replace that sentence with the brokerage’s required wording before treating the page as the legal notice.
 - Brokerage review of the privacy policy and terms.
 - Consultation scheduling URL (`bookingUrl`). Until then, schedule buttons go to the contact page.
