@@ -5,7 +5,10 @@ import Headshot from '../../components/Headshot.astro';
 import PageHero from '../../components/PageHero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import finderSchema from '../../data/schema/find-assumable-homes-east-valley.json';
-import { brokerageLine, site } from '../../data/site';
+import { site } from '../../data/site';
+
+const brokerageLine =
+  'Dan Shelhamer, REALTOR®, Done Deal Realty. Arizona license SA708630000.';
 
 type FaqEntry = {
   name: string;
