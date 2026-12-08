@@ -1,7 +1,8 @@
 import type { Config } from '@netlify/functions';
 
 /**
- * Asks Netlify to rebuild the site once a day so expired event cards drop off.
+ * Asks Netlify to rebuild the site twice a week (Monday and Thursday, 6:00 a.m. Arizona)
+ * so expired event cards and incentive rows drop off.
  * Set NETLIFY_BUILD_HOOK_URL to a build hook. The URL is never written to logs.
  * 13:00 UTC is 6:00 a.m. in Arizona, which does not observe daylight saving time.
  */
@@ -23,5 +24,5 @@ export default async () => {
 };
 
 export const config: Config = {
-  schedule: '0 13 * * *',
+  schedule: '0 13 * * 1,4',
 };
