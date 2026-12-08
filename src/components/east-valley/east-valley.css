@@ -1,0 +1,266 @@
+.ev-hero.page-hero h1 {
+  max-width: 18em;
+  font-size: clamp(2.35rem, 4.8vw, 4.15rem);
+}
+
+.ev-article {
+  padding: clamp(1.6rem, 4vw, 2.8rem) 0 clamp(2rem, 5vw, 3.5rem);
+}
+
+.ev-prose :is(p, ul, ol, blockquote, h2, h3, table) {
+  max-width: 42rem;
+}
+
+.ev-prose :is(h2) {
+  margin: 2.2rem 0 0.7rem;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.ev-prose :is(h3) {
+  margin: 1.5rem 0 0.4rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+}
+
+.ev-prose :is(p, li) {
+  color: var(--muted);
+}
+
+.ev-prose :is(p) {
+  margin: 0.85rem 0 0;
+}
+
+.ev-prose :is(ul, ol) {
+  margin: 0.75rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.ev-prose :is(li + li) {
+  margin-top: 0.4rem;
+}
+
+.ev-prose :is(a) {
+  text-underline-offset: 0.15em;
+}
+
+.ev-prose :is(strong) {
+  color: var(--obsidian);
+  font-weight: 600;
+}
+
+.ev-prose :is(blockquote) {
+  margin: 1.2rem 0;
+  padding: 0.95rem 1rem;
+  background: var(--white);
+  border-left: 2px solid var(--bronze);
+}
+
+.ev-prose :is(blockquote p) {
+  color: var(--ink);
+}
+
+.ev-prose :is(table) {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+.ev-prose :is(th, td) {
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.ev-prose :is(th) {
+  font-weight: 600;
+  color: var(--obsidian);
+}
+
+.ev-prose :is(em) {
+  color: var(--olive);
+  font-style: normal;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.ev-card-grid {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  max-width: none;
+  margin: 1rem 0 0.4rem;
+}
+
+.ev-hub-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  min-height: 100%;
+  padding: 1.1rem 1.1rem 1.2rem;
+  text-decoration: none;
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: var(--obsidian);
+}
+
+.ev-hub-card strong {
+  font-family: var(--serif);
+  font-size: clamp(1.55rem, 2vw, 1.9rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.ev-hub-card p {
+  margin: 0;
+  max-width: none;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.ev-hub-card .ev-source-checked {
+  margin-top: auto;
+  padding-top: 0.7rem;
+}
+
+.ev-source-kicker,
+.ev-source-checked {
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.ev-source-checked {
+  margin: 0;
+  letter-spacing: 0.08em;
+}
+
+.ev-source-stack {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 42rem;
+  margin-top: 0.9rem;
+}
+
+.ev-source-card {
+  padding: 0.9rem 1rem 1rem;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--bronze);
+}
+
+.ev-source-card p {
+  margin: 0.35rem 0 0;
+  max-width: none;
+}
+
+.ev-source-doc {
+  color: var(--obsidian);
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.ev-source-doc a {
+  color: inherit;
+}
+
+.ev-source-pub {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.ev-callout {
+  max-width: 42rem;
+  margin: 1.3rem 0;
+  padding: 1rem 1.05rem 1.1rem;
+  background: var(--ivory-deep);
+  border-left: 2px solid var(--olive);
+}
+
+.ev-callout :is(h2, h3) {
+  margin: 0;
+  max-width: none;
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+}
+
+.ev-callout-body :is(p, ul, ol) {
+  max-width: none;
+}
+
+.ev-callout-body :is(p) {
+  margin-top: 0.7rem;
+}
+
+.ev-hero-photo {
+  max-width: 42rem;
+  margin: 0 0 1.4rem;
+}
+
+.ev-hero-photo img {
+  width: 100%;
+  height: auto;
+}
+
+.ev-hero-photo figcaption,
+.ev-from-dan p {
+  color: var(--muted);
+}
+
+.ev-hero-photo figcaption {
+  margin: 0.45rem 0 0;
+  font-size: 0.82rem;
+}
+
+.ev-from-dan {
+  max-width: 42rem;
+  margin: 0 0 1.5rem;
+  padding-top: 0.2rem;
+}
+
+.ev-from-dan audio {
+  display: block;
+  width: min(100%, 28rem);
+  margin: 0.4rem 0 0.8rem;
+}
+
+.ev-from-dan h3 {
+  margin: 0.2rem 0 0.3rem;
+  font-size: 1.35rem;
+}
+
+.ev-sources {
+  padding: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.ev-sources h2 {
+  max-width: 42rem;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+}
+
+.ev-cta {
+  padding: 0 0 clamp(3rem, 6vw, 5rem);
+}
+
+.ev-cta .wrap {
+  max-width: calc(42rem + 2rem);
+}
+
+@media (min-width: 720px) {
+  .ev-card-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1100px) {
+  .ev-card-grid {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}

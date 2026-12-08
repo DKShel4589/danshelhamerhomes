@@ -1,0 +1,30 @@
+---
+interface Photo {
+  src: string;
+  alt: string;
+  credit: string;
+}
+
+interface Props {
+  photo?: string | Photo;
+}
+
+const { photo } = Astro.props;
+
+function ready(value: Props['photo']): Photo | null {
+  if (!value || typeof value === 'string') return null;
+  if (!value.src.trim() || !value.credit.trim()) return null;
+  return value;
+}
+
+const image = ready(photo);
+---
+
+{
+  image && (
+    <figure class="ev-hero-photo">
+      <img src={image.src} alt={image.alt} />
+      <figcaption>{image.credit}</figcaption>
+    </figure>
+  )
+}

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'astro/config';
+import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 
 function draftBlogSlugs() {
@@ -45,6 +46,7 @@ export default defineConfig({
     '/blog/draft-questions-before-you-buy': '/market-insights/',
   },
   integrations: [
+    mdx(),
     sitemap({
       filter: (page) => {
         if (page.includes('/thank-you') || page.includes('/style-guide')) return false;

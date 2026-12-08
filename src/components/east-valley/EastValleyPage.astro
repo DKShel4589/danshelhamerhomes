@@ -1,0 +1,101 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../data/site';
+import Breadcrumbs from './Breadcrumbs.astro';
+import FromDan from './FromDan.astro';
+import HeroPhoto from './HeroPhoto.astro';
+import NewsletterSignup from './NewsletterSignup.astro';
+import SourceList from './SourceList.astro';
+import './east-valley.css';
+
+interface Props {
+  entry: CollectionEntry<'eastValley'>;
+}
+
+const { entry } = Astro.props;
+const data = entry.data;
+const pagePath = data.url.endsWith('/') ? data.url : `${data.url}/`;
+const pageUrl = new URL(pagePath, site.url).href;
+const published = /^\d{4}-\d{2}-\d{2}$/.test(data.datePublished) ? data.datePublished : data.lastChecked;
+
+const crumbs = [{ href: '/', label: 'Home' }, ...data.breadcrumbs];
+
+const headings = [...(entry.body ?? '').matchAll(/^##\s+(.+)$/gm)]
+  .map((match) => match[1].trim())
+  .filter((heading) => !/^what this means for buyers/i.test(heading));
+
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'Article',
+    headline: data.title,
+    description: data.metaDescription,
+    datePublished: published,
+    dateModified: data.lastChecked,
+    author: {
+      '@type': 'Person',
+      name: data.author,
+      url: `${site.url}/about/`,
+    },
+    mainEntityOfPage: pageUrl,
+    url: pageUrl,
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.label,
+      item: new URL(crumb.href ?? pagePath, site.url).href,
+    })),
+  },
+];
+
+if (data.schemaType !== 'Article') {
+  graph.push({
+    '@type': data.schemaType,
+    name: data.title,
+    description: data.metaDescription,
+    url: pageUrl,
+  });
+}
+
+if (data.schemaItemList && headings.length > 0) {
+  graph.push({
+    '@type': 'ItemList',
+    itemListElement: headings.map((name, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name,
+    })),
+  });
+}
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': graph,
+};
+---
+
+<BaseLayout title={data.seoTitle} description={data.metaDescription} ogType="article" extraSchema={schema}>
+  <section class="page-hero ev-hero">
+    <div class="wrap">
+      <Breadcrumbs items={crumbs} />
+      <h1>{data.title}</h1>
+    </div>
+  </section>
+  <div class="ev-article">
+    <div class="wrap ev-prose">
+      <HeroPhoto photo={data.placeholders?.heroPhoto} />
+      <FromDan text={data.placeholders?.fromDan} audio={data.placeholders?.audio} />
+      <slot />
+    </div>
+  </div>
+  <SourceList ids={data.sourceIds} />
+  <NewsletterSignup config={data.placeholders?.newsletterSignup} />
+  <section class="ev-cta">
+    <div class="wrap">
+      <a class="btn btn-primary" href={data.cta.href} data-track="consultation_click" data-track-location="final">{data.cta.label}</a>
+    </div>
+  </section>
+</BaseLayout>
