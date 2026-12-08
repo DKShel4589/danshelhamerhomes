@@ -182,3 +182,56 @@ export const leadTrackingScript = `
   trackGenerateLead(stored);
 })();
 `.trim();
+
+/**
+ * Click events for buyer calls to action.
+ * Listens for [data-track] and sends a slug event with page_path.
+ * Optional data-track-location and data-pathway are included when they
+ * are short slugs. No name, email, phone, or message is read.
+ * ?ga_debug=1 logs the event and does not send it.
+ */
+export const clickTrackingScript = `
+(function () {
+  if (window.__dshClickTracking) return;
+  window.__dshClickTracking = true;
+
+  if (typeof window.gtag !== 'function') {
+    window.gtag = function () {};
+  }
+
+  function debugOn() {
+    try {
+      if (new URLSearchParams(window.location.search).get('ga_debug') === '1') {
+        sessionStorage.setItem('ga_debug', '1');
+        return true;
+      }
+      return sessionStorage.getItem('ga_debug') === '1';
+    } catch (err) {
+      return new URLSearchParams(window.location.search).get('ga_debug') === '1';
+    }
+  }
+
+  function slug(value) {
+    return typeof value === 'string' && /^[a-z0-9][a-z0-9_-]{0,80}$/.test(value);
+  }
+
+  document.addEventListener('click', function (event) {
+    var target = event.target;
+    var node = target && target.closest ? target.closest('[data-track]') : null;
+    if (!node) return;
+    var name = node.getAttribute('data-track') || '';
+    if (!/^[a-z][a-z0-9_]{0,40}$/.test(name)) return;
+    var payload = { page_path: window.location.pathname };
+    var locationName = node.getAttribute('data-track-location') || '';
+    var pathway = node.getAttribute('data-pathway') || '';
+    if (slug(locationName)) payload.cta_location = locationName;
+    if (slug(pathway)) payload.pathway_name = pathway;
+    if (debugOn()) {
+      console.log(name, payload);
+      return;
+    }
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', name, payload);
+  });
+})();
+`.trim();

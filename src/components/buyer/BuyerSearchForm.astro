@@ -1,0 +1,71 @@
+---
+import ConsentField from '../ConsentField.astro';
+import NetlifyForm from '../NetlifyForm.astro';
+import { brokerageLine } from '../../data/site';
+
+interface Props {
+  id?: string;
+}
+
+const { id = 'home-search' } = Astro.props;
+const headingId = `${id}-heading`;
+---
+
+<div class="form-card" id={id}>
+  <p class="eyebrow">Personalized home search</p>
+  <h2 id={headingId}>Let's find your next home</h2>
+  <p class="brokerage-line">{brokerageLine}</p>
+  <p class="form-intro">
+    Tell me the price range, the timing, and where you want to look. I will follow up with homes that match. You do not need an account.
+  </p>
+  <NetlifyForm name="buyer-criteria" formType="buyer-criteria" labelledBy={headingId}>
+    <div class="field-grid">
+      <div class="field">
+        <label for={`${id}-name`}>First name</label>
+        <input id={`${id}-name`} name="name" type="text" autocomplete="given-name" required />
+      </div>
+      <div class="field">
+        <label for={`${id}-email`}>Email</label>
+        <input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+      </div>
+      <div class="field">
+        <label for={`${id}-phone`}>Phone <span class="buyer-optional">(optional)</span></label>
+        <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" />
+      </div>
+      <div class="field">
+        <label for={`${id}-price`}>Target price range</label>
+        <select id={`${id}-price`} name="price-range" required>
+          <option value="" disabled selected>Select a range</option>
+          <option value="Under $300,000">Under $300,000</option>
+          <option value="$300,000 to $500,000">$300,000 to $500,000</option>
+          <option value="$500,000 to $750,000">$500,000 to $750,000</option>
+          <option value="$750,000 to $1 million">$750,000 to $1 million</option>
+          <option value="$1 million+">$1 million+</option>
+          <option value="Still exploring">Still exploring</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for={`${id}-when`}>When are you looking to buy?</label>
+        <select id={`${id}-when`} name="timing" required>
+          <option value="" disabled selected>Select a timeline</option>
+          <option value="Within 3 months">Within 3 months</option>
+          <option value="3 to 6 months">3 to 6 months</option>
+          <option value="6 to 12 months">6 to 12 months</option>
+          <option value="Just exploring">Just exploring</option>
+        </select>
+      </div>
+    </div>
+    <div class="field">
+      <label for={`${id}-areas`}>Preferred areas or neighborhoods</label>
+      <textarea id={`${id}-areas`} name="areas" autocomplete="off"></textarea>
+    </div>
+    <ConsentField id={`${id}-consent`} />
+    <p class="form-help">
+      I use what you send to follow up on this request. Details are in the <a href="/privacy/">privacy policy</a>.
+    </p>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">Create My Personalized Home Search</button>
+    </div>
+    <p class="form-help">I will send homes that fit what you described. There is no obligation to make an offer.</p>
+  </NetlifyForm>
+</div>

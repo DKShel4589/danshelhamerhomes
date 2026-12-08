@@ -1,0 +1,68 @@
+---
+import type { BuyerOpportunity } from '../../data/buyer-opportunities';
+import { buyerOpportunities } from '../../data/buyer-opportunities';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  lede?: string;
+  items?: BuyerOpportunity[];
+}
+
+const {
+  eyebrow = 'Opportunities',
+  title = 'Smarter Ways to Buy a Home',
+  lede = 'A lower payment or a cleaner contract sometimes comes from the structure of the deal, not from a lower asking price. Here is how I look at four of those paths.',
+  items = buyerOpportunities,
+} = Astro.props;
+
+function formatVerifiedDate(iso: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!match) return iso;
+  const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).format(date);
+}
+---
+
+<section class="section band-obsidian" id="opportunities">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+      {lede && <p>{lede}</p>}
+    </div>
+    <div class="buyer-opportunity-grid">
+      {
+        items.map((item) => (
+          <article class="buyer-opportunity" data-reveal>
+            <h3>{item.title}</h3>
+            <p class="buyer-opportunity__summary">{item.summary}</p>
+            <p>{item.body}</p>
+            {item.items.length > 0 && (
+              <ul class="buyer-opportunity__items">
+                {item.items.map((deal) => (
+                  <li>
+                    <p class="buyer-opportunity__deal">{deal.title}</p>
+                    <p>{deal.detail}</p>
+                    <p class="buyer-opportunity__source">
+                      Source: {deal.source}. Checked {formatVerifiedDate(deal.verifiedDate)}.{' '}
+                      <a href={deal.link} rel={deal.link.startsWith('http') ? 'noopener noreferrer' : undefined}>
+                        {deal.link.startsWith('/') ? 'Read more' : 'Open the source'}
+                      </a>
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <a class="text-link" href={item.href}>{item.linkLabel}</a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

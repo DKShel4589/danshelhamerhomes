@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { leadTrackingScript } from '../src/lib/analytics.ts';
+import { clickTrackingScript, leadTrackingScript } from '../src/lib/analytics.ts';
 import { deliverToFollowUpBoss, FUB_EVENTS_URL, loggableTag } from '../netlify/functions/submission-created/fub-deliver.ts';
 import { actionPlanIdFor, DAN_ASSIGNED_USER_ID, FORM_EVENT_TYPES, FUB_SOURCE, FUB_SYSTEM, mapSubmission } from '../netlify/functions/submission-created/fub-map.ts';
 
@@ -755,4 +755,57 @@ test('generate_lead script is valid and carries the extra parameters', () => {
   assert.match(leadTrackingScript, /page_path/);
   assert.match(leadTrackingScript, /generate_lead/);
   assert.equal(leadTrackingScript.includes('email'), false);
+});
+
+test('buyer page price labels map, and older buckets still map', () => {
+  const under = mapSubmission({ 'form-name': 'buyer-criteria', 'price-range': 'Under $300,000', email: 'a@example.com' });
+  assert.equal(under.propertySearch?.maxPrice, 300000);
+  assert.equal(under.propertySearch?.minPrice, undefined);
+  assert.ok(under.person.tags.includes('budget-0-300'));
+
+  const low = mapSubmission({ 'form-name': 'buyer-criteria', 'price-range': '$300,000 to $500,000', email: 'a@example.com' });
+  assert.equal(low.propertySearch?.minPrice, 300000);
+  assert.equal(low.propertySearch?.maxPrice, 500000);
+  assert.ok(low.person.tags.includes('budget-300-500'));
+
+  const mid = mapSubmission({ 'form-name': 'buyer-criteria', 'price-range': '$500,000 to $750,000', email: 'a@example.com' });
+  assert.ok(mid.person.tags.includes('budget-500-750'));
+
+  const high = mapSubmission({ 'form-name': 'buyer-criteria', 'price-range': '$750,000 to $1 million', email: 'a@example.com' });
+  assert.equal(high.propertySearch?.minPrice, 750000);
+  assert.equal(high.propertySearch?.maxPrice, 1000000);
+  assert.ok(high.person.tags.includes('budget-750-1000'));
+
+  const plus = mapSubmission({
+    'form-name': 'buyer-criteria',
+    'price-range': '$1 million+',
+    email: 'a@example.com',
+    name: 'Ada',
+    areas: 'Eastmark, Gilbert',
+    timing: 'Within 3 months',
+  });
+  assert.equal(plus.type, 'Property Inquiry');
+  assert.equal(plus.propertySearch?.minPrice, 1000000);
+  assert.equal(plus.propertySearch?.maxPrice, undefined);
+  assert.ok(plus.person.tags.includes('budget-1000-plus'));
+  assert.ok(plus.person.tags.includes('form-buyer-criteria'));
+  assert.ok(plus.person.tags.includes('city-eastmark'));
+  assert.ok(plus.person.tags.includes('city-gilbert'));
+  assert.match(plus.message, /Within 3 months/);
+  assert.match(plus.message, /Eastmark/);
+  assert.equal(plus.person.lastName, undefined);
+
+  const exploring = mapSubmission({ 'form-name': 'buyer-criteria', 'price-range': 'Still exploring', email: 'a@example.com' });
+  assert.equal(exploring.propertySearch, undefined);
+  assert.equal(exploring.person.tags.some((tag) => tag.startsWith('budget-')), false);
+});
+
+test('click tracking script is valid and sends no personal fields', () => {
+  new Function(clickTrackingScript);
+  assert.match(clickTrackingScript, /consultation_click|data-track/);
+  assert.match(clickTrackingScript, /pathway_name/);
+  assert.match(clickTrackingScript, /page_path/);
+  assert.match(clickTrackingScript, /cta_location/);
+  assert.equal(clickTrackingScript.includes('email'), false);
+  assert.equal(clickTrackingScript.includes('phone'), false);
 });

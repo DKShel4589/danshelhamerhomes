@@ -1,0 +1,38 @@
+---
+import Headshot from '../Headshot.astro';
+import { brokerageLine, headshotIsPlaceholder, introParagraphs, site } from '../../data/site';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  paragraphs?: readonly string[];
+}
+
+const {
+  eyebrow = 'Greater Phoenix',
+  title = site.positioning,
+  paragraphs = introParagraphs,
+} = Astro.props;
+
+const copy = paragraphs.map((paragraph) => paragraph.trim()).filter(Boolean);
+const showPhoto = !headshotIsPlaceholder;
+---
+
+{
+  (showPhoto || copy.length > 0) && (
+    <section class="section" id="about-dan">
+      <div class:list={['wrap', showPhoto && 'split']}>
+        {showPhoto && <Headshot crop="waist" sizes="(min-width: 980px) 340px, 88vw" />}
+        <div data-reveal>
+          <p class="eyebrow">{eyebrow}</p>
+          <h2>{title}</h2>
+          {copy.map((paragraph) => (
+            <p class="lede">{paragraph}</p>
+          ))}
+          <p class="brokerage-line">{brokerageLine}</p>
+          <a class="btn btn-primary" href="/about/">More about how I work</a>
+        </div>
+      </div>
+    </section>
+  )
+}

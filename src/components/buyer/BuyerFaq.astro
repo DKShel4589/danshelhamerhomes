@@ -1,0 +1,47 @@
+---
+import type { BuyerFaq } from '../../data/buyer-faq';
+import { buyerFaqs } from '../../data/buyer-faq';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  lede?: string;
+  items?: BuyerFaq[];
+}
+
+const {
+  eyebrow = 'Questions',
+  title = 'Questions buyers ask in Arizona',
+  lede = 'Plain answers to the questions buyers ask me most often.',
+  items = buyerFaqs,
+} = Astro.props;
+---
+
+<section class="section" id="buyer-faq">
+  <div class="wrap buyer-faq">
+    <div class="section-head">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+      {lede && <p>{lede}</p>}
+    </div>
+    <div class="buyer-faq__list">
+      {
+        items.map((item) => (
+          <article>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </article>
+        ))
+      }
+    </div>
+    <p class="buyer-more">
+      Related reading:
+      <a href="/assumable-mortgages/">assumable mortgages</a>,
+      <a href="/new-construction/">new construction</a>,
+      <a href="/sell/">selling while you buy</a>,
+      <a href="/cash-offer/">a direct cash sale</a>,
+      <a href="/invest/">investing</a>,
+      <a href="/market-insights/">market insights</a>.
+    </p>
+  </div>
+</section>

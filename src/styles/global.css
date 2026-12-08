@@ -1632,6 +1632,354 @@ input[type='radio'] {
   }
 }
 
+.buyer-hero {
+  display: grid;
+  background: var(--ivory);
+}
+
+.buyer-hero__copy {
+  display: flex;
+  align-items: center;
+  padding: 1.5rem 0 1.35rem;
+}
+
+.buyer-hero__copy .wrap {
+  width: min(40rem, calc(100% - 2rem));
+}
+
+.buyer-hero h1 {
+  font-size: clamp(2.45rem, 7.6vw, 4.35rem);
+  max-width: 12em;
+  line-height: 0.98;
+}
+
+.buyer-hero__line {
+  display: block;
+}
+
+.buyer-hero .lede {
+  max-width: 38rem;
+}
+
+.buyer-hero__points {
+  margin: 1.15rem 0 0;
+  color: var(--olive);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.buyer-hero__media {
+  margin: 0;
+  background: #1c1916;
+}
+
+.buyer-hero__media picture,
+.buyer-hero__media img {
+  display: block;
+  width: 100%;
+}
+
+.buyer-hero__media img {
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  object-position: center 42%;
+}
+
+.buyer-value-grid,
+.buyer-card-grid,
+.buyer-opportunity-grid,
+.buyer-steps {
+  display: grid;
+  gap: 1rem;
+}
+
+.buyer-value,
+.buyer-steps li {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(32, 35, 33, 0.28);
+}
+
+.buyer-value h3,
+.buyer-steps h3,
+.buyer-card h3,
+.buyer-opportunity h3,
+.buyer-faq h3 {
+  font-size: clamp(1.55rem, 2.4vw, 1.9rem);
+  margin-bottom: 0.4rem;
+}
+
+.buyer-value p,
+.buyer-steps p,
+.buyer-card p,
+.buyer-faq p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.band-stone .buyer-value p,
+.band-stone .buyer-steps p,
+.band-stone .section-head p {
+  color: var(--obsidian);
+}
+
+.band-stone .section-head .eyebrow,
+.band-stone .buyer-steps .eyebrow {
+  color: var(--obsidian);
+}
+
+.buyer-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  background: var(--white);
+  border: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+
+.buyer-card:hover {
+  border-color: var(--bronze);
+}
+
+.buyer-card__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--stone-soft);
+}
+
+.buyer-card__media picture {
+  display: block;
+  height: 100%;
+}
+
+.buyer-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--pos, center);
+}
+
+.buyer-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.05rem 1.1rem 1.2rem;
+}
+
+.buyer-card__body .text-link {
+  margin-top: auto;
+  padding-top: 0.85rem;
+}
+
+.buyer-card .eyebrow {
+  color: var(--olive);
+}
+
+.buyer-opportunity {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(247, 245, 240, 0.28);
+}
+
+.buyer-opportunity p {
+  margin: 0 0 0.75rem;
+  color: var(--stone-soft);
+}
+
+.buyer-opportunity h3 {
+  color: var(--ivory);
+}
+
+.buyer-opportunity__summary {
+  font-weight: 600;
+  color: var(--ivory);
+}
+
+.buyer-opportunity .text-link {
+  color: var(--ivory);
+  border-bottom-color: var(--bronze);
+}
+
+.buyer-opportunity__items {
+  margin: 0 0 0.9rem;
+  padding-left: 1.1rem;
+}
+
+.buyer-opportunity__deal {
+  font-weight: 600;
+  color: var(--ivory);
+}
+
+.buyer-opportunity__source {
+  font-size: 0.92rem;
+}
+
+.buyer-opportunity__source a {
+  color: var(--ivory);
+}
+
+.buyer-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.buyer-more {
+  margin: 1.35rem 0 0;
+}
+
+.buyer-more a {
+  font-weight: 600;
+}
+
+.buyer-form-section {
+  background: var(--ivory-deep);
+}
+
+.buyer-optional {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+#home-search,
+#buying-process,
+#pathways,
+#communities,
+#buyer-faq,
+#about-dan,
+#opportunities,
+#why-dan {
+  scroll-margin-top: calc(var(--header-h) + 0.75rem);
+}
+
+.buyer-faq {
+  width: min(860px, calc(100% - 2rem));
+}
+
+.buyer-faq__list {
+  display: grid;
+  gap: 1.35rem;
+}
+
+.buyer-faq article {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.buyer-credits {
+  padding-top: 0;
+}
+
+.buyer-credits h2 {
+  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  margin-bottom: 0.6rem;
+}
+
+.buyer-credits p,
+.buyer-credits li {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.buyer-credits ul {
+  margin: 0.8rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.buyer-credits li + li {
+  margin-top: 0.45rem;
+}
+
+.buyer-sticky {
+  display: none;
+}
+
+.buyer-sticky[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 767px) {
+  .buyer-sticky:not([hidden]) {
+    position: fixed;
+    z-index: 45;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom));
+    background: var(--ivory);
+    border-top: 1px solid var(--line);
+  }
+
+  .buyer-sticky .btn {
+    flex: 1;
+  }
+
+  body:has(.buyer-sticky:not([hidden])) {
+    padding-bottom: calc(4.85rem + env(safe-area-inset-bottom));
+  }
+
+  body.nav-open .buyer-sticky {
+    display: none !important;
+  }
+
+  body.nav-open:has(.buyer-sticky) {
+    padding-bottom: 0;
+  }
+
+  .buyer-form-section {
+    padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 720px) {
+  .buyer-value-grid,
+  .buyer-card-grid,
+  .buyer-opportunity-grid,
+  .buyer-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 980px) {
+  .buyer-hero {
+    grid-template-columns: minmax(340px, 0.9fr) 1.15fr;
+    align-items: stretch;
+    min-height: calc(100svh - var(--header-h));
+  }
+
+  .buyer-hero__copy {
+    padding: 2rem 0;
+  }
+
+  .buyer-hero h1 {
+    font-size: clamp(3.1rem, 4vw, 4.5rem);
+  }
+
+  .buyer-hero__media,
+  .buyer-hero__media picture,
+  .buyer-hero__media img {
+    height: 100%;
+    min-height: calc(100svh - var(--header-h));
+  }
+
+  .buyer-hero__media img {
+    aspect-ratio: auto;
+  }
+
+  .buyer-value-grid,
+  .buyer-card-grid,
+  .buyer-steps {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .buyer-faq {
+    width: min(860px, calc(100% - 3rem));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

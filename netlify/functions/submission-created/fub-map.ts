@@ -28,7 +28,9 @@
  *
  * community-{slug}, city-{slug}, budget-{min}-{max}, and guide-{slug}
  * are added when those answers are present. "Under $400,000" is budget-0-400.
- * "$900,000 or more" is budget-900-plus.
+ * "$900,000 or more" is budget-900-plus. "Not sure" and "Still exploring"
+ * omit the budget tag. "$1 million+" is budget-1000-plus. A phrase such as
+ * "$750,000 to $1 million" uses both ends.
  *
  * Every lead also gets source-danshelhamerhomes. The event sends top-level
  * source and system as danshelhamerhomes.com so Follow Up Boss records that
@@ -380,7 +382,7 @@ export function actionPlanIdFor(formName: string): number | null {
 
 export function parsePriceRange(value: string): { min?: number; max?: number; tag: string } | null {
   const text = value.trim();
-  if (!text || /^not sure$/i.test(text)) return null;
+  if (!text || /^(not sure|still exploring)$/i.test(text)) return null;
   const amounts = dollarAmounts(text);
   if (amounts.length === 0) return null;
   const lower = text.toLowerCase();
@@ -388,7 +390,9 @@ export function parsePriceRange(value: string): { min?: number; max?: number; ta
     const max = amounts[0];
     return { max, tag: `budget-0-${Math.round(max / 1000)}` };
   }
-  if (lower.includes('or more') || lower.includes('or higher')) {
+  const openEnded =
+    lower.includes('or more') || lower.includes('or higher') || lower.includes('+') || /\bplus\b/.test(lower);
+  if (amounts.length === 1 && openEnded) {
     const min = amounts[0];
     return { min, tag: `budget-${Math.round(min / 1000)}-plus` };
   }
@@ -401,8 +405,17 @@ export function parsePriceRange(value: string): { min?: number; max?: number; ta
 }
 
 function dollarAmounts(value: string): number[] {
-  const matches = value.match(/\$?\d{1,3}(?:,\d{3})+/g) ?? [];
-  return matches.map((match) => Number(match.replace(/[$,]/g, ''))).filter((amount) => Number.isFinite(amount) && amount > 0);
+  const amounts: number[] = [];
+  const comma = value.match(/\$?\d{1,3}(?:,\d{3})+/g) ?? [];
+  for (const match of comma) {
+    const amount = Number(match.replace(/[$,]/g, ''));
+    if (Number.isFinite(amount) && amount > 0) amounts.push(amount);
+  }
+  for (const match of value.matchAll(/\$?\s*(\d+(?:\.\d+)?)\s*million\b/gi)) {
+    const amount = Math.round(Number(match[1]) * 1_000_000);
+    if (Number.isFinite(amount) && amount > 0) amounts.push(amount);
+  }
+  return amounts;
 }
 
 function interestTags(formName: string, interest: string): string[] {
