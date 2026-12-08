@@ -1,0 +1,64 @@
+---
+import { filled, site } from '../../data/site';
+
+const disclosure = filled(site.principalBuyerDisclosure)
+  ? site.principalBuyerDisclosure
+  : 'In that role I am the buyer. I am not representing you in the sale. A cash price can be lower than a fully marketed listing. Price, repairs, and timing are negotiated. Nothing on this page is an offer.';
+---
+
+<section class="section" id="ways-to-sell">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Your options</p>
+      <h2>One Home. Multiple Ways to Sell.</h2>
+      <p>
+        Every sale is not the same job. We can list it, sell it as-is, or talk through a direct cash purchase. Compare the proceeds, the timeline, and the work before you choose.
+      </p>
+    </div>
+    <div class="compare compare-3">
+      <article>
+        <p class="eyebrow">Traditional listing</p>
+        <h3>Sell on the open market.</h3>
+        <p>I represent you. We price the home, prepare it, and market it so more than one buyer can compete. You decide which offer to take.</p>
+        <ul>
+          <li>Open-market exposure</li>
+          <li>Room for competing offers</li>
+          <li>Professional marketing</li>
+          <li>Negotiation on your side</li>
+        </ul>
+        <a class="text-link" href="/home-valuation/" data-track="home_value_click" data-track-location="compare">Request a home valuation</a>
+      </article>
+      <article>
+        <p class="eyebrow">Direct cash sale</p>
+        <h3>Sell without a public listing.</h3>
+        <p>For a seller who wants fewer showings, a flexible date, or to skip the repair list. The price is often different from a fully marketed sale. If I buy, I am the buyer, not your agent.</p>
+        <ul>
+          <li>Possible as-is purchase</li>
+          <li>A closing date we negotiate</li>
+          <li>No public showings</li>
+          <li>A simpler path, and a different price</li>
+        </ul>
+        <a class="text-link" href="/cash-offer/" data-track="cash_offer_click" data-track-location="compare">Read the cash offer page</a>
+      </article>
+      <article>
+        <p class="eyebrow">As-is</p>
+        <h3>Sell it in its current condition.</h3>
+        <p>You can list as-is, or ask whether a cash purchase fits. Buyers can still inspect unless the contract says otherwise. As-is does not remove the disclosures that contract requires.</p>
+        <ul>
+          <li>Fewer repairs before photos</li>
+          <li>Condition priced into the sale</li>
+          <li>A listing, a cash conversation, or both</li>
+          <li>Disclosures still apply</li>
+        </ul>
+        <a class="text-link" href="/cash-offer/" data-track="cash_offer_click" data-track-location="as-is">See how a direct sale works</a>
+      </article>
+    </div>
+    <aside class="note seller-disclosure" role="note">
+      <strong>When I buy directly, I am acting as a principal buyer, not as your agent.</strong>
+      <p>{disclosure}</p>
+    </aside>
+    <p class="buyer-more">
+      Not sure which fits? Use the <a href="#net-sheet">net sheet calculator</a>, then ask me to compare both with your address.
+    </p>
+  </div>
+</section>

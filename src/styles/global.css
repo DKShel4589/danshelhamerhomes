@@ -1980,6 +1980,328 @@ input[type='radio'] {
   }
 }
 
+.seller-kicker {
+  max-width: 22rem;
+  line-height: 1.5;
+}
+
+.seller-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seller-points li {
+  color: var(--olive);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.seller-media,
+.seller-hero .buyer-hero__media {
+  position: relative;
+}
+
+.seller-flag {
+  position: absolute;
+  z-index: 1;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  margin: 0;
+  padding: 0.22rem 0.45rem;
+  background: var(--ivory);
+  color: var(--obsidian);
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.seller-perspective {
+  max-width: 46rem;
+}
+
+.seller-perspective p {
+  max-width: 42rem;
+}
+
+.seller-perspective strong,
+.seller-light-link {
+  color: var(--ivory);
+}
+
+.seller-light-link {
+  border-bottom-color: var(--bronze);
+}
+
+.seller-pricing-copy ul,
+.compare ul {
+  margin: 0.35rem 0 0.9rem;
+  padding-left: 1.15rem;
+}
+
+.seller-pricing-copy p,
+.compare li {
+  margin: 0 0 0.75rem;
+}
+
+.compare li {
+  margin: 0.2rem 0 0;
+  color: var(--muted);
+}
+
+.compare-3 article {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.compare-3 h3 {
+  font-size: clamp(1.7rem, 2.6vw, 2.15rem);
+  margin: 0.3rem 0 0.65rem;
+}
+
+.compare-3 article .text-link {
+  margin-top: auto;
+}
+
+.seller-disclosure {
+  margin-top: 1.25rem;
+}
+
+.seller-disclosure p {
+  margin: 0.35rem 0 0;
+}
+
+.price-spectrum {
+  margin: 0.4rem 0 0;
+}
+
+.price-spectrum__label {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.45rem;
+  color: var(--obsidian);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.price-spectrum__track {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+}
+
+.price-spectrum__track span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 6.2rem;
+  padding: 0.85rem 0.75rem;
+  background: var(--ivory);
+  border-top: 3px solid var(--stone);
+  color: var(--obsidian);
+  font-size: 0.92rem;
+}
+
+.price-spectrum__track strong {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.price-spectrum__track span:nth-child(2) {
+  border-top-color: var(--bronze);
+}
+
+.price-spectrum__track span:nth-child(3) {
+  border-top-color: var(--olive);
+}
+
+.price-spectrum__track span:nth-child(4) {
+  border-top-color: var(--obsidian);
+}
+
+.price-spectrum > figcaption:last-child {
+  margin-top: 0.75rem;
+  color: var(--obsidian);
+  font-size: 0.95rem;
+}
+
+.seller-pricing-action {
+  margin: 1.35rem 0 0;
+}
+
+.seller-calc-section {
+  background: var(--ivory-deep);
+}
+
+.seller-estimate {
+  max-width: 46rem;
+  margin: 0 0 1.25rem;
+  padding: 0.9rem 1rem;
+  background: var(--white);
+  border-left: 2px solid var(--bronze);
+  font-weight: 600;
+}
+
+.seller-calc {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.seller-calc__result {
+  background: var(--obsidian);
+  color: var(--ivory);
+  padding: 1.35rem 1.2rem 1.45rem;
+}
+
+.seller-calc__kicker,
+.seller-calc__note {
+  margin: 0;
+  color: var(--ivory);
+  font-size: 0.95rem;
+}
+
+.seller-net-amount {
+  margin: 0.15rem 0 0.55rem;
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 6vw, 3.6rem);
+  font-weight: 500;
+  line-height: 0.95;
+}
+
+.seller-breakdown {
+  margin: 1rem 0 0.85rem;
+}
+
+.seller-breakdown div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-top: 1px solid rgba(247, 245, 240, 0.24);
+}
+
+.seller-breakdown dt {
+  color: var(--stone-soft);
+}
+
+.seller-breakdown dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: right;
+}
+
+.seller-breakdown__net dt,
+.seller-breakdown__net dd {
+  color: var(--ivory);
+}
+
+.seller-calc__result .btn {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+.seller-report {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.seller-report__intro h2 {
+  font-size: clamp(2.15rem, 4vw, 3.2rem);
+  margin-bottom: 0.7rem;
+}
+
+.seller-report__intro p,
+.seller-report__intro li {
+  color: var(--obsidian);
+}
+
+.seller-report__intro ul {
+  margin: 1rem 0 0;
+  padding-left: 1.15rem;
+}
+
+.seller-report__intro li + li {
+  margin-top: 0.35rem;
+}
+
+#marketing,
+#pricing,
+#ways-to-sell,
+#net-sheet,
+#selling-process,
+#selling-report,
+#seller-faq,
+#perspective,
+#about-dan,
+#photo-credits {
+  scroll-margin-top: calc(var(--header-h) + 0.75rem);
+}
+
+@media (max-width: 640px) {
+  .seller-hero .hero-actions {
+    flex-direction: column;
+  }
+
+  .seller-hero .hero-actions .btn {
+    width: 100%;
+  }
+}
+
+@media (min-width: 720px) {
+  .seller-kicker {
+    max-width: 34rem;
+  }
+
+  .compare.compare-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 980px) {
+  .buyer-value-grid.seller-values {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .compare.compare-3 {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+
+  .price-spectrum__track {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .seller-calc {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: start;
+  }
+
+  .seller-calc__result .btn {
+    width: auto;
+  }
+
+  .seller-report {
+    grid-template-columns: minmax(16rem, 0.8fr) 1.2fr;
+    gap: 2rem;
+    align-items: start;
+    width: min(1180px, calc(100% - 3rem));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

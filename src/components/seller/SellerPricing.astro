@@ -1,0 +1,65 @@
+---
+const bands = [
+  { label: 'Significantly overpriced', note: 'Fewer buyers engage' },
+  { label: 'Slightly overpriced', note: 'Interest slows' },
+  { label: 'Competitively priced', note: 'Buyers will look' },
+  { label: 'Below the market', note: 'More interest, less net' },
+];
+---
+
+<section class="section band-stone" id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Price</p>
+      <h2>Pricing Isn't Guesswork. It's Strategy.</h2>
+      <p>
+        The right list price is not your neighbor's sale, and it is not an online estimate. It is where your home sits among today's buyers. The highest number on a flyer is not the same thing as the best result.
+      </p>
+    </div>
+    <div class="seller-pricing-copy">
+      <p>A pricing conversation with me covers:</p>
+      <ul>
+        <li>Recent comparable sales.</li>
+        <li>Active competition and homes already under contract.</li>
+        <li>How much is for sale, and how fast it is being absorbed.</li>
+        <li>Days on market and price reductions on similar homes.</li>
+        <li>Buyer demand in your price range.</li>
+        <li>What you might net at more than one price, using costs we can check.</li>
+      </ul>
+      <p>
+        That figure is my opinion of value. It is not an appraisal, and it is not a guarantee of the price a buyer will pay.
+      </p>
+      <p>
+        For a wider look at the Valley, read the <a href="/market-insights/">market insights</a>.
+      </p>
+    </div>
+    <figure class="price-spectrum">
+      <figcaption class="price-spectrum__label">
+        <span>Less buyer interest</span>
+        <span>More buyer interest</span>
+      </figcaption>
+      <div
+        class="price-spectrum__track"
+        role="img"
+        aria-label="Illustrative scale. A home priced well above the market draws less buyer interest. A home priced with the market, or below it, draws more. This is a concept, not market statistics, and a lower price can also mean a lower net."
+      >
+        {
+          bands.map((band) => (
+            <span>
+              <strong>{band.label}</strong>
+              {band.note}
+            </span>
+          ))
+        }
+      </div>
+      <figcaption>
+        Illustrative concept, not actual market statistics. Buyer interest also depends on condition, location, and how many similar homes are for sale. Pricing below the market can bring more showings and a smaller net.
+      </figcaption>
+    </figure>
+    <p class="seller-pricing-action">
+      <a class="btn btn-primary" href="#selling-report" data-track="pricing_strategy_click" data-track-location="pricing">
+        Request My Personalized Pricing Strategy
+      </a>
+    </p>
+  </div>
+</section>

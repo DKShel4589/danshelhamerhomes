@@ -1,0 +1,31 @@
+---
+import type { SellerStep } from '../../data/seller-process';
+import { sellerSteps } from '../../data/seller-process';
+
+interface Props {
+  steps?: SellerStep[];
+}
+
+const { steps = sellerSteps } = Astro.props;
+---
+
+<section class="section band-stone" id="selling-process">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The process</p>
+      <h2>How a Sale Moves</h2>
+      <p>Six steps, from the price conversation through closing.</p>
+    </div>
+    <ol class="buyer-steps">
+      {
+        steps.map((step, index) => (
+          <li data-reveal style={`animation-delay: ${index * 50}ms`}>
+            <p class="eyebrow">{String(index + 1).padStart(2, '0')}</p>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

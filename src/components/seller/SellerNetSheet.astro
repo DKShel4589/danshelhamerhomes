@@ -1,0 +1,177 @@
+---
+import {
+  formatMoney,
+  formatPercent,
+  sellerNet,
+  sellerNetDefaults,
+} from '../../lib/seller-net';
+
+const initial = sellerNet(sellerNetDefaults);
+const rows = [
+  { key: 'sale', label: 'Sale price', amount: initial.salePrice, signed: false },
+  { key: 'mortgage', label: 'Mortgage payoff', amount: initial.mortgagePayoff, signed: true },
+  { key: 'commission', label: `Estimated compensation (${formatPercent(initial.commissionPercent)}%)`, amount: initial.commission, signed: true },
+  { key: 'closing', label: 'Closing, title, and escrow', amount: initial.closingCost, signed: true },
+  { key: 'concessions', label: 'Seller concessions', amount: initial.concessions, signed: true },
+  { key: 'repairs', label: 'Repairs', amount: initial.repairs, signed: true },
+];
+
+function signed(amount: number, deduct: boolean): string {
+  if (!deduct) return formatMoney(amount);
+  if (amount === 0) return formatMoney(0);
+  return `-${formatMoney(amount)}`;
+}
+---
+
+<section class="section seller-calc-section" id="net-sheet">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Net proceeds</p>
+      <h2>What Could You Walk Away With?</h2>
+      <p>
+        Change any number. Nothing you type here is sent. A title company provides the actual settlement figures.
+      </p>
+    </div>
+    <p class="seller-estimate" role="note">
+      Estimate only. Not a guarantee. Compensation is negotiable. Taxes, prorations, liens, and other obligations can change the result. A title company provides the actual figures.
+    </p>
+    <div class="seller-calc" data-seller-net>
+      <div class="seller-calc__fields">
+        <div class="field">
+          <label for="net-sale">Estimated sale price ($)</label>
+          <input id="net-sale" data-net="salePrice" type="number" inputmode="decimal" min="0" step="1000" value={sellerNetDefaults.salePrice} autocomplete="off" aria-describedby="net-sale-help" />
+          <p class="form-help" id="net-sale-help">Example starting value. Replace it with your price.</p>
+        </div>
+        <div class="field">
+          <label for="net-mortgage">Mortgage payoff ($)</label>
+          <input id="net-mortgage" data-net="mortgagePayoff" type="number" inputmode="decimal" min="0" step="1000" value={sellerNetDefaults.mortgagePayoff} autocomplete="off" aria-describedby="net-mortgage-help" />
+          <p class="form-help" id="net-mortgage-help">Example starting value. Use the payoff from your lender when you have it.</p>
+        </div>
+        <div class="field">
+          <label for="net-commission">Estimated total real estate compensation (%)</label>
+          <input id="net-commission" data-net="commissionPercent" type="number" inputmode="decimal" min="0" max="100" step="0.1" value={sellerNetDefaults.commissionPercent} autocomplete="off" aria-describedby="net-commission-help" />
+          <p class="form-help" id="net-commission-help">Default 5%. Compensation is negotiable. This is not a quote.</p>
+        </div>
+        <div class="field">
+          <label for="net-closing">Estimated closing, title, and escrow ($)</label>
+          <input id="net-closing" data-net="closingCost" type="number" inputmode="decimal" min="0" step="100" value={sellerNetDefaults.closingCost} autocomplete="off" aria-describedby="net-closing-help" />
+          <p class="form-help" id="net-closing-help">Example default, about 1% of the example sale price. Edit it. A title company sets the real figure.</p>
+        </div>
+        <div class="field">
+          <label for="net-concessions">Seller concessions ($)</label>
+          <input id="net-concessions" data-net="concessions" type="number" inputmode="decimal" min="0" step="500" value={sellerNetDefaults.concessions} autocomplete="off" aria-describedby="net-concessions-help" />
+          <p class="form-help" id="net-concessions-help">Example starting value. Credits you agree to give a buyer.</p>
+        </div>
+        <div class="field">
+          <label for="net-repairs">Repairs ($)</label>
+          <input id="net-repairs" data-net="repairs" type="number" inputmode="decimal" min="0" step="500" value={sellerNetDefaults.repairs} autocomplete="off" aria-describedby="net-repairs-help" />
+          <p class="form-help" id="net-repairs-help">Example starting value. Work you expect to pay for.</p>
+        </div>
+      </div>
+      <div class="seller-calc__result" aria-live="polite">
+        <p class="seller-calc__kicker">Estimated net</p>
+        <p class="seller-net-amount" data-net-amount>{formatMoney(initial.net)}</p>
+        <p class="seller-calc__note">After the mortgage payoff and the estimated costs below. This is not the amount you will receive.</p>
+        <dl class="seller-breakdown">
+          {
+            rows.map((row) => (
+              <div>
+                <dt data-net-label={row.key}>{row.label}</dt>
+                <dd data-net-line={row.key}>{signed(row.amount, row.signed)}</dd>
+              </div>
+            ))
+          }
+          <div class="seller-breakdown__net">
+            <dt>Estimated net</dt>
+            <dd data-net-line="net">{formatMoney(initial.net)}</dd>
+          </div>
+        </dl>
+        <p class="seller-calc__note">Estimate only. Not a guarantee. A title company provides the actual figures.</p>
+        <a class="btn btn-on-dark" href="#selling-report" data-track="net_sheet_click" data-track-location="calculator">
+          Request My Detailed Seller Net Sheet
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { formatMoney, formatPercent, parseMoney, parsePercent, sellerNet } from '../../lib/seller-net';
+
+  const root = document.querySelector('[data-seller-net]');
+  if (root) {
+    const fields = {
+      salePrice: root.querySelector('[data-net="salePrice"]'),
+      mortgagePayoff: root.querySelector('[data-net="mortgagePayoff"]'),
+      commissionPercent: root.querySelector('[data-net="commissionPercent"]'),
+      concessions: root.querySelector('[data-net="concessions"]'),
+      repairs: root.querySelector('[data-net="repairs"]'),
+      closingCost: root.querySelector('[data-net="closingCost"]'),
+    };
+
+    const read = (input: Element | null, parser: (value: string) => number) => {
+      if (!(input instanceof HTMLInputElement)) return 0;
+      return parser(input.value);
+    };
+
+    const line = (key: string, text: string) => {
+      const node = root.querySelector(`[data-net-line="${key}"]`);
+      if (node) node.textContent = text;
+    };
+
+    const deduct = (amount: number) => (amount === 0 ? formatMoney(0) : `-${formatMoney(amount)}`);
+
+    let tracked = false;
+
+    const render = () => {
+      const result = sellerNet({
+        salePrice: read(fields.salePrice, parseMoney),
+        mortgagePayoff: read(fields.mortgagePayoff, parseMoney),
+        commissionPercent: read(fields.commissionPercent, parsePercent),
+        concessions: read(fields.concessions, parseMoney),
+        repairs: read(fields.repairs, parseMoney),
+        closingCost: read(fields.closingCost, parseMoney),
+      });
+      const amount = root.querySelector('[data-net-amount]');
+      if (amount) amount.textContent = formatMoney(result.net);
+      line('sale', formatMoney(result.salePrice));
+      line('mortgage', deduct(result.mortgagePayoff));
+      line('commission', deduct(result.commission));
+      line('closing', deduct(result.closingCost));
+      line('concessions', deduct(result.concessions));
+      line('repairs', deduct(result.repairs));
+      line('net', formatMoney(result.net));
+      const label = root.querySelector('[data-net-label="commission"]');
+      if (label) label.textContent = `Estimated compensation (${formatPercent(result.commissionPercent)}%)`;
+    };
+
+    const track = () => {
+      const payload = { page_path: window.location.pathname };
+      let debug = false;
+      try {
+        if (new URLSearchParams(window.location.search).get('ga_debug') === '1') {
+          sessionStorage.setItem('ga_debug', '1');
+          debug = true;
+        } else {
+          debug = sessionStorage.getItem('ga_debug') === '1';
+        }
+      } catch (err) {
+        debug = new URLSearchParams(window.location.search).get('ga_debug') === '1';
+      }
+      if (debug) {
+        console.log('calculator_used', payload);
+        return;
+      }
+      const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag;
+      if (typeof gtag === 'function') gtag('event', 'calculator_used', payload);
+    };
+
+    root.addEventListener('input', () => {
+      render();
+      if (!tracked) {
+        tracked = true;
+        track();
+      }
+    });
+  }
+</script>

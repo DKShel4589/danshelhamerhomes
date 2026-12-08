@@ -1,0 +1,82 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Action {
+  href: string;
+  label: string;
+  track: string;
+  location: string;
+}
+
+interface Props {
+  image: ImageMetadata;
+  imageAlt: string;
+  primary?: Action;
+  secondary?: Action;
+}
+
+const {
+  image,
+  imageAlt,
+  primary = {
+    href: '/home-valuation/',
+    label: "Discover My Home's Value",
+    track: 'home_value_click',
+    location: 'hero',
+  },
+  secondary = {
+    href: '#ways-to-sell',
+    label: 'Explore My Selling Options',
+    track: 'selling_options_click',
+    location: 'hero',
+  },
+} = Astro.props;
+
+const points = ['Strategic Pricing', 'Premium Marketing', 'Skilled Negotiation'];
+---
+
+<section class="buyer-hero seller-hero">
+  <div class="buyer-hero__copy">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true"> / </span>
+        <span>Sell</span>
+      </nav>
+      <p class="eyebrow seller-kicker">A Smarter Approach to Selling Arizona Real Estate</p>
+      <h1>
+        Your Home.
+        <span class="buyer-hero__line">Your Equity.</span>
+        <span class="buyer-hero__line">My Strategy.</span>
+      </h1>
+      <p class="lede">
+        Selling your home is a financial decision. I price it from the market, market it so the right buyers can see it, and negotiate with your net proceeds in mind.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={primary.href} data-track={primary.track} data-track-location={primary.location}>
+          {primary.label}
+        </a>
+        <a class="btn btn-secondary" href={secondary.href} data-track={secondary.track} data-track-location={secondary.location}>
+          {secondary.label}
+        </a>
+      </div>
+      <ul class="seller-points">
+        {points.map((point) => <li>{point}</li>)}
+      </ul>
+    </div>
+  </div>
+  <figure class="buyer-hero__media">
+    <Picture
+      src={image}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      widths={[640, 960, 1400, 2000]}
+      sizes="(min-width: 980px) 58vw, 100vw"
+      alt={imageAlt}
+      loading="eager"
+      fetchpriority="high"
+    />
+    <figcaption class="seller-flag">Example · not a listing</figcaption>
+  </figure>
+</section>
