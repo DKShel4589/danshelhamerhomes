@@ -311,6 +311,7 @@ function fubHeaders(apiKey: string): HeadersInit {
   return {
     Accept: 'application/json',
     'Content-Type': 'application/json',
+    // Integration name. The event body's system field is the site domain.
     'X-System': 'danshelhamerhomes-netlify',
     Authorization: `Basic ${basicAuth(apiKey)}`,
   };
