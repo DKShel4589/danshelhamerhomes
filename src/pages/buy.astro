@@ -1,62 +1,81 @@
 ---
-import { Image } from 'astro:assets';
-import BuyerForm from '../components/BuyerForm.astro';
+import BuyerCommunityGrid from '../components/buyer/BuyerCommunityGrid.astro';
+import BuyerFaq from '../components/buyer/BuyerFaq.astro';
+import BuyerHero from '../components/buyer/BuyerHero.astro';
+import BuyerIntro from '../components/buyer/BuyerIntro.astro';
+import BuyerOpportunityGrid from '../components/buyer/BuyerOpportunityGrid.astro';
+import BuyerPathwayGrid from '../components/buyer/BuyerPathwayGrid.astro';
+import BuyerPhotoCredits from '../components/buyer/BuyerPhotoCredits.astro';
+import BuyerProcess from '../components/buyer/BuyerProcess.astro';
+import BuyerSearchForm from '../components/buyer/BuyerSearchForm.astro';
+import BuyerStickyCta from '../components/buyer/BuyerStickyCta.astro';
+import BuyerTestimonials from '../components/buyer/BuyerTestimonials.astro';
+import BuyerValueGrid from '../components/buyer/BuyerValueGrid.astro';
 import FinalCta from '../components/FinalCta.astro';
-import PageHero from '../components/PageHero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { photos } from '../data/photos';
+import camelbackSunset from '../assets/photos/buy/camelback-sunset.jpg';
+import { buyerFaqs } from '../data/buyer-faq';
+import { site } from '../data/site';
 
-const steps = [
-  ['A first conversation', 'I ask about timing, cities, and what the house has to do. That conversation is the brief.'],
-  ['Money, with a lender you choose', 'I am not a lender. You choose who to talk with about a loan, or you tell me you are paying cash.'],
-  ['The search', 'I look for homes that match the brief and send you the ones worth your time.'],
-  ['Tours', 'We walk the ones worth your time and keep a short note on what held up.'],
-  ['Offer', 'When you want to write, we prepare it together. An offer is not an acceptance.'],
-  ['Through closing', 'Inspection, title, and dates follow the contract. I stay in that process with you.'],
-];
+const pageUrl = `${site.url}/buy/`;
+const buySchema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` },
+        { '@type': 'ListItem', position: 2, name: 'Buy', item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: buyerFaqs.map((faq) => ({
+        '@type': 'Question',
+        name: faq.question,
+        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+      })),
+    },
+  ],
+};
 ---
 
 <BaseLayout
-  title="Buy a Home in Mesa and the East Valley | Dan Shelhamer"
-  description="Buy a home in Greater Phoenix with Dan Shelhamer. Tell him what you need and he will follow up with a personalized search."
+  title="Buying a Home in Greater Phoenix | Dan Shelhamer"
+  description="Find your next home in Greater Phoenix with Dan Shelhamer. Explore communities, new construction, and assumable mortgages, then ask for homes that match your goals."
+  extraSchema={buySchema}
 >
-  <PageHero
-    kicker="Buy"
-    title="Buying a Home in Mesa and the East Valley"
-    subhead="Buy with confidence."
-    lede="I will help you make the next move with a plan, whether this is your first house or your next one."
+  <BuyerHero
+    eyebrow="Greater Phoenix"
+    title="Find the Right Home."
+    titleLine="Make the Smarter Move."
+    lede="From the neighborhood to the contract, I will help you read the Arizona market and choose a home that fits how you want to live."
+    points="Local expertise. Strategic negotiation. Personalized guidance."
+    image={camelbackSunset}
+    imageAlt="A saguaro on Camelback Mountain at sunset, with the Phoenix valley below."
   />
-  <section class="section">
-    <div class="wrap split">
-      <div class="prose">
-        <p>The goal of this page is simple: I learn what you need, and you know what happens next. Nothing here promises a price or a closing date.</p>
-      </div>
-      <figure class="frame">
-        <Image src={photos.stucco} alt="White stucco house in a dry Arizona landscape." widths={[700, 1100]} sizes="(min-width: 980px) 42vw, 100vw" loading="lazy" format="webp" quality={70} />
-      </figure>
-    </div>
-    <div class="wrap" style="margin-top: 2rem;">
-      <ol class="benefit-grid" style="list-style: none; padding: 0;">
-        {steps.map(([title, text], index) => (
-          <li class="benefit">
-            <p class="eyebrow">{String(index + 1).padStart(2, '0')}</p>
-            <h2 style="font-size: 1.7rem;">{title}</h2>
-            <p>{text}</p>
-          </li>
-        ))}
-      </ol>
-      <div class="prose" style="max-width: 760px; margin-top: 2.5rem;">
-        <h2 style="font-size: 1.7rem;">If the home has a loan you might assume</h2>
-        <p>Some FHA and VA loans can be taken over by a buyer, including the interest rate and the remaining balance, if the servicer approves it. The buyer still has to cover the difference between the price and that balance.</p>
-        <p>The guide explains how assumable mortgages work in Arizona, what still has to be verified, and how to ask for a follow-up when a home may fit. It does not promise that a loan will be approved.</p>
-        <p><a href="/assumable-mortgages/">How assumable FHA and VA loans work</a></p>
-      </div>
-    </div>
-  </section>
-  <section class="section" style="padding-top: 0;">
+  <BuyerValueGrid />
+  <BuyerPathwayGrid />
+  <BuyerOpportunityGrid />
+  <BuyerCommunityGrid />
+  <BuyerProcess />
+  <BuyerIntro />
+  <BuyerTestimonials />
+  <section class="section buyer-form-section">
     <div class="wrap-narrow">
-      <BuyerForm />
+      <BuyerSearchForm />
     </div>
   </section>
-  <FinalCta title="Ready to look?" text="Send the criteria, or schedule a conversation and we will build the brief together." />
+  <BuyerFaq />
+  <BuyerPhotoCredits />
+  <FinalCta
+    title="Talk through the purchase."
+    text="If you want to walk through timing, neighborhoods, or how an offer should be written, we can do that in a consultation. No pressure, and no obligation to make an offer."
+    label="Schedule a Consultation"
+    track="consultation_click"
+    trackLocation="final"
+  />
+  <BuyerStickyCta />
 </BaseLayout>

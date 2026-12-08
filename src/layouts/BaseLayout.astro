@@ -12,7 +12,7 @@ import Footer from '../components/Footer.astro';
 import { photos } from '../data/photos';
 import { entityJsonLd } from '../data/schema';
 import { site } from '../data/site';
-import { gtagConfigSnippet, leadTrackingScript, measurementId } from '../lib/analytics';
+import { clickTrackingScript, gtagConfigSnippet, leadTrackingScript, measurementId } from '../lib/analytics';
 
 interface Props {
   title: string;
@@ -88,5 +88,6 @@ const includeGoogleAnalytics = process.env.CONTEXT === 'production';
     </main>
     <Footer />
     <script is:inline set:html={leadTrackingScript}></script>
+    <script is:inline set:html={clickTrackingScript}></script>
   </body>
 </html>

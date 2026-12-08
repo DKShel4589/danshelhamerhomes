@@ -6,6 +6,10 @@ interface Props {
   text?: string;
   label?: string;
   href?: string;
+  /** GA4 event name. Omitted when empty. */
+  track?: string;
+  /** Short slug such as hero or final. Omitted when empty. */
+  trackLocation?: string;
 }
 
 const {
@@ -13,6 +17,8 @@ const {
   text = "Whatever your real estate goals may be, let's explore your options and find the right strategy for you.",
   label = 'Schedule a Conversation',
   href = scheduleHref(),
+  track,
+  trackLocation,
 } = Astro.props;
 ---
 
@@ -21,7 +27,7 @@ const {
     <h2>{title}</h2>
     <p>{text}</p>
     <div class="button-row">
-      <a class="btn btn-on-dark" href={href}>{label}</a>
+      <a class="btn btn-on-dark" href={href} data-track={track} data-track-location={trackLocation}>{label}</a>
     </div>
   </div>
 </section>

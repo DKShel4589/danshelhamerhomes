@@ -1,0 +1,94 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { scheduleHref } from '../../data/site';
+
+interface Action {
+  href: string;
+  label: string;
+  track: string;
+  location: string;
+  variant?: 'primary' | 'secondary';
+}
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  /** Second line of the headline, kept in the same H1. */
+  titleLine?: string;
+  lede: string;
+  points?: string;
+  image: ImageMetadata;
+  imageAlt: string;
+  primary?: Action;
+  secondary?: Action;
+}
+
+const {
+  eyebrow,
+  title,
+  titleLine,
+  lede,
+  points,
+  image,
+  imageAlt,
+  primary = {
+    href: '#home-search',
+    label: 'Find My Next Home',
+    track: 'find_home_click',
+    location: 'hero',
+    variant: 'primary',
+  },
+  secondary = {
+    href: scheduleHref(),
+    label: 'Schedule a Consultation',
+    track: 'consultation_click',
+    location: 'hero',
+    variant: 'secondary',
+  },
+} = Astro.props;
+---
+
+<section class="buyer-hero">
+  <div class="buyer-hero__copy">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true"> / </span>
+        <span>Buy</span>
+      </nav>
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>
+        {title}
+        {titleLine && <span class="buyer-hero__line">{titleLine}</span>}
+      </h1>
+      <p class="lede">{lede}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={primary.href} data-track={primary.track} data-track-location={primary.location}>
+          {primary.label}
+        </a>
+        <a
+          class="btn btn-secondary"
+          href={secondary.href}
+          data-track={secondary.track}
+          data-track-location={secondary.location}
+        >
+          {secondary.label}
+        </a>
+      </div>
+      {points && <p class="buyer-hero__points">{points}</p>}
+    </div>
+  </div>
+  <figure class="buyer-hero__media">
+    <Picture
+      src={image}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      widths={[640, 960, 1400, 2000]}
+      sizes="(min-width: 980px) 58vw, 100vw"
+      alt={imageAlt}
+      loading="eager"
+      fetchpriority="high"
+    />
+  </figure>
+</section>

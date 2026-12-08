@@ -1,0 +1,39 @@
+---
+import type { BuyerStep } from '../../data/buyer-process';
+import { buyerSteps } from '../../data/buyer-process';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  lede?: string;
+  steps?: BuyerStep[];
+}
+
+const {
+  eyebrow = 'The process',
+  title = 'How a home purchase moves',
+  lede = 'Six steps, in the order they actually happen.',
+  steps = buyerSteps,
+} = Astro.props;
+---
+
+<section class="section band-stone" id="buying-process">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+      {lede && <p>{lede}</p>}
+    </div>
+    <ol class="buyer-steps">
+      {
+        steps.map((step, index) => (
+          <li data-reveal style={`animation-delay: ${index * 50}ms`}>
+            <p class="eyebrow">{String(index + 1).padStart(2, '0')}</p>
+            <h3>{step.title}</h3>
+            <p>{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

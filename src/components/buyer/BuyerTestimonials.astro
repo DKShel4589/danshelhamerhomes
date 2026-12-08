@@ -1,0 +1,38 @@
+---
+import type { VerifiedTestimonial } from '../../data/verified-testimonials';
+import { verifiedTestimonials } from '../../data/verified-testimonials';
+
+interface Props {
+  items?: VerifiedTestimonial[];
+}
+
+const { items = verifiedTestimonials } = Astro.props;
+const quotes = items.filter((item) => item.quote.trim() && item.name.trim() && item.source.trim());
+---
+
+{
+  quotes.length > 0 && (
+    <section class="section" id="testimonials" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Clients</p>
+          <h2>What clients have said</h2>
+        </div>
+        <div class="review-grid">
+          {quotes.map((item) => (
+            <figure class="review-card">
+              <blockquote class="review-quote">
+                <p>{item.quote}</p>
+              </blockquote>
+              <figcaption>
+                <span class="review-name">{item.name}</span>
+                {item.detail && <span>{item.detail}</span>}
+                <span>{item.source}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

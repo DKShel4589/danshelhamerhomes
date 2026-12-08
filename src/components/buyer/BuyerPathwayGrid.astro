@@ -1,0 +1,60 @@
+---
+import { Picture } from 'astro:assets';
+import type { BuyerPathway } from '../../data/buyer-pathways';
+import { buyerPathways } from '../../data/buyer-pathways';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  lede?: string;
+  items?: BuyerPathway[];
+}
+
+const {
+  eyebrow = 'Buyer pathways',
+  title = 'Choose your path',
+  lede = 'The advice changes with the situation. Pick the one that fits, or tell me if yours is a mix.',
+  items = buyerPathways,
+} = Astro.props;
+---
+
+<section class="section" id="pathways">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+      {lede && <p>{lede}</p>}
+    </div>
+    <div class="buyer-card-grid">
+      {
+        items.map((item, index) => (
+          <a
+            class="buyer-card"
+            href={item.href}
+            data-track="pathway_click"
+            data-pathway={item.slug}
+            data-reveal
+            style={`animation-delay: ${index * 50}ms`}
+          >
+            <div class="buyer-card__media" style={`--pos: ${item.imagePosition ?? 'center'}`}>
+              <Picture
+                src={item.image}
+                formats={['avif', 'webp']}
+                fallbackFormat="webp"
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 980px) 33vw, (min-width: 720px) 50vw, 100vw"
+                alt={item.alt}
+                loading="lazy"
+              />
+            </div>
+            <div class="buyer-card__body">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+              <span class="text-link">{item.linkLabel}</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>

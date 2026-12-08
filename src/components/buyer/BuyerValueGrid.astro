@@ -1,0 +1,38 @@
+---
+import type { BuyerValue } from '../../data/buyer-values';
+import { buyerValues } from '../../data/buyer-values';
+
+interface Props {
+  eyebrow?: string;
+  title?: string;
+  lede?: string;
+  items?: BuyerValue[];
+}
+
+const {
+  eyebrow = 'Why work with me',
+  title = 'Why Buy With Dan?',
+  lede = 'Buying with me is a plan for the money and the house, not a tour schedule.',
+  items = buyerValues,
+} = Astro.props;
+---
+
+<section class="section band-stone" id="why-dan">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">{eyebrow}</p>
+      <h2>{title}</h2>
+      {lede && <p>{lede}</p>}
+    </div>
+    <div class="buyer-value-grid">
+      {
+        items.map((item, index) => (
+          <article class="buyer-value" data-reveal style={`animation-delay: ${index * 60}ms`}>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
