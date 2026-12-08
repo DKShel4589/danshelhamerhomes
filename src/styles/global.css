@@ -1363,6 +1363,132 @@ input[type='radio'] {
   }
 }
 
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown-bar {
+  display: flex;
+  align-items: center;
+}
+
+.nav-caret-btn {
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.nav-caret {
+  display: block;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+}
+
+.nav-dropdown.is-open .nav-caret {
+  transform: rotate(225deg) translate(-1px, -1px);
+}
+
+.nav-menu {
+  display: none;
+}
+
+.nav-dropdown.is-open .nav-menu {
+  display: grid;
+}
+
+.nav-menu-rule {
+  height: 1px;
+  background: var(--bronze);
+}
+
+@media (min-width: 1240px) {
+  .nav-caret-btn {
+    margin-left: -0.15rem;
+  }
+
+  .nav-menu {
+    position: absolute;
+    z-index: 70;
+    top: calc(100% - 1px);
+    right: 0;
+    min-width: 15.5rem;
+    padding: 0.35rem 0;
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+
+  .site-nav .nav-menu a {
+    padding: 0.42rem 0.95rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .site-nav .nav-menu a:hover {
+    background: var(--ivory-deep);
+  }
+
+  .site-nav .nav-menu a[aria-current='page'] {
+    box-shadow: inset 2px 0 0 var(--olive);
+    font-weight: 600;
+  }
+
+  .nav-menu-rule {
+    margin: 0.3rem 0.95rem;
+  }
+}
+
+@media (max-width: 1239px) {
+  .nav-dropdown-bar {
+    align-items: stretch;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .site-nav .nav-dropdown-bar > a {
+    flex: 1;
+    border-bottom: 0;
+  }
+
+  .nav-caret-btn {
+    width: 3rem;
+    height: auto;
+    align-self: stretch;
+  }
+
+  .site-nav .nav-menu a {
+    padding: 0.55rem 0.15rem 0.55rem 0.85rem;
+    font-family: var(--sans);
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .site-nav .nav-menu a[aria-current='page'] {
+    box-shadow: inset 2px 0 0 var(--olive);
+    font-weight: 600;
+  }
+
+  .nav-menu-rule {
+    margin: 0.35rem 0.85rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-caret {
+    transition: none;
+  }
+}
+
 .page-hero--long h1 {
   max-width: 16ch;
   font-size: clamp(2.35rem, 5vw, 4.15rem);
