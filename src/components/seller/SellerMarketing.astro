@@ -1,0 +1,47 @@
+---
+import { Picture } from 'astro:assets';
+import type { SellerMarketingItem } from '../../data/seller-marketing';
+import { sellerMarketing } from '../../data/seller-marketing';
+
+interface Props {
+  items?: SellerMarketingItem[];
+}
+
+const { items = sellerMarketing } = Astro.props;
+---
+
+<section class="section" id="marketing">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Marketing</p>
+      <h2>Premium Property Marketing</h2>
+      <p>
+        On a listing I use professional photos, video, and drone where they help, a Coming Soon period when the timing helps, open houses when you want them, and online exposure aimed at buyers in your price range. The photographs here are examples. They are not homes I have for sale.
+      </p>
+    </div>
+    <div class="buyer-card-grid">
+      {
+        items.map((item, index) => (
+          <article class="buyer-card" data-reveal style={`animation-delay: ${index * 50}ms`}>
+            <div class="buyer-card__media seller-media" style={`--pos: ${item.imagePosition ?? 'center'}`}>
+              <Picture
+                src={item.image}
+                formats={['avif', 'webp']}
+                fallbackFormat="webp"
+                widths={[480, 800, 1200]}
+                sizes="(min-width: 980px) 33vw, (min-width: 720px) 50vw, 100vw"
+                alt={item.alt}
+                loading="lazy"
+              />
+              <p class="seller-flag">Example · not a listing</p>
+            </div>
+            <div class="buyer-card__body">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

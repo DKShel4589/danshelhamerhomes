@@ -1,0 +1,23 @@
+---
+import { sellerImageCredits } from '../../data/image-credits';
+---
+
+<section class="section buyer-credits" id="photo-credits">
+  <div class="wrap">
+    <h2>Photograph credits</h2>
+    <p>
+      These photographs are examples. They are not homes I have for sale. A named place is the place in the photograph, not a listing.
+    </p>
+    <ul>
+      {
+        sellerImageCredits.map((credit) => (
+          <li>
+            {credit.subject}. Photo by {credit.photographer}.{' '}
+            <a href={credit.sourceUrl} rel="noopener noreferrer">Source</a>.{' '}
+            <a href={credit.licenseUrl} rel="noopener noreferrer">{credit.license}</a>.
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

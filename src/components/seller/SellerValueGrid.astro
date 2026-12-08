@@ -1,0 +1,30 @@
+---
+import type { SellerValue } from '../../data/seller-values';
+import { sellerValues } from '../../data/seller-values';
+
+interface Props {
+  items?: SellerValue[];
+}
+
+const { items = sellerValues } = Astro.props;
+---
+
+<section class="section band-stone" id="why-dan">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Why work with me</p>
+      <h2>Why Sell With Dan?</h2>
+      <p>Pricing, marketing, negotiation, and who actually sees the home. That is the work.</p>
+    </div>
+    <div class="buyer-value-grid seller-values">
+      {
+        items.map((item, index) => (
+          <article class="buyer-value" data-reveal style={`animation-delay: ${index * 60}ms`}>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

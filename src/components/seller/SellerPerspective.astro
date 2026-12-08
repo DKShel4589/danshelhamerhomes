@@ -1,0 +1,19 @@
+---
+import { filled, site } from '../../data/site';
+
+const disclosure = filled(site.principalBuyerDisclosure)
+  ? site.principalBuyerDisclosure
+  : 'In that role I am the buyer. I am not representing you in the sale. Price, repairs, and timing are negotiated. Nothing on this page is an offer.';
+---
+
+<section class="section band-obsidian" id="perspective">
+  <div class="wrap seller-perspective">
+    <p class="eyebrow">A different vantage point</p>
+    <h2>{site.positioning}</h2>
+    <p>
+      I list homes, and I buy some homes directly. The investor side changes how I look at a price, a repair, and what an offer is really worth. Most of the time I am your listing agent. If a cash purchase comes up and I am the buyer, I will say so before we talk numbers. Those are two different roles.
+    </p>
+    <p>{disclosure}</p>
+    <p><a class="text-link seller-light-link" href="/cash-offer/">Compare a listing with a cash offer</a></p>
+  </div>
+</section>

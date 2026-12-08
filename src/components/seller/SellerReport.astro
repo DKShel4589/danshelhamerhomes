@@ -1,0 +1,35 @@
+---
+import CmaForm from '../CmaForm.astro';
+
+const includes = [
+  'An opinion of market value, not an appraisal',
+  'Comparable sales I can document',
+  'Homes currently competing with yours',
+  'An estimated net, using costs we can check',
+  'A listing plan',
+  'A comparison with a cash sale, if you want one',
+];
+---
+
+<section class="section buyer-form-section" id="selling-report">
+  <div class="wrap seller-report">
+    <div class="seller-report__intro">
+      <p class="eyebrow">Complimentary report</p>
+      <h2>Your Personalized Home Selling Report</h2>
+      <p>
+        Ask for a report on your address: what the home could sell for, what you might walk away with, and how I would position it. Complimentary. No obligation. I follow up myself. You will not get an instant online value.
+      </p>
+      <ul>
+        {includes.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+    <CmaForm
+      id="selling-report-form"
+      fieldPrefix="report"
+      eyebrow="Selling report"
+      heading="Get My Complimentary Selling Report"
+      intro="Tell me the address and what you want to understand. I will follow up with a personal market analysis. It is my opinion of value, not an automated estimate, and it does not promise a sale price."
+      button="Get My Complimentary Selling Report"
+    />
+  </div>
+</section>

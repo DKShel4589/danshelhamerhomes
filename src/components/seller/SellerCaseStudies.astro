@@ -1,0 +1,81 @@
+---
+import { Picture } from 'astro:assets';
+import type { SellerCaseStudy } from '../../data/seller-case-studies';
+import { sellerCaseStudies } from '../../data/seller-case-studies';
+
+interface Props {
+  items?: SellerCaseStudy[];
+}
+
+const { items = sellerCaseStudies } = Astro.props;
+const studies = items.filter(
+  (item) => item.title.trim() && item.challenge.trim() && item.strategy.trim() && item.result.trim() && item.source.trim(),
+);
+---
+
+{
+  studies.length > 0 && (
+    <section class="section" id="case-studies">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Results</p>
+          <h2>From listing strategy to sold</h2>
+          <p>Closed sales, with the figures checked against the source named on each story.</p>
+        </div>
+        <div class="seller-studies">
+          {studies.map((item) => (
+            <article class="seller-study">
+              {item.image && (
+                <div class="buyer-card__media seller-media">
+                  <Picture
+                    src={item.image}
+                    formats={['avif', 'webp']}
+                    fallbackFormat="webp"
+                    widths={[640, 960, 1400]}
+                    sizes="(min-width: 980px) 42vw, 100vw"
+                    alt={item.imageAlt || item.title}
+                    loading="lazy"
+                  />
+                </div>
+              )}
+              <div>
+                <p class="eyebrow">{item.kind}</p>
+                <h3>{item.title}</h3>
+                <dl class="seller-study__stats">
+                  {item.salePrice && (
+                    <div>
+                      <dt>Sale price</dt>
+                      <dd>{item.salePrice}</dd>
+                    </div>
+                  )}
+                  {item.daysOnMarket && (
+                    <div>
+                      <dt>Days on market</dt>
+                      <dd>{item.daysOnMarket}</dd>
+                    </div>
+                  )}
+                  {item.listToSale && (
+                    <div>
+                      <dt>List to sale</dt>
+                      <dd>{item.listToSale}</dd>
+                    </div>
+                  )}
+                </dl>
+                <h4>The challenge</h4>
+                <p>{item.challenge}</p>
+                <h4>The strategy</h4>
+                <p>{item.strategy}</p>
+                <h4>The result</h4>
+                <p>{item.result}</p>
+                <p class="seller-study__source">
+                  Source: {item.source}
+                  {item.verifiedDate ? `. Checked ${item.verifiedDate}.` : '.'}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}

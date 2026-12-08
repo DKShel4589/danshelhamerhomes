@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { sellerFaqs } from '../src/data/seller-faq.ts';
 
 const dist = path.join(process.cwd(), 'dist');
 const SOURCE =
@@ -174,4 +175,76 @@ test('community guides and the Mesa hub', () => {
   assert.equal(harvest.includes('final opportunity'), false);
   assert.equal(blossom.includes('final opportunity'), false);
   assert.equal(blossom.includes('30 model homes'), false);
+});
+
+test('seller page', () => {
+  const file = path.join(dist, 'sell', 'index.html');
+  const html = fs.readFileSync(file, 'utf8');
+  const rawMain = html.split('<main')[1]?.split('</main>')[0] ?? '';
+  const main = rawMain.replace(/&#39;/g, "'").replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+  assert.ok(main, 'sell page main');
+  assert.equal((main.match(/<h1[\s>]/g) || []).length, 1);
+  assert.ok(main.includes('Your Home.'));
+  assert.ok(main.includes('Your Equity.'));
+  assert.ok(main.includes('My Strategy.'));
+  assert.equal(main.includes('—'), false, 'em dash in sell main');
+  assert.equal(main.includes('–'), false, 'en dash in sell main');
+  assert.equal(main.includes('Swift Home Team'), false);
+  assert.equal(/[^a-z]team[^a-z]/i.test(main), false);
+  assert.equal(main.includes('id="case-studies"'), false);
+  assert.equal(main.includes('id="testimonials"'), false);
+  assert.ok(main.includes('$312,000'));
+  assert.ok(main.includes('name="home-valuation"'));
+  assert.ok(main.includes('name="bot-field"'));
+  assert.ok(main.includes('name="consent"'));
+  assert.ok(main.includes('name="weekend-email-optin"'));
+  assert.ok(main.includes('name="property-address"'));
+  assert.ok(main.includes('value="A personal market analysis"'));
+  assert.ok(main.includes('calculator_used') || html.includes('calculator_used'));
+  assert.match(html, /rel="canonical" href="https:\/\/danshelhamerhomes.com\/sell\/"/);
+
+  const blocks = jsonLdBlocks(html);
+  const graph = blocks.flatMap((block) => {
+    const record = block as { '@graph'?: Record<string, unknown>[] };
+    return record['@graph'] ?? [record as Record<string, unknown>];
+  });
+  const faq = graph.find((node) => node['@type'] === 'FAQPage') as {
+    mainEntity: { name: string; acceptedAnswer: { text: string } }[];
+  };
+  assert.equal(faq.mainEntity.length, sellerFaqs.length);
+  sellerFaqs.forEach((item, index) => {
+    assert.equal(faq.mainEntity[index].name, item.question);
+    assert.equal(faq.mainEntity[index].acceptedAnswer.text, item.answer);
+    assert.ok(main.includes(item.question), item.question);
+    assert.ok(main.includes(item.answer), item.answer);
+  });
+  const crumbs = graph.find((node) => node['@type'] === 'BreadcrumbList') as {
+    itemListElement: { name: string; item: string }[];
+  };
+  assert.deepEqual(
+    crumbs.itemListElement.map((item) => item.name),
+    ['Home', 'Sell'],
+  );
+  assert.equal(crumbs.itemListElement[1].item, 'https://danshelhamerhomes.com/sell/');
+
+  const required = ['/home-valuation/', '/cash-offer/', '/communities/', '/market-insights/', '/contact/'];
+  for (const href of required) {
+    assert.ok(main.includes(`href="${href}"`), href);
+    assert.ok(fs.existsSync(path.join(dist, href.replace(/^\//, ''), 'index.html')), `${href} built`);
+  }
+
+  const hrefs = [...main.matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+  for (const href of hrefs) {
+    if (href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')) continue;
+    const [pathname, hash] = href.split('#');
+    if (hash) assert.ok(html.includes(`id="${hash}"`), `missing #${hash}`);
+    if (!pathname || pathname === '') continue;
+    const local = pathname.endsWith('/') ? path.join(dist, pathname.slice(1), 'index.html') : path.join(dist, pathname.slice(1));
+    assert.ok(fs.existsSync(local), `missing ${pathname}`);
+  }
+
+  const valuation = fs.readFileSync(path.join(dist, 'home-valuation', 'index.html'), 'utf8');
+  assert.ok(valuation.includes('id="cma-name"'));
+  assert.ok(valuation.includes('name="home-valuation"'));
+  assert.ok(valuation.includes('What’s my home worth?'));
 });
