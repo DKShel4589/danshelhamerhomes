@@ -1,14 +1,17 @@
 ---
 import CashOfferForm from '../components/CashOfferForm.astro';
 import FinalCta from '../components/FinalCta.astro';
+import ListOrCash from '../components/ListOrCash.astro';
 import PageHero from '../components/PageHero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import cashSchema from '../data/schema/cash-offer-list-or-cash.json';
 import { filled, site } from '../data/site';
 ---
 
 <BaseLayout
-  title="One Home. Multiple Ways to Sell. | Dan Shelhamer"
-  description="Compare a traditional listing with a direct cash offer from Dan Shelhamer. If he buys, he is the principal buyer, not your agent."
+  title="List or Cash Offer in Arizona: Compare Both | Dan Shelhamer"
+  description="List with me or take a direct cash offer? Compare timing, price, costs and risk side by side. If I buy, I am the buyer, not your agent."
+  extraSchema={cashSchema}
 >
   <PageHero
     kicker="Cash offer"
@@ -50,6 +53,7 @@ import { filled, site } from '../data/site';
           }
         </p>
       </aside>
+      <ListOrCash />
       <CashOfferForm />
     </div>
   </section>
