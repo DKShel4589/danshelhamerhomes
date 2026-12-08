@@ -1,0 +1,345 @@
+---
+import AssumableAlertForm from '../../components/AssumableAlertForm.astro';
+import FinalCta from '../../components/FinalCta.astro';
+import Headshot from '../../components/Headshot.astro';
+import PageHero from '../../components/PageHero.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import finderSchema from '../../data/schema/find-assumable-homes-east-valley.json';
+import { site } from '../../data/site';
+
+const brokerageLine =
+  'Dan Shelhamer, REALTOR®, Done Deal Realty. Arizona license SA708630000.';
+
+type FaqEntry = {
+  name: string;
+  acceptedAnswer: { text: string };
+};
+
+const graph = (finderSchema as { '@graph': Record<string, unknown>[] })['@graph'];
+const faqNode = graph.find((node) => node['@type'] === 'FAQPage');
+const faqs = (faqNode?.mainEntity ?? []) as FaqEntry[];
+const pageSchema = finderSchema as Record<string, unknown>;
+---
+
+<BaseLayout
+  title="Find Assumable Homes in Mesa and Gilbert | Dan Shelhamer"
+  description="How to find East Valley homes with assumable FHA and VA loans, confirm the loan with the servicer and plan for the equity gap. A guide from Dan Shelhamer."
+  ogType="article"
+  extraSchema={pageSchema}
+>
+  <PageHero
+    kicker="Find assumable homes"
+    title="How to Find Homes with Assumable Mortgages in Mesa, Gilbert and the East Valley"
+    crumbs={[
+      { href: '/', label: 'Home' },
+      { href: '/assumable-mortgages/', label: 'Assumable mortgages' },
+      { label: 'Find assumable homes in the East Valley' },
+    ]}
+  />
+  <section class="section">
+    <article class="wrap prose guide">
+      <p>An assumable mortgage lets a qualified buyer take over a seller's existing FHA or VA loan, keeping its original interest rate and remaining balance, if the loan servicer approves. Most buyers can follow the idea. The hard part is finding the homes, because no single listing field tells you which loans can be assumed.</p>
+      <p>Here is why it matters right now. Freddie Mac's weekly survey put the average 30-year fixed rate at 7.21% as of December 3, 2026. I helped non-veteran buyers assume a VA loan at 2.25% on a home in Mesa, and the story is below. A gap like that is why buyers ask about assumptions. It is also why every detail has to be verified before anyone counts on it.</p>
+
+      <h2>Short answer</h2>
+      <ul>
+        <li>Some FHA and VA loans can be assumed. Most conventional fixed-rate loans cannot.</li>
+        <li>You usually find assumable homes by asking, not by filtering. I search listing remarks, ask listing agents, and confirm each loan with the servicer.</li>
+        <li>The servicer has to approve you. Approval is never guaranteed, so plan a backup path.</li>
+        <li>The number that decides most deals is the equity gap: the price minus the loan balance.</li>
+      </ul>
+
+      <h2>Why assumable homes are hard to find</h2>
+      <ul>
+        <li>Listing agents do not always know, or mention, that a seller's loan is assumable.</li>
+        <li>The loan type, balance and rate are not part of the public listing record.</li>
+        <li>Only part of the market qualifies, because most conventional loans cannot be assumed.</li>
+        <li>Even when a loan qualifies, the servicer's process, fees and timeline vary and do not show on a listing page.</li>
+      </ul>
+
+      <h2>Five ways to find them</h2>
+      <ol>
+        <li><strong>Search listing remarks and financing fields.</strong> In the MLS I search remarks for words such as assumable, assume, FHA and VA, and I look at any financing field that names loan types. Then I read each listing. A keyword is a lead, not proof.</li>
+        <li><strong>Ask the listing agent.</strong> For homes that fit your budget and area, I ask whether the seller has an FHA or VA loan and would consider an assumption. It is a simple question.</li>
+        <li><strong>Use the purchase year as a screen.</strong> Homes the current owner bought with an FHA or VA loan when rates were much lower are the likeliest candidates. County recorder documents can show the original lender and loan amount, but they do not show the current balance, the current rate or whether the loan is still assumable. I use purchase year to decide who to ask, never as an answer.</li>
+        <li><strong>Ask again when the situation changes.</strong> If a home has been on the market a while, or the price has changed, I ask the listing agent whether the seller would consider an assumption. I do not assume anything about the seller's reasons.</li>
+        <li><strong>Get on the alert list.</strong> When I find a home that may carry an assumable loan, I tell the buyers on my alert list what I have found and what still has to be verified.</li>
+      </ol>
+
+      <h2>Which loans to look for</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Loan type</th>
+              <th scope="col">Can it be assumed?</th>
+              <th scope="col">Key point</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">FHA</th>
+              <td>Yes, with servicer approval</td>
+              <td>For loans closed on or after December 15, 1989, the buyer must plan to live in the home. Investors generally cannot assume newer FHA loans to rent them out.</td>
+            </tr>
+            <tr>
+              <th scope="row">VA</th>
+              <td>Yes, with servicer or VA approval</td>
+              <td>The buyer does not have to be a veteran. The loan must be current and the buyer must meet VA credit and income standards.</td>
+            </tr>
+            <tr>
+              <th scope="row">USDA guaranteed</th>
+              <td>Yes, with USDA approval</td>
+              <td>The buyer and the property must meet USDA program rules.</td>
+            </tr>
+            <tr>
+              <th scope="row">Conventional</th>
+              <td>Most fixed-rate loans: no. Some adjustable-rate loans: maybe</td>
+              <td>The loan documents and the servicer decide.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>For the full rules, read my <a href="/assumable-mortgages/">assumable mortgage guide</a>.</p>
+
+      <h2>How to confirm a loan is really assumable</h2>
+      <p>Before you rely on a listing remark, the seller (or I, with their permission) should confirm with the loan servicer:</p>
+      <ul>
+        <li>the loan type (FHA, VA or USDA) and that the servicer will process an assumption,</li>
+        <li>the current balance, interest rate and remaining term, and whether the loan is current,</li>
+        <li>the servicer's application steps, fees and typical timeline, in writing.</li>
+      </ul>
+      <p>A few rules to know. HUD caps an FHA servicer's assumption processing fee at $1,800. VA charges a 0.5% funding fee on an assumption, paid at closing and not financed into the loan, with exemptions for some buyers. A servicer with VA automatic authority must decide within 45 calendar days of receiving a complete package, but that clock starts only when the package is complete, so real timelines can run longer.</p>
+
+      <h2>What to plan for before you write an offer</h2>
+      <ul>
+        <li><strong>The equity gap.</strong> Using the same example as my guide: a $450,000 price with a $300,000 loan balance leaves a $150,000 gap. You cover it with cash or, in some cases, a second loan, and the servicer has to allow it. This is often the deciding number.</li>
+        <li><strong>Time.</strong> Assumptions usually take longer than a new loan. Build that into the contract and your move plans.</li>
+        <li><strong>The paperwork.</strong> In Arizona I use the Arizona Association of REALTORS® Loan Assumption Addendum so the contract spells out the assumption terms and contingencies.</li>
+        <li><strong>Seller release.</strong> The seller should receive a written release from the lender or VA. Without one, the seller can stay responsible if the buyer defaults later.</li>
+        <li><strong>A backup plan.</strong> Approval is never guaranteed, so I plan a second financing path from the start. Brokers cannot advise on every legal or tax risk of an assumption, so talk with a licensed Arizona attorney, a lender and a tax professional too.</li>
+      </ul>
+      <figure class="diagram">
+        <div class="gap-chart">
+          <p class="gap-kicker">Illustrative example, not a listing</p>
+          <div class="gap-bar">
+            <div class="gap-loan">
+              <span>Assumed loan</span>
+              <strong>$300,000</strong>
+            </div>
+            <div class="gap-equity">
+              <span>Equity gap</span>
+              <strong>$150,000</strong>
+            </div>
+          </div>
+          <p class="gap-total">Example price: $450,000</p>
+        </div>
+        <figcaption>Diagram showing a $450,000 example price split into a $300,000 assumed loan balance and a $150,000 equity gap paid by the buyer</figcaption>
+      </figure>
+
+      <h2>A real example from Eastmark</h2>
+      <p>I helped buyers who were not veterans assume a 2.25% VA loan on a home in Encore at Eastmark, a 55+ community in Mesa. The transaction took about 100 days from contract to closing. The buyers qualified with the servicer. The seller's VA entitlement stayed tied to the loan, which is normal when a non-veteran assumes. I shared this with my clients' written permission. It is one real example, not a typical result, and it is not a promise of the same rate, timeline or outcome. Read the full case study in my <a href="/assumable-mortgages/">assumable mortgage guide</a>.</p>
+
+      <h2>Neighborhood guides</h2>
+      <p>I have guides for <a href="/communities/eastmark/">Eastmark</a>, <a href="/communities/cadence-at-gateway/">Cadence at Gateway</a>, <a href="/communities/las-sendas/">Las Sendas</a>, <a href="/communities/agritopia/">Agritopia</a>, <a href="/communities/harvest-queen-creek/">Harvest in Queen Creek</a>, <a href="/communities/blossom-rock/">Blossom Rock</a> and a <a href="/communities/mesa/">Mesa overview</a>. They describe the communities. They do not list assumable homes, and I do not claim any particular community has them.</p>
+
+      <h2>If you are selling a home with an FHA or VA loan</h2>
+      <p>A loan with a low rate can be a selling point, but an assumption has to be handled carefully, especially the written release and, for VA loans, what happens to your entitlement. Start with the seller section of my <a href="/assumable-mortgages/">assumable mortgage guide</a>, then see my <a href="/sell/">sell page</a>. If you are weighing a regular listing against a direct purchase by me, read <a href="/cash-offer/#list-or-cash">List or cash offer</a>.</p>
+
+      <h2>Get assumable home alerts</h2>
+      <p>There is no complete public list of assumable loans in Arizona. Tell me your area, price range and how much cash you can bring toward an equity gap, and I will follow up when I find homes that may fit and explain what still has to be verified. This is a request for help from a licensed agent. It is not a credit application, and I cannot promise that a matching home will come up.</p>
+      <div class="guide-form">
+        <AssumableAlertForm />
+        <p><a href="/contact/">Talk through an assumable home</a></p>
+      </div>
+
+      <h2>Frequently asked questions</h2>
+      {
+        faqs.map((faq) => (
+          <>
+            <h3 set:html={faq.name} />
+            <p set:html={faq.acceptedAnswer.text} />
+          </>
+        ))
+      }
+
+      <h2>Sources</h2>
+      <ul class="sources">
+        <li>HUD, FHA Single Family Housing Policy Handbook 4000.1, Update 18 (August 12, 2026), assumptions section: <a href="https://www.hud.gov/sites/default/files/Housing/documents/40001-hsgh-Update-18.pdf" rel="noopener noreferrer">https://www.hud.gov/sites/default/files/Housing/documents/40001-hsgh-Update-18.pdf</a></li>
+        <li>VA, Circular 26-23-10 (assumptions): <a href="https://www.benefits.va.gov/HOMELOANS/documents/circulars/26-23-10.pdf" rel="noopener noreferrer">https://www.benefits.va.gov/HOMELOANS/documents/circulars/26-23-10.pdf</a></li>
+        <li>VA, funding fee and closing costs: <a href="https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/" rel="noopener noreferrer">https://www.va.gov/housing-assistance/home-loans/funding-fee-and-closing-costs/</a></li>
+        <li>Freddie Mac, Primary Mortgage Market Survey, as of December 3, 2026: <a href="https://www.freddiemac.com/pmms" rel="noopener noreferrer">https://www.freddiemac.com/pmms</a></li>
+      </ul>
+      <p>Sources last checked December 8, 2026.</p>
+
+      <div class="author">
+        <Headshot
+          alt={site.headshotAlt}
+          sizes="280px"
+        />
+      </div>
+      <p>{brokerageLine}</p>
+      <p>This page is general information, not legal, tax or lending advice. Loan terms, rates and approvals depend on the loan, the servicer and the buyer.</p>
+      <h2>Related pages</h2>
+      <ul>
+        <li><a href="/buy/">Buying a home</a></li>
+        <li><a href="/new-construction/">New construction</a></li>
+        <li><a href="/communities/">Community guides</a></li>
+        <li><a href="/east-valley/">East Valley Local</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </article>
+  </section>
+  <FinalCta
+    title="Talk through an assumable home"
+    text="Send the address, or tell me the area and the cash you can bring toward an equity gap."
+    label="Talk through an assumable home"
+    href="/contact/"
+  />
+</BaseLayout>
+
+<style>
+  .guide {
+    max-width: 50rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 1rem 0 1.35rem;
+    border: 1px solid var(--line);
+    background: var(--white);
+  }
+
+  .table-wrap table {
+    width: 100%;
+    min-width: 40rem;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .table-wrap th,
+  .table-wrap td {
+    text-align: left;
+    vertical-align: top;
+    padding: 0.7rem 0.8rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .table-wrap thead th {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    background: var(--ivory-deep);
+    color: var(--obsidian);
+  }
+
+  .table-wrap tbody th {
+    font-weight: 600;
+    color: var(--obsidian);
+    background: transparent;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 0.92rem;
+  }
+
+  .table-wrap td {
+    color: var(--muted);
+  }
+
+  .diagram {
+    margin: 1.15rem 0 1.4rem;
+  }
+
+  .diagram figcaption {
+    margin-top: 0.55rem;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  .gap-kicker,
+  .gap-total {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  .gap-bar {
+    display: flex;
+    min-height: 6.5rem;
+    margin-top: 0.45rem;
+    border: 1px solid var(--line);
+  }
+
+  .gap-loan,
+  .gap-equity {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 0.15rem;
+    padding: 0.75rem;
+    min-width: 0;
+  }
+
+  .gap-loan {
+    flex: 2;
+    background: var(--obsidian);
+    color: var(--ivory);
+  }
+
+  .gap-equity {
+    flex: 1;
+    background: var(--bronze);
+    color: var(--obsidian);
+  }
+
+  .gap-loan span,
+  .gap-equity span {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .gap-loan strong,
+  .gap-equity strong {
+    font-family: var(--serif);
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .gap-total {
+    margin-top: 0.45rem;
+  }
+
+  .guide-form {
+    margin: 1.25rem 0 1rem;
+  }
+
+  .author {
+    margin: 1.4rem 0 1rem;
+  }
+
+  .author :global(.headshot) {
+    max-width: 280px;
+  }
+
+  .sources a {
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 560px) {
+    .gap-bar {
+      flex-direction: column;
+    }
+
+    .gap-loan,
+    .gap-equity {
+      min-height: 4.75rem;
+    }
+  }
+</style>

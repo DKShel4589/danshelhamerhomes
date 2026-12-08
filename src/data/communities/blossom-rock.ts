@@ -170,6 +170,10 @@ export const blossomRock: CommunityGuide = {
           text: 'New homes are actively for sale. On December 7, 2026, the [builders and models page](https://www.blossomrock.com/builders-models/) listed nine builders. Each price below is as of December 7, 2026 and links to the builder page it came from. Prices and availability change often.',
         },
         {
+          kind: 'p',
+          text: 'For a dated, sourced list of what builders are offering, see [Phoenix builder incentives](/new-construction/phoenix-builder-incentives/).',
+        },
+        {
           kind: 'ul',
           items: [
             '[Lennar](https://www.lennar.com/new-homes/arizona/phoenix/apache-junction/blossom-rock), as of December 7, 2026: priced $365,990 to $550,990, with 38 homes shown as available. Collections: Cottage from $365,990, Premier from $438,990, Inspiration from $471,990, and Discovery from $497,990.',

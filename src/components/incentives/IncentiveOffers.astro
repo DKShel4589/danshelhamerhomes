@@ -1,0 +1,74 @@
+---
+import {
+  checkedLabel,
+  formatLongDate,
+  offerHeading,
+  type BuilderOffer,
+} from '../../data/incentives/offers';
+
+interface Props {
+  offers: BuilderOffer[];
+  asOf: string;
+  expired?: boolean;
+}
+
+const { offers, asOf, expired = false } = Astro.props;
+---
+
+{
+  offers.map((offer) => (
+    <article class="offer" data-offer={offer.id} data-expired={expired ? 'true' : 'false'}>
+      {expired && offer.end_date && <p class="expired-label">Expired on {formatLongDate(offer.end_date)}</p>}
+      <h3>{offerHeading(offer)}</h3>
+      <ul>
+        <li>
+          <strong>Where:</strong> {offer.communities}
+        </li>
+        <li>
+          <strong>The incentive in plain words:</strong> {offer.incentive}
+        </li>
+        <li>
+          <strong>Rate type:</strong> {offer.rate_type}
+        </li>
+        <li>
+          <strong>APR shown by the builder:</strong> {offer.apr}
+        </li>
+        <li>
+          <strong>Lender:</strong> {offer.lender}
+        </li>
+        <li>
+          <strong>Deadline:</strong> {offer.deadline_text}
+        </li>
+        {offer.notes.trim() && (
+          <li>
+            <strong>Good to know:</strong> {offer.notes}
+          </li>
+        )}
+        <li>
+          <strong>Source:</strong>{' '}
+          {offer.source_urls.map((url, index) => (
+            <>
+              {index > 0 && '; '}
+              <a href={url} rel="noopener noreferrer">{url}</a>
+            </>
+          ))}
+        </li>
+        <li>
+          <strong>Checked:</strong> {checkedLabel(offer, asOf)}
+        </li>
+      </ul>
+    </article>
+  ))
+}
+
+<style>
+  .offer {
+    margin: 0 0 1.75rem;
+  }
+
+  .expired-label {
+    margin: 0 0 0.35rem;
+    font-weight: 600;
+    color: var(--obsidian);
+  }
+</style>

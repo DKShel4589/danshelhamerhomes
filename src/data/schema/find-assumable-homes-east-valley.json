@@ -1,0 +1,108 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://danshelhamerhomes.com/assumable-mortgages/find-assumable-homes-east-valley/#article",
+      "headline": "How to Find Homes with Assumable Mortgages in Mesa, Gilbert and the East Valley",
+      "description": "How to find East Valley homes with assumable FHA and VA loans, confirm the loan with the servicer and plan for the equity gap. A guide from Dan Shelhamer.",
+      "mainEntityOfPage": "https://danshelhamerhomes.com/assumable-mortgages/find-assumable-homes-east-valley/",
+      "url": "https://danshelhamerhomes.com/assumable-mortgages/find-assumable-homes-east-valley/",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "en-US",
+      "author": {
+        "@id": "https://danshelhamerhomes.com/#person"
+      },
+      "publisher": {
+        "@id": "https://danshelhamerhomes.com/#dan-shelhamer"
+      },
+      "isPartOf": {
+        "@id": "https://danshelhamerhomes.com/assumable-mortgages/#article"
+      },
+      "about": [
+        "Assumable mortgages",
+        "FHA loan assumption",
+        "VA loan assumption",
+        "East Valley, Arizona real estate"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://danshelhamerhomes.com/assumable-mortgages/find-assumable-homes-east-valley/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://danshelhamerhomes.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Assumable mortgages",
+          "item": "https://danshelhamerhomes.com/assumable-mortgages/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Find assumable homes in the East Valley"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://danshelhamerhomes.com/assumable-mortgages/find-assumable-homes-east-valley/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I know if a house has an assumable mortgage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ask the listing agent, then have the loan type, balance, interest rate and assumption process confirmed with the seller's loan servicer. A line in the listing remarks is a lead, not proof."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a non-veteran assume a VA loan in Arizona?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if the buyer meets VA credit and income standards, the loan is current and the servicer or VA approves the assumption. The seller's VA entitlement generally stays tied to the loan until it is paid off, unless an eligible veteran buyer substitutes their own entitlement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a loan assumption take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the servicer and the file. VA rules give a servicer with automatic authority 45 calendar days to decide once it has a complete package, and the clock does not start until the package is complete. In the one VA assumption I handled, the sale took about 100 days from contract to closing. That is one example, not a typical timeline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can an investor assume an FHA loan to rent the house out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Generally not for newer FHA loans. For FHA loans that closed on or after December 15, 1989, HUD requires the buyer to intend to occupy the home as a principal residence, or as a HUD-approved second home. Ask the servicer about the specific loan."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are conventional loans assumable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most conventional fixed-rate loans are not. Some adjustable-rate conventional loans can be assumed, but it depends on the loan documents and the servicer, so confirm with the servicer before counting on it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is an assumable home always the better deal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. If the price is well above the loan balance, you have to cover the difference, called the equity gap, with cash or in some cases a second loan. I compare the monthly payment and the cash needed for an assumption against a new loan before you decide."
+          }
+        }
+      ]
+    }
+  ]
+}

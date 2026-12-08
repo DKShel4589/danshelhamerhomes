@@ -28,6 +28,10 @@ export function entityJsonLd(imageUrl: string): Record<string, unknown> {
           },
         },
         worksFor: { '@id': businessId },
+        memberOf: {
+          '@type': 'Organization',
+          name: 'Done Deal Realty',
+        },
         knowsAbout: [
           'Assumable mortgages',
           'FHA loan assumption',
@@ -45,7 +49,7 @@ export function entityJsonLd(imageUrl: string): Record<string, unknown> {
       {
         '@type': ['RealEstateAgent', 'LocalBusiness'],
         '@id': businessId,
-        name: 'Dan Shelhamer, Swift Home Team at Done Deal Realty',
+        name: 'Dan Shelhamer',
         url: `${site.url}/`,
         telephone: site.phone.trim(),
         areaServed: cities.map((city) => ({
