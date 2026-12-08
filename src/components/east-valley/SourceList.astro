@@ -1,0 +1,22 @@
+---
+import SourceCard from './SourceCard.astro';
+
+interface Props {
+  ids: string[];
+}
+
+const { ids } = Astro.props;
+---
+
+{
+  ids.length > 0 && (
+    <section class="ev-sources" aria-labelledby="ev-sources-heading">
+      <div class="wrap">
+        <h2 id="ev-sources-heading">Sources</h2>
+        <div class="ev-source-stack">
+          {ids.map((id) => <SourceCard id={id} />)}
+        </div>
+      </div>
+    </section>
+  )
+}

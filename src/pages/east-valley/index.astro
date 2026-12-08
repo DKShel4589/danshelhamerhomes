@@ -1,0 +1,13 @@
+---
+import { getCollection, render } from 'astro:content';
+import EastValleyPage from '../../components/east-valley/EastValleyPage.astro';
+
+const entries = await getCollection('eastValley');
+const entry = entries.find((item) => item.data.url.replace(/\/$/, '') === '/east-valley');
+if (!entry) throw new Error('Missing East Valley hub entry.');
+const { Content } = await render(entry);
+---
+
+<EastValleyPage entry={entry}>
+  <Content />
+</EastValleyPage>

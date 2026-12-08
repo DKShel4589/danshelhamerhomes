@@ -1,0 +1,18 @@
+---
+import { getEastValleySource } from '../../data/east-valley-sources';
+
+interface Props {
+  id: string;
+}
+
+const source = getEastValleySource(Astro.props.id);
+---
+
+<aside class="ev-source-card">
+  <p class="ev-source-kicker">Source</p>
+  <p class="ev-source-doc">
+    <a href={source.url} data-track="source_click" data-source-id={source.id}>{source.document}</a>
+  </p>
+  <p class="ev-source-pub">{source.publisher}</p>
+  <p class="ev-source-checked">Last checked {source.lastChecked}</p>
+</aside>

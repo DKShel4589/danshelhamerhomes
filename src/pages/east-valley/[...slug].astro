@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import EastValleyPage from '../../components/east-valley/EastValleyPage.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('eastValley');
+  const paths = new Set<string>();
+  return entries.flatMap((entry) => {
+    const rest = entry.data.url.replace(/\/$/, '').replace(/^\/east-valley\/?/, '');
+    if (!rest) return [];
+    if (paths.has(rest)) throw new Error(`Duplicate East Valley URL: ${entry.data.url}`);
+    paths.add(rest);
+    return [{ params: { slug: rest }, props: { entry } }];
+  });
+}
+
+interface Props {
+  entry: CollectionEntry<'eastValley'>;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<EastValleyPage entry={entry}>
+  <Content />
+</EastValleyPage>

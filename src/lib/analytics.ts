@@ -224,8 +224,10 @@ export const clickTrackingScript = `
     var payload = { page_path: window.location.pathname };
     var locationName = node.getAttribute('data-track-location') || '';
     var pathway = node.getAttribute('data-pathway') || '';
+    var sourceId = node.getAttribute('data-source-id') || '';
     if (slug(locationName)) payload.cta_location = locationName;
     if (slug(pathway)) payload.pathway_name = pathway;
+    if (slug(sourceId)) payload.source_id = sourceId;
     if (debugOn()) {
       console.log(name, payload);
       return;
@@ -233,5 +235,18 @@ export const clickTrackingScript = `
     if (typeof window.gtag !== 'function') return;
     window.gtag('event', name, payload);
   });
+
+  document.addEventListener('play', function (event) {
+    var node = event.target;
+    if (!node || String(node.nodeName).toUpperCase() !== 'AUDIO') return;
+    if ((node.getAttribute('data-track') || '') !== 'audio_play') return;
+    var payload = { page_path: window.location.pathname };
+    if (debugOn()) {
+      console.log('audio_play', payload);
+      return;
+    }
+    if (typeof window.gtag !== 'function') return;
+    window.gtag('event', 'audio_play', payload);
+  }, true);
 })();
 `.trim();

@@ -273,6 +273,9 @@ export const harvestQueenCreek: CommunityGuide = {
     { label: 'Lennar, Queen Creek', url: 'https://www.lennar.com/new-homes/arizona/phoenix/queen-creek' },
   ],
   related: [
+    { href: '/east-valley/', label: 'East Valley Local' },
+    { href: '/east-valley/queen-creek/whats-coming/', label: "Queen Creek: what's coming" },
+    { href: '/east-valley/projects/sr-24/', label: 'State Route 24' },
     { href: '/communities/', label: 'All communities' },
     { href: '/new-construction/', label: 'New construction' },
     { href: '/assumable-mortgages/', label: 'Assumable mortgages' },

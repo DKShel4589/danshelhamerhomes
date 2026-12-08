@@ -1,0 +1,39 @@
+---
+import { getEntry } from 'astro:content';
+
+interface Card {
+  title: string;
+  href: string;
+  blurb: string;
+  lastChecked: string;
+}
+
+interface Props {
+  cards?: Card[];
+}
+
+let cards = Astro.props.cards;
+if (!cards) {
+  const hub = await getEntry('eastValley', 'index');
+  cards = hub?.data.cards ?? [];
+}
+
+function cardLocation(href: string): string {
+  return href.replace(/^\/east-valley\//, '').replace(/\/$/, '').replace(/\//g, '-') || 'hub';
+}
+---
+
+{
+  cards.length > 0 && (
+    <div class="ev-card-grid">
+      {cards.map((card) => (
+        <a class="ev-hub-card" href={card.href} data-track="hub_card_click" data-track-location={cardLocation(card.href)}>
+          <span class="ev-source-kicker">East Valley Local</span>
+          <strong>{card.title}</strong>
+          <p>{card.blurb}</p>
+          <span class="ev-source-checked">Last checked {card.lastChecked}</span>
+        </a>
+      ))}
+    </div>
+  )
+}

@@ -1,0 +1,26 @@
+---
+interface Props {
+  text?: string;
+  audio?: string;
+}
+
+const text = Astro.props.text?.trim() ?? '';
+const audio = Astro.props.audio?.trim() ?? '';
+const showText = text.length > 0 && !/pending/i.test(text);
+const showAudio = showText && audio.length > 0 && !/pending/i.test(audio);
+---
+
+{
+  showText && (
+    <aside class="ev-from-dan" aria-label="My take">
+      <p class="eyebrow">My take</p>
+      {showAudio && (
+        <audio controls preload="metadata" data-track="audio_play" src={audio}>
+          The audio player is not available in this browser. The transcript follows.
+        </audio>
+      )}
+      {showAudio && <h3>Transcript</h3>}
+      <p>{text}</p>
+    </aside>
+  )
+}

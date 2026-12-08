@@ -1,0 +1,11 @@
+---
+interface Props {
+  /** Pending notes and empty values stay hidden. No form is rendered yet. */
+  config?: string;
+}
+
+const config = Astro.props.config?.trim() ?? '';
+const hidden = config.length === 0 || /pending|render nothing/i.test(config);
+---
+
+{!hidden && null}

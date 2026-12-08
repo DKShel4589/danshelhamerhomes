@@ -31,6 +31,7 @@ const year = new Date().getFullYear();
       <div>
         <p class="footer-label">Communities</p>
         <ul class="footer-links">
+          <li><a href="/east-valley/">East Valley Local</a></li>
           {cities.map((city) => <li><a href={`/communities/${city.slug}/`}>{city.name}</a></li>)}
         </ul>
       </div>

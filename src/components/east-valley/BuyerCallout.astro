@@ -1,0 +1,16 @@
+---
+interface Props {
+  title?: string;
+  level?: 'h2' | 'h3';
+}
+
+const { title = 'What this means for buyers', level = 'h3' } = Astro.props;
+const Heading = level === 'h2' ? 'h2' : 'h3';
+---
+
+<aside class="ev-callout">
+  <Heading>{title}</Heading>
+  <div class="ev-callout-body">
+    <slot />
+  </div>
+</aside>
