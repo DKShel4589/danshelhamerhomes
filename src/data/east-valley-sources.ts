@@ -169,8 +169,8 @@ export const eastValleySources: EastValleySource[] = [
     "url": "https://www.mesaaz.gov/files/assets/public/v/1/government/councilmtgs/12-8-26mtg/agenda-for-12.8.26.pdf",
     "type": "agenda",
     "documentDate": "2026-12-08",
-    "lastChecked": "Dec 7, 2026",
-    "howOpened": "Downloaded the agenda PDF from the City Council Meetings page and read all 13 pages. Mesa's Legistar site refused automated access, so only this PDF was used.",
+    "lastChecked": "December 9, 2026",
+    "howOpened": "Reopened the agenda PDF from the City Council Meetings page on December 9, 2026. It is still the final agenda printed December 3. It does not record the council's votes.",
     "usedIn": [
       "mesa"
     ]
@@ -182,11 +182,24 @@ export const eastValleySources: EastValleySource[] = [
     "url": "https://www.mesaaz.gov/Government/City-Council-Meetings",
     "type": "city web page",
     "documentDate": "undated",
-    "lastChecked": "Dec 7, 2026",
-    "howOpened": "Opened the live page.",
+    "lastChecked": "December 9, 2026",
+    "howOpened": "Opened the live page on December 9, 2026. It still listed the December 8 agenda and did not list approved minutes or an action agenda for that meeting.",
     "usedIn": [
       "mesa",
       "how-i-research"
+    ]
+  },
+  {
+    "id": "mesa-council-1208-legistar",
+    "document": "City Council meeting detail, December 8, 2026, 5:45 p.m. Minutes status Draft. Actions and results not available.",
+    "publisher": "City of Mesa",
+    "url": "https://mesa.legistar.com/MeetingDetail.aspx?ID=1336045&GUID=A1CEC7E3-A6E0-4B1E-AC4A-B658A6125402",
+    "type": "meeting record",
+    "documentDate": "2026-12-08",
+    "lastChecked": "December 9, 2026",
+    "howOpened": "Opened the Legistar meeting page. The banner said the minutes have not been finalized and that actions and results are not available. The Action column was blank and the Result column said Not available for every item, including each case on this page.",
+    "usedIn": [
+      "mesa"
     ]
   },
   {
