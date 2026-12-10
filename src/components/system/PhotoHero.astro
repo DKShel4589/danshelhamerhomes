@@ -14,13 +14,26 @@ interface Props {
   image: ImageMetadata;
   alt: string;
   credit: string;
-  license: string;
-  licenseUrl: string;
+  creditKind?: 'commons' | 'builder';
+  license?: string;
+  licenseUrl?: string;
   sourceUrl: string;
   eager?: boolean;
 }
 
-const { title, lede, crumbs, image, alt, credit, license, licenseUrl, sourceUrl, eager = true } = Astro.props;
+const {
+  title,
+  lede,
+  crumbs,
+  image,
+  alt,
+  credit,
+  creditKind = 'commons',
+  license = '',
+  licenseUrl = '',
+  sourceUrl,
+  eager = true,
+} = Astro.props;
 ---
 
 <section class="ds-hero">
@@ -51,7 +64,17 @@ const { title, lede, crumbs, image, alt, credit, license, licenseUrl, sourceUrl,
     <h1>{title}</h1>
     {lede && <p class="lede">{lede}</p>}
     <p class="ds-hero__credit">
-      Photo: {credit}. <a href={licenseUrl}>{license}</a>. <a href={sourceUrl}>Wikimedia Commons</a>. Not a listing.
+      {
+        creditKind === 'builder' ? (
+          <>
+            Photo: <a href={sourceUrl}>{credit}</a>. Builder photo, not a listing.
+          </>
+        ) : (
+          <>
+            Photo: {credit}. <a href={licenseUrl}>{license}</a>. <a href={sourceUrl}>Wikimedia Commons</a>. Not a listing.
+          </>
+        )
+      }
     </p>
   </div>
 </section>

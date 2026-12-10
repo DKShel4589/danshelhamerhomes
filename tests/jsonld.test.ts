@@ -171,7 +171,8 @@ test('community guides and the Mesa hub', () => {
   assert.equal(radianceMain.includes('\u2014'), false);
   assert.equal(radiance.includes('Done Deal Realty'), false);
   assert.equal(radiance.includes('Swift Home Team'), false);
-  assert.ok(radianceMain.includes('Not a home for sale'));
+  assert.ok(radianceMain.includes('D.R. Horton, drhorton.com'));
+  assert.ok(radianceMain.includes('Builder photo, not a listing.'));
   assert.ok(radiance.includes('Last checked December 10, 2026'));
   assert.equal(sitemap.includes('https://danshelhamerhomes.com/communities/queen-creek/'), false);
 

@@ -62,6 +62,7 @@ function statIcon(label: string): 'people' | 'map' | 'calendar' | 'layers' {
   image={superstitionCliffs.src}
   alt={superstitionCliffs.alt}
   credit={superstitionCliffs.credit}
+  creditKind={superstitionCliffs.creditKind}
   license={superstitionCliffs.license}
   licenseUrl={superstitionCliffs.licenseUrl}
   sourceUrl={superstitionCliffs.sourceUrl}
@@ -259,12 +260,11 @@ function statIcon(label: string): 'people' | 'map' | 'calendar' | 'layers' {
   <div class="ds-sources">
     <h2>Photo credits</h2>
     <p>
-      Hero and Radiance card: {superstitionCliffs.credit}, <a href={superstitionCliffs.licenseUrl}>{superstitionCliffs.license}</a>,
-      <a href={superstitionCliffs.sourceUrl}> source file</a>.
-      Blossom Rock card: {communityCardPhotos['/communities/blossom-rock/'].credit},
-      <a href={communityCardPhotos['/communities/blossom-rock/'].licenseUrl}>{communityCardPhotos['/communities/blossom-rock/'].license}</a>,
-      <a href={communityCardPhotos['/communities/blossom-rock/'].sourceUrl}> source file</a>.
-      These are landscapes. They are not listings.
+      City hero: {superstitionCliffs.credit}, <a href={superstitionCliffs.licenseUrl}>{superstitionCliffs.license}</a>,
+      <a href={superstitionCliffs.sourceUrl}>Wikimedia Commons</a>.
+      Blossom Rock card: <a href={communityCardPhotos['/communities/blossom-rock/'].sourceUrl}>{communityCardPhotos['/communities/blossom-rock/'].credit}</a>.
+      Radiance card: <a href={communityCardPhotos['/communities/radiance-at-superstition-vistas/'].sourceUrl}>{communityCardPhotos['/communities/radiance-at-superstition-vistas/'].credit}</a>.
+      The community photos are builder-owned. Permission to keep them here is pending. They are not listings.
     </p>
   </div>
 </Section>
