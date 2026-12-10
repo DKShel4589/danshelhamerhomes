@@ -24,6 +24,7 @@ const crumbs = [
   { label: guide.name },
 ];
 const market = guide.market;
+const verifiedLabel = guide.verifiedLabel ?? LAST_VERIFIED_LABEL;
 const jumps = [
   ...guide.sections.map((section) => ({ href: `#${section.id}`, label: section.jump })),
   { href: '#faqs', label: 'FAQs' },
@@ -46,7 +47,7 @@ const jumps = [
         ))
       }
     </dl>
-    <p class="fact-asof">Last verified {LAST_VERIFIED_LABEL}</p>
+    <p class="fact-asof">Last verified {verifiedLabel}</p>
   </div>
 </section>
 
@@ -244,7 +245,9 @@ const jumps = [
 <section class="guide-section" id="sources">
   <div class="wrap guide-copy">
     <h2>Sources and last verified</h2>
-    <p>Accessed {LAST_VERIFIED_LABEL} unless a source notes otherwise.</p>
+    <p>
+      {guide.verifiedLabel ? 'Last checked' : 'Accessed'} {verifiedLabel} unless a source notes otherwise.
+    </p>
     <ol class="source-list">
       {
         guide.sources.map((source) => (

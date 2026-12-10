@@ -5,7 +5,7 @@ export const blossomRock: CommunityGuide = {
   name: 'Blossom Rock',
   cityName: 'Apache Junction',
   citySlug: 'apache-junction',
-  cityCrumbLinks: false,
+  cityCrumbLinks: true,
   h1: 'Blossom Rock, Apache Junction, Arizona: A Local Guide',
   title: 'Blossom Rock, Apache Junction AZ: Homes | Dan Shelhamer',
   description:
@@ -16,6 +16,7 @@ export const blossomRock: CommunityGuide = {
   postalCode: '85120',
   streetAddress: '10075 Dutchman Dr',
   officialUrl: 'https://www.blossomrock.com/',
+  fromDan: 'I live in Eastmark in Mesa, a short drive from Blossom Rock.',
   quickFacts: [
     {
       label: 'Location',
@@ -48,7 +49,7 @@ export const blossomRock: CommunityGuide = {
         },
         {
           kind: 'p',
-          text: "Blossom Rock is one of the first two master-planned communities in Superstition Vistas, a large planning area in north-central Pinal County on land associated with the Arizona State Land Department. Brookfield's Superstition Vistas page says those first two communities, Blossom Rock and Radiance at Superstition Vistas (by D.R. Horton), sit on a 2,783-acre parcel in Apache Junction, close to the eastern Mesa border, just south of Elliot Road, west of Meridian Road, east of Idaho Road, and north of Ray Road. That 2,783-acre figure is for the parcel that contains both communities, not a published size for Blossom Rock alone.",
+          text: "Blossom Rock is one of the first two master-planned communities in Superstition Vistas, a large planning area in north-central Pinal County on land associated with the Arizona State Land Department. Brookfield's Superstition Vistas page says those first two communities, Blossom Rock and [Radiance at Superstition Vistas](/communities/radiance-at-superstition-vistas/) (by D.R. Horton), sit on a 2,783-acre parcel in Apache Junction, close to the eastern Mesa border, just south of Elliot Road, west of Meridian Road, east of Idaho Road, and north of Ray Road. That 2,783-acre figure is for the parcel that contains both communities, not a published size for Blossom Rock alone. The city overview is the [Apache Junction](/communities/apache-junction/) page. Radiance sits next to Blossom Rock, and subdivision names can overlap in listings, so confirm which community and which HOA a home is in.",
         },
         { kind: 'h3', text: 'History and development' },
         {
@@ -534,6 +535,8 @@ export const blossomRock: CommunityGuide = {
     { label: 'Risewell Homes', url: 'https://www.blossomrock.com/builders-models/risewell-homes/' },
   ],
   related: [
+    { href: '/communities/apache-junction/', label: 'Apache Junction' },
+    { href: '/communities/radiance-at-superstition-vistas/', label: 'Radiance at Superstition Vistas' },
     { href: '/communities/', label: 'All communities' },
     { href: '/communities/eastmark/', label: 'Eastmark' },
     { href: '/communities/cadence-at-gateway/', label: 'Cadence at Gateway' },

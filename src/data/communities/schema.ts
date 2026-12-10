@@ -115,7 +115,7 @@ export function communityJsonLd(guide: CommunityGuide): Record<string, unknown> 
       url: pageUrl,
       name: guide.title,
       description: guide.description,
-      dateModified: LAST_VERIFIED_ISO,
+      dateModified: guide.verifiedIso ?? LAST_VERIFIED_ISO,
       isPartOf: { '@id': `${site.url}/#website` },
       author: { '@id': personId },
       publisher: { '@id': businessId },

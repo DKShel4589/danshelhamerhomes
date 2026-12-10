@@ -117,5 +117,8 @@ export type CommunityGuide = {
   market?: MarketSnapshot;
   /** First-person note. The page renders nothing until this is set. */
   fromDan?: string;
+  /** Overrides the shared "last verified" line when a guide was checked on a different date. */
+  verifiedLabel?: string;
+  verifiedIso?: string;
   related: { href: string; label: string }[];
 };

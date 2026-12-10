@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
+import CityHub from '../../components/CityHub.astro';
 import CommunityGuide from '../../components/CommunityGuide.astro';
 import FinalCta from '../../components/FinalCta.astro';
 import MesaHub from '../../components/MesaHub.astro';
@@ -9,6 +10,8 @@ import PageHero from '../../components/PageHero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { communityGuides } from '../../data/communities';
 import { communityJsonLd, mesaHubJsonLd } from '../../data/communities/schema';
+import { cityHubFor } from '../../data/cities';
+import { cityHubJsonLd } from '../../data/cities/schema';
 import type { CommunityGuide as Guide } from '../../data/communities/types';
 import { cities } from '../../data/site';
 import { communityPhoto } from '../../data/photos';
@@ -40,6 +43,7 @@ interface Props {
 
 const { entry, guide } = Astro.props;
 if (!entry && !guide) throw new Error('Community route is missing its entry.');
+const cityHub = entry ? cityHubFor(entry.id) : undefined;
 
 const mesaDescription =
   'Guides to Eastmark, Las Sendas and Cadence at Gateway in Mesa, Arizona: HOAs and fees, public versus resident amenities, schools and nearby places, from Dan Shelhamer.';
@@ -53,6 +57,10 @@ if (guide) {
   title = guide.title;
   description = guide.description;
   extraSchema = communityJsonLd(guide);
+} else if (cityHub) {
+  title = cityHub.title;
+  description = cityHub.description;
+  extraSchema = cityHubJsonLd(cityHub);
 } else if (entry?.id === 'mesa') {
   title = 'Mesa Community Guides: Eastmark, Las Sendas, Cadence | Dan Shelhamer';
   description = mesaDescription;
@@ -85,6 +93,7 @@ const CityContent = cityContent?.Content;
 
 <BaseLayout title={title} description={description} noindex={noindex} extraSchema={extraSchema}>
   {guide && <CommunityGuide guide={guide} />}
+  {cityHub && <CityHub hub={cityHub} />}
   {entry?.id === 'mesa' && (
     <>
       <MesaHub />
@@ -92,7 +101,7 @@ const CityContent = cityContent?.Content;
     </>
   )}
   {
-    entry && entry.id !== 'mesa' && cityContent && photo && (
+    entry && entry.id !== 'mesa' && !cityHub && cityContent && photo && (
       <>
         <PageHero
           kicker={entry.data.title}
