@@ -17,22 +17,17 @@ const { title, text, links, id } = Astro.props;
 
 <section class="ds-section ds-section--charcoal" id={id}>
   <div class="wrap ds-cta">
-    <div>
-      <p class="ds-kicker">Next step</p>
-      <h2>{title}</h2>
-      <p>{text}</p>
-      <div class="ds-cta__actions">
-        {
-          links.map((link) => (
-            <a class:list={['btn', link.solid ? 'ds-btn-solid' : 'ds-btn-light']} href={link.href}>
-              {link.label}
-            </a>
-          ))
-        }
-      </div>
-    </div>
-    <div class="ds-portrait">
-      <p>Portrait coming soon</p>
+    <p class="ds-kicker">Next step</p>
+    <h2>{title}</h2>
+    <p>{text}</p>
+    <div class="ds-cta__actions">
+      {
+        links.map((link) => (
+          <a class:list={['btn', link.solid ? 'ds-btn-solid' : 'ds-btn-light']} href={link.href}>
+            {link.label}
+          </a>
+        ))
+      }
     </div>
   </div>
 </section>

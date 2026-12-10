@@ -31,7 +31,6 @@ export const apacheJunction: CityHub = {
     'A plain guide to Apache Junction, Arizona: city and county lines, Superstition Vistas, Blossom Rock and Radiance, from Dan Shelhamer in Eastmark.',
   intro: [
     'Apache Junction is the city at the east end of the Valley, under the Superstition Mountains. I work with buyers and sellers here.',
-    'I live in Eastmark in Mesa, a short drive from Blossom Rock.',
     'The useful question on many of these homes is not the ZIP code. It is whether the house is inside the city, in a county pocket, or in one of the new communities at Superstition Vistas. This page is the short version. The community guides go into one place at a time.',
   ],
   updatedLabel: 'December 10, 2026',

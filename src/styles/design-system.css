@@ -21,6 +21,16 @@
   }
 }
 
+.ds-section--compact {
+  padding-block: 1.75rem 0.5rem;
+}
+
+@media (min-width: 800px) {
+  .ds-section--compact {
+    padding-block: 2.25rem 0.75rem;
+  }
+}
+
 .ds-section--ivory { background: var(--bg-ivory); color: var(--obsidian); }
 .ds-section--sand { background: var(--bg-sand); color: var(--obsidian); }
 .ds-section--gray { background: var(--bg-gray); color: var(--obsidian); }
@@ -303,15 +313,8 @@
 }
 
 .ds-cta {
-  display: grid;
-  gap: 1.5rem;
-  align-items: center;
-}
-
-@media (min-width: 800px) {
-  .ds-cta {
-    grid-template-columns: 1fr 180px;
-  }
+  display: block;
+  max-width: 46rem;
 }
 
 .ds-cta p {
@@ -344,16 +347,6 @@
   border-color: var(--ivory);
 }
 
-.ds-portrait {
-  min-height: 140px;
-  border: 1px dashed rgba(247, 245, 240, 0.45);
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding: 1rem;
-  font-size: 0.85rem;
-  color: var(--stone);
-}
 
 .ds-sources {
   color: var(--muted);

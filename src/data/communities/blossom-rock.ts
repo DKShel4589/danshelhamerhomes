@@ -16,7 +16,6 @@ export const blossomRock: CommunityGuide = {
   postalCode: '85120',
   streetAddress: '10075 Dutchman Dr',
   officialUrl: 'https://www.blossomrock.com/',
-  fromDan: 'I live in Eastmark in Mesa, a short drive from Blossom Rock.',
   quickFacts: [
     {
       label: 'Location',

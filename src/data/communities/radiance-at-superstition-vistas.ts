@@ -24,7 +24,6 @@ export const radianceAtSuperstitionVistas: CommunityGuide = {
   officialUrl: builder,
   verifiedLabel: 'December 10, 2026',
   verifiedIso: '2026-12-10',
-  fromDan: 'I live in Eastmark in Mesa, a short drive from Blossom Rock.',
   quickFacts: [
     {
       label: 'Location',

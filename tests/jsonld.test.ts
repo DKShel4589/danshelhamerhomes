@@ -214,7 +214,8 @@ test('community guides and the Mesa hub', () => {
   const mesaPage = mesaGraph.find((node) => node['@type'] === 'CollectionPage');
   assert.equal(mesaPage?.name, 'Mesa Community Guides: Eastmark, Las Sendas, Cadence | Dan Shelhamer');
   assert.equal(harvest.includes('From Dan'), false);
-  assert.ok(blossom.includes('I live in Eastmark in Mesa, a short drive from Blossom Rock.'));
+  assert.equal(blossom.includes('From Dan'), false);
+  assert.equal(blossom.includes('I live in Eastmark in Mesa, a short drive from Blossom Rock.'), false);
   assert.equal(harvest.includes('final opportunity'), false);
   assert.equal(blossom.includes('final opportunity'), false);
   assert.equal(blossom.includes('30 model homes'), false);
