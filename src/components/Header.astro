@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import { communityGuides } from '../data/communities';
+import { cityHubFor } from '../data/cities';
 import { nav } from '../data/site';
 
 const current = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
@@ -26,17 +27,38 @@ const publishedCities = (await getCollection('communities'))
   .filter((entry) => !entry.data.placeholder)
   .sort((a, b) => a.data.order - b.data.order);
 
-/** Guides in published order, then city hubs that are no longer placeholders. */
-const communityMenu = [
-  ...communityGuides.map((guide) => ({
-    href: `/communities/${guide.slug}/`,
-    label: guide.name,
-  })),
-  ...publishedCities.map((entry) => ({
-    href: `/communities/${entry.id}/`,
-    label: entry.data.title,
-  })),
-];
+const hubSlugs = new Set(publishedCities.map((entry) => entry.id));
+
+type MenuLink = { href: string; label: string };
+type MenuCity = { slug: string; name: string; href?: string; links: MenuLink[] };
+
+/** Cities in guide order. Headings link only when that city page is published. */
+const menuCities: MenuCity[] = [];
+for (const guide of communityGuides) {
+  let city = menuCities.find((entry) => entry.slug === guide.citySlug);
+  if (!city) {
+    city = {
+      slug: guide.citySlug,
+      name: guide.cityName,
+      href: hubSlugs.has(guide.citySlug) ? `/communities/${guide.citySlug}/` : undefined,
+      links: [],
+    };
+    menuCities.push(city);
+  }
+  city.links.push({ href: `/communities/${guide.slug}/`, label: guide.name });
+}
+
+const queenCreek = menuCities.find((city) => city.slug === 'queen-creek');
+const encanterra = cityHubFor('queen-creek')?.neighborhoods?.find((neighborhood) => neighborhood.name === 'Encanterra');
+if (queenCreek && encanterra) {
+  queenCreek.links.push({
+    href: `/communities/queen-creek/#${encanterra.id}`,
+    label: encanterra.name,
+  });
+}
+
+const columnSplit = Math.ceil(menuCities.length / 2);
+const menuColumns = [menuCities.slice(0, columnSplit), menuCities.slice(columnSplit)];
 ---
 
 <header class="site-header">
@@ -71,13 +93,34 @@ const communityMenu = [
               </div>
               <div id="communities-menu" class="nav-menu" data-nav-menu>
                 <a href="/communities/" aria-current={currentPage('/communities/') ? 'page' : undefined}>All Communities</a>
-                {
-                  communityMenu.map((link) => (
-                    <a href={link.href} aria-current={currentPage(link.href) ? 'page' : undefined}>
-                      {link.label}
-                    </a>
-                  ))
-                }
+                <div class="nav-menu-cols">
+                  {
+                    menuColumns.map((column) => (
+                      <div class="nav-menu-col">
+                        {column.map((city) => (
+                          <div class="nav-city-group">
+                            {
+                              city.href ? (
+                                <a class="nav-city" href={city.href} aria-current={currentPage(city.href) ? 'page' : undefined}>
+                                  {city.name}
+                                </a>
+                              ) : (
+                                <span class="nav-city">{city.name}</span>
+                              )
+                            }
+                            {
+                              city.links.map((link) => (
+                                <a class="nav-community" href={link.href} aria-current={currentPage(link.href) ? 'page' : undefined}>
+                                  {link.label}
+                                </a>
+                              ))
+                            }
+                          </div>
+                        ))}
+                      </div>
+                    ))
+                  }
+                </div>
                 <div class="nav-menu-rule" role="separator"></div>
                 <a href="/east-valley/" aria-current={active('/east-valley/') ? 'page' : undefined}>East Valley Local</a>
               </div>
