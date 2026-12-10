@@ -2,6 +2,8 @@ import cliffs from '../assets/photos/communities/superstition-dutchman.jpg';
 import blossomDutch from '../assets/photos/communities/blossom-dutch-aerial.jpg';
 import blossomEntrance from '../assets/photos/communities/blossom-entrance.jpg';
 import radianceMonument from '../assets/photos/communities/radiance-monument.jpg';
+import queenCreekHall from '../assets/photos/communities/queen-creek-town-hall.jpg';
+import encanterraClub from '../assets/photos/communities/encanterra-la-casa.jpg';
 import type { ImageMetadata } from 'astro';
 
 export type PlacePhoto = {
@@ -65,4 +67,37 @@ export const guideHeroes: Record<string, PlacePhoto> = {
 export const communityCardPhotos: Record<string, PlacePhoto> = {
   '/communities/blossom-rock/': blossomEntry,
   '/communities/radiance-at-superstition-vistas/': radianceEntry,
+};
+
+/** Queen Creek Historic Town Hall. City hero only. */
+export const queenCreekTownHall: PlacePhoto = {
+  src: queenCreekHall,
+  alt: 'Queen Creek Historic Town Hall at 22350 South Ellsworth Road in Queen Creek, Arizona. Not a home for sale.',
+  credit: 'Beyond My Ken',
+  creditKind: 'commons',
+  license: 'CC BY-SA 4.0',
+  licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0',
+  sourceUrl:
+    'https://commons.wikimedia.org/wiki/File:2021_Queen_Creek_Historic_Town_Hall_from_east,_main_entrance.jpg',
+};
+
+/** La Casa club and golf course at Encanterra. Neighborhood photo only. */
+export const encanterraLaCasa: PlacePhoto = {
+  src: encanterraClub,
+  alt: 'La Casa club and the golf course at Encanterra in Queen Creek, Arizona. Builder photo, not a listing.',
+  credit: 'Shea Homes, sheahomes.com',
+  creditKind: 'builder',
+  license: '',
+  licenseUrl: '',
+  sourceUrl:
+    'https://www.sheahomes.com/new-homes/arizona/phoenix-area/queen-creek/encanterra-a-trilogy-resort-community',
+};
+
+export const cityHeroes: Record<string, PlacePhoto> = {
+  'apache-junction': superstitionCliffs,
+  'queen-creek': queenCreekTownHall,
+};
+
+export const neighborhoodPhotos: Record<string, PlacePhoto> = {
+  encanterra: encanterraLaCasa,
 };

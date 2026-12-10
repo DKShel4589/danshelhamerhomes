@@ -1,4 +1,5 @@
 ---
+import { Picture } from 'astro:assets';
 import AskDanForm from './AskDanForm.astro';
 import HomeValueForm from './HomeValueForm.astro';
 import BuyerTip from './system/BuyerTip.astro';
@@ -10,13 +11,15 @@ import Section from './system/Section.astro';
 import StatCard from './system/StatCard.astro';
 import { brokerageLine } from '../data/site';
 import type { CityHub } from '../data/cities';
-import { communityCardPhotos, superstitionCliffs } from '../data/place-photos';
+import { cityHeroes, communityCardPhotos, neighborhoodPhotos, superstitionCliffs } from '../data/place-photos';
 
 interface Props {
   hub: CityHub;
 }
 
 const { hub } = Astro.props;
+const hero = cityHeroes[hub.slug];
+if (!hero) throw new Error(`No hero photo for city hub "${hub.slug}".`);
 
 // TODO: pros/cons and cost-of-living pages are not part of this pilot. Do not link them until the pages exist.
 // Live MLS search will replace the listings block when IDX connects. Do not add listing counts or prices.
@@ -59,13 +62,13 @@ function statIcon(label: string): 'people' | 'map' | 'calendar' | 'layers' {
     { href: '/communities/', label: 'Communities' },
     { label: hub.name },
   ]}
-  image={superstitionCliffs.src}
-  alt={superstitionCliffs.alt}
-  credit={superstitionCliffs.credit}
-  creditKind={superstitionCliffs.creditKind}
-  license={superstitionCliffs.license}
-  licenseUrl={superstitionCliffs.licenseUrl}
-  sourceUrl={superstitionCliffs.sourceUrl}
+  image={hero.src}
+  alt={hero.alt}
+  credit={hero.credit}
+  creditKind={hero.creditKind}
+  license={hero.license}
+  licenseUrl={hero.licenseUrl}
+  sourceUrl={hero.sourceUrl}
 />
 
 <nav class="jump-nav" aria-label="On this page">
@@ -73,6 +76,9 @@ function statIcon(label: string): 'people' | 'map' | 'calendar' | 'layers' {
     <a href="#stats">Stats</a>
     <a href="#before-you-buy">Before you buy</a>
     <a href="#communities">Communities</a>
+    {hub.neighborhoods?.map((neighborhood) => (
+      <a href={`#${neighborhood.id}`}>{neighborhood.name}</a>
+    ))}
     <a href="#history">History</a>
     <a href="#areas">Areas</a>
     <a href="#questions">Questions</a>
@@ -88,7 +94,14 @@ function statIcon(label: string): 'people' | 'map' | 'calendar' | 'layers' {
   <h2>Quick stats</h2>
   <div class="ds-grid ds-grid--stats">
     {hub.stats.map((stat) => (
-      <StatCard label={stat.label} value={stat.value} sources={stat.sources} icon={statIcon(stat.label)} />
+      <StatCard
+        label={stat.label}
+        value={stat.value}
+        figure={stat.figure}
+        support={stat.support}
+        sources={stat.sources}
+        icon={statIcon(stat.label)}
+      />
     ))}
   </div>
   <p class="fact-asof">Last updated {hub.updatedLabel}</p>
@@ -166,6 +179,48 @@ function statIcon(label: string): 'people' | 'map' | 'calendar' | 'layers' {
 
 <CtaBlock title="Want a dated pull for one of these areas?" text={actionText} links={actions} />
 
+{
+  hub.neighborhoods?.map((neighborhood) => {
+    const photo = neighborhoodPhotos[neighborhood.id];
+    return (
+      <Section id={neighborhood.id}>
+        <p class="ds-kicker">{neighborhood.kicker}</p>
+        <h2>{neighborhood.name}</h2>
+        <div class="ds-neighborhood">
+          {photo && (
+            <figure>
+              <Picture
+                src={photo.src}
+                formats={['avif', 'webp']}
+                fallbackFormat="webp"
+                widths={[640, 960, 1280]}
+                sizes="(min-width: 800px) 46vw, 100vw"
+                alt={photo.alt}
+                loading="lazy"
+              />
+              <figcaption class="ds-neighborhood__note">
+                Photo: <a href={photo.sourceUrl}>{photo.credit}</a>. Builder photo, not a listing.
+              </figcaption>
+            </figure>
+          )}
+          <div>
+            {neighborhood.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            <p class="ds-stat__sources">
+              {neighborhood.sources.map((source, index) => (
+                <>
+                  {index > 0 && <span aria-hidden="true"> · </span>}
+                  <a href={source.url}>{source.label}</a>
+                </>
+              ))}
+            </p>
+            <BuyerTip>What to confirm. {neighborhood.confirm}</BuyerTip>
+          </div>
+        </div>
+      </Section>
+    );
+  })
+}
+
 <Section prose id="history">
   <h2>History and growth</h2>
   {hub.history.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
@@ -234,7 +289,7 @@ function statIcon(label: string): 'people' | 'map' | 'calendar' | 'layers' {
   <div class="ds-prose">
     <h2>About Dan Shelhamer</h2>
     <p>{brokerageLine}</p>
-    <p>I live in Eastmark in Mesa, a short drive from Blossom Rock.</p>
+    {hub.slug === 'apache-junction' && <p>I live in Eastmark in Mesa, a short drive from Blossom Rock.</p>}
     <p class="plain-card reviews-note"><strong>Client reviews coming soon.</strong></p>
   </div>
 </Section>
@@ -259,12 +314,47 @@ function statIcon(label: string): 'people' | 'map' | 'calendar' | 'layers' {
 <Section variant="gray">
   <div class="ds-sources">
     <h2>Photo credits</h2>
-    <p>
-      City hero: {superstitionCliffs.credit}, <a href={superstitionCliffs.licenseUrl}>{superstitionCliffs.license}</a>,
-      <a href={superstitionCliffs.sourceUrl}>Wikimedia Commons</a>.
-      Blossom Rock card: <a href={communityCardPhotos['/communities/blossom-rock/'].sourceUrl}>{communityCardPhotos['/communities/blossom-rock/'].credit}</a>.
-      Radiance card: <a href={communityCardPhotos['/communities/radiance-at-superstition-vistas/'].sourceUrl}>{communityCardPhotos['/communities/radiance-at-superstition-vistas/'].credit}</a>.
-      The community photos are builder-owned. They are not listings.
-    </p>
+    {
+      hub.slug === 'apache-junction' ? (
+        <p>
+          City hero: {superstitionCliffs.credit}, <a href={superstitionCliffs.licenseUrl}>{superstitionCliffs.license}</a>,
+          <a href={superstitionCliffs.sourceUrl}>Wikimedia Commons</a>.
+          Blossom Rock card: <a href={communityCardPhotos['/communities/blossom-rock/'].sourceUrl}>{communityCardPhotos['/communities/blossom-rock/'].credit}</a>.
+          Radiance card: <a href={communityCardPhotos['/communities/radiance-at-superstition-vistas/'].sourceUrl}>{communityCardPhotos['/communities/radiance-at-superstition-vistas/'].credit}</a>.
+          The community photos are builder-owned. They are not listings.
+        </p>
+      ) : (
+        <p>
+          City hero: {hero.credit}, <a href={hero.licenseUrl}>{hero.license}</a>,
+          <a href={hero.sourceUrl}>Wikimedia Commons</a>. Not a listing.
+          {hub.neighborhoods?.map((neighborhood) => {
+            const photo = neighborhoodPhotos[neighborhood.id];
+            return photo ? (
+              <>
+                {' '}
+                {neighborhood.name}: <a href={photo.sourceUrl}>{photo.credit}</a>. Builder photo, not a listing.
+              </>
+            ) : null;
+          })}
+        </p>
+      )
+    }
   </div>
 </Section>
+
+{
+  hub.bibliography && hub.bibliography.length > 0 && (
+    <Section>
+      <div class="ds-sources">
+        <h2>Sources</h2>
+        <ol>
+          {hub.bibliography.map((source) => (
+            <li>
+              <a href={source.url}>{source.label}</a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </Section>
+  )
+}

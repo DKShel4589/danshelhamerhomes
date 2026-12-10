@@ -11,16 +11,21 @@ interface Props {
   value: string;
   sources: Source[];
   icon: 'people' | 'map' | 'calendar' | 'layers' | 'drop' | 'mountain' | 'document' | 'compass';
+  figure?: string;
+  support?: string;
 }
 
-const { label, value, sources, icon } = Astro.props;
+const { label, value, sources, icon, figure: figureProp, support: supportProp } = Astro.props;
 const key = label.toLowerCase();
 const lead = value.match(/^[\d][\d,.]*/)?.[0];
 const rest = lead ? value.slice(lead.length).replace(/^[\s.]+/, '') : '';
 
 let figure = value;
 let support = '';
-if (key.includes('incorporat')) {
+if (figureProp) {
+  figure = figureProp;
+  support = supportProp ?? '';
+} else if (key.includes('incorporat')) {
   figure = '1978';
   support = value;
 } else if (key.includes('count')) {

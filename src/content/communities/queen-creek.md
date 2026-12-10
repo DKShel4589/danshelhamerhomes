@@ -1,11 +1,9 @@
 ---
 title: Queen Creek
-description: Dan Shelhamer works with buyers, sellers, and investors in Queen Creek, Arizona.
+description: "A plain guide to Queen Creek, Arizona: town limits, Maricopa and Pinal counties, Harvest, and Encanterra, from Dan Shelhamer."
 region: East Valley
 order: 4
-placeholder: true
+placeholder: false
 ---
 
-I work with buyers, sellers, and investors in Queen Creek. Tell me what you are trying to do, and I will help you think through the options.
-
-[Start your home search](/property-search/), [request a home valuation](/home-valuation/), or [compare ways to sell](/cash-offer/).
+The Queen Creek page is rendered from src/data/cities/queen-creek.ts. Edit that file, not this stub.

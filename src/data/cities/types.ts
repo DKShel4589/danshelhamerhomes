@@ -7,6 +7,10 @@ export type CityStat = {
   label: string;
   value: string;
   sources: SourceLink[];
+  /** Large figure. When set, the card shows this instead of parsing the value. */
+  figure?: string;
+  /** Line under the figure. When figure is set, this is the line that prints. */
+  support?: string;
 };
 
 export type CityTopic = {
@@ -38,6 +42,15 @@ export type CityFaq = {
   answer: string;
 };
 
+export type CityNeighborhood = {
+  id: string;
+  name: string;
+  kicker: string;
+  paragraphs: string[];
+  confirm: string;
+  sources: SourceLink[];
+};
+
 export type CityHub = {
   slug: string;
   name: string;
@@ -52,6 +65,10 @@ export type CityHub = {
   history: { paragraphs: string[]; sources: SourceLink[] };
   areas: CityArea[];
   faqs: CityFaq[];
+  /** Neighborhood blocks on the city page. Omit when the hub has none. */
+  neighborhoods?: CityNeighborhood[];
+  /** Quiet source list at the bottom. Omit when sources stay on each card only. */
+  bibliography?: SourceLink[];
   /** Other city hub pages. Pros/cons and cost-of-living pages are not linked until they exist. */
   otherCities: { name: string; href: string }[];
   /** Sourced fields for Place/City JSON-LD. Omit anything that is not on the page. */
