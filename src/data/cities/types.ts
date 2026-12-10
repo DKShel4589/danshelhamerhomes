@@ -42,6 +42,13 @@ export type CityFaq = {
   answer: string;
 };
 
+export type CityNeighborhoodSocial = {
+  title: string;
+  paragraphs: string[];
+  list?: string[];
+  closing?: string;
+};
+
 export type CityNeighborhood = {
   id: string;
   name: string;
@@ -49,6 +56,8 @@ export type CityNeighborhood = {
   paragraphs: string[];
   confirm: string;
   sources: SourceLink[];
+  /** Optional block after the body copy and before the source links. */
+  social?: CityNeighborhoodSocial;
 };
 
 export type CityHub = {

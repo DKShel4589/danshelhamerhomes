@@ -18,6 +18,13 @@ const servicesDate =
   'https://santanvalley.com/news/santanvalleynews/san-tan-valley-news/no-encanterra-is-not-part-of-queen-creek';
 const supremeCourt = 'https://www.azcourts.gov/Portals/0/21/MinutesCurrent/Floating%20PR_Minutes_082520.pdf';
 const hopa = 'https://www.hud.gov/sites/documents/fheo_booklet_eng.pdf';
+const trilogyLife = 'https://www.mytrilogylife.com/encanterra/';
+const trilogyClubs = 'https://www.mytrilogylife.com/encanterra/member-led-clubs/';
+const sheaNovember =
+  'https://www.sheapreferred.com/november-2026-events-at-encanterra-your-guide-to-whats-happening-this-month/';
+const sheaOctober =
+  'https://www.sheapreferred.com/encanterra-events-whats-happening-for-members-their-guests-this-october-2026/';
+const memberEvents = 'https://members.mytrilogylife.com/events';
 
 export const queenCreek: CityHub = {
   slug: 'queen-creek',
@@ -148,6 +155,42 @@ export const queenCreek: CityHub = {
         'The town\'s utility page places Encanterra south of Combs Road and east of Gantzel Road and says the town is the wastewater provider there. Where a section is age-restricted, that rule belongs to the section, not to the town. Under the federal Housing for Older Persons Act, a 55+ community generally has to keep at least 80 percent of occupied units with one resident who is 55 or older, and it has to follow its own verification policy.',
         'My parents and my in-laws both live in Encanterra, so I spend a lot of time out there with my family, and I golf the course often.',
       ],
+      social: {
+        title: 'Social life',
+        paragraphs: [
+          'When buyers ask what people do here, I start with the club. Every owner in Encanterra is a social member, with the option to upgrade to a golf membership. Non-resident memberships are not currently being accepted.',
+          'La Casa and The Algarve are the two clubs. They have Palma Kitchen & Tap, the Bodega wine bar, the Mallorca Events Center, La Cocina demo kitchen, the Santorini art studio, Alvea Spa, pools, pickleball and tennis courts, and the 18-hole golf course.',
+          'Members run more than 60 interest clubs, and many of those club events run weekly.',
+        ],
+        list: [
+          'Putters',
+          'Pickleball',
+          'Tennis',
+          'Bocce',
+          'Hiking',
+          'Walking',
+          'Cornhole',
+          'Bridge',
+          'Mahjong',
+          'Poker',
+          'Book club',
+          'Writers',
+          'Photography',
+          'Pottery',
+          'Quilting',
+          'Chorale',
+          'Culinary',
+          'Car club',
+          'RVers',
+          'Cruising',
+          'Veterans',
+          'Dog lovers',
+          'Community service league',
+          "Men's and ladies' nights out",
+        ],
+        closing:
+          'Recent lifestyle-team calendars also included Boozy Bunco, jukebox bingo, karaoke, Name That Tune, comedy night, the Encanterra Encore Series with resident performers, cooking demos, paint and sip, wine tastings, a floating sound bath, yoga, and group hikes. Holiday and family events on those calendars included a Turkey Trot, a members\' Friendsgiving, and a Grandparents\' Day pool party. I treat those as examples. The calendar changes. Most events are open to members and their guests, and many are complimentary. Members register through the member portal, and the full calendar is behind that login.',
+      },
       confirm:
         'Ask whether the home is in an all-ages section or a 55+ section, and get the current Encanterra Community Association dues and rules. Shea says to ask a community representative for those details.',
       sources: [
@@ -165,6 +208,11 @@ export const queenCreek: CityHub = {
         { label: 'Town of Queen Creek, Annexations', url: annexations },
         { label: 'Town of Queen Creek, Utility Services Exchange', url: utilityExchange },
         { label: 'HUD, Fair Housing: Equal Opportunity for All (Housing for Older Persons)', url: hopa },
+        { label: 'MyTrilogyLife, Encanterra', url: trilogyLife },
+        { label: 'MyTrilogyLife, member-led clubs', url: trilogyClubs },
+        { label: 'Shea Preferred, November 2026 events roundup', url: sheaNovember },
+        { label: 'Shea Preferred, October 2026 events roundup', url: sheaOctober },
+        { label: 'Encanterra member portal, events', url: memberEvents },
       ],
     },
   ],
