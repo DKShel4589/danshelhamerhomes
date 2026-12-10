@@ -174,7 +174,36 @@ test('community guides and the Mesa hub', () => {
   assert.ok(radianceMain.includes('D.R. Horton, drhorton.com'));
   assert.ok(radianceMain.includes('Builder photo, not a listing.'));
   assert.ok(radiance.includes('Last checked December 10, 2026'));
-  assert.equal(sitemap.includes('https://danshelhamerhomes.com/communities/queen-creek/'), false);
+  assert.ok(sitemap.includes('https://danshelhamerhomes.com/communities/queen-creek/'));
+
+  const queenCreek = fs.readFileSync(path.join(dist, 'communities', 'queen-creek', 'index.html'), 'utf8');
+  const queenMain = queenCreek.split('<main id="main">')[1]?.split('</main>')[0] ?? '';
+  assert.equal(queenMain.includes('\u2013'), false);
+  assert.equal(queenMain.includes('\u2014'), false);
+  assert.equal(queenCreek.includes('Done Deal Realty'), false);
+  assert.equal(/swift home/i.test(queenCreek), false);
+  assert.equal(queenCreek.includes('I live in Eastmark in Mesa, a short drive from Blossom Rock.'), false);
+  assert.ok(queenCreek.includes('89,770'));
+  assert.ok(queenCreek.includes('September 5, 1989'));
+  assert.ok(queenCreek.includes('Ordinance No. 712-19'));
+  assert.ok(queenCreek.includes('Encanterra is a neighborhood in the Town of Queen Creek'));
+  assert.ok(queenMain.includes('Shea Homes, sheahomes.com'));
+  assert.ok(queenMain.includes('Builder photo, not a listing.'));
+  assert.ok(queenCreek.includes('Live MLS search coming soon.'));
+  assert.equal(queenCreek.toLowerCase().includes('incantera'), false);
+  const queenGraph = jsonLdBlocks(queenCreek).flatMap((block) => {
+    const record = block as { '@graph'?: Record<string, unknown>[] };
+    return record['@graph'] ?? [record as Record<string, unknown>];
+  });
+  const queenFaq = queenGraph.find((node) => node['@type'] === 'FAQPage') as {
+    mainEntity: { name: string; acceptedAnswer: { text: string } }[];
+  };
+  assert.ok(queenFaq.mainEntity.length >= 5 && queenFaq.mainEntity.length <= 7);
+  for (const item of queenFaq.mainEntity) {
+    assert.ok(queenCreek.includes(item.acceptedAnswer.text), item.name);
+  }
+  assert.ok(queenGraph.some((node) => node['@type'] === 'City'));
+  assert.ok(queenGraph.some((node) => node['@type'] === 'BreadcrumbList'));
 
   const blossom = fs.readFileSync(path.join(dist, 'communities', 'blossom-rock', 'index.html'), 'utf8');
   assert.ok(blossom.includes('No. Blossom Rock is not an age-restricted community.'));

@@ -38,6 +38,24 @@ These files were downloaded from the builders' official community pages. They ar
 | `src/assets/photos/communities/blossom-entrance.jpg` | Apache Junction hub card for Blossom Rock. Community entry monument. | https://www.blossomrock.com/ | https://www.blossomrock.com/media/9711291/blossom-rock-community-entrance-east-valley-apache-junction-az.jpg?width=2000&quality=80 |
 | `src/assets/photos/communities/radiance-monument.jpg` | Radiance guide hero and the Apache Junction hub card for Radiance. Entry monument and streetscape. | https://www.drhorton.com/arizona/phoenix/apache-junction/radiance-at-superstition-vistas | https://www.drhorton.com/-/media/drhorton/productcatalog/584-phoenix-central/35710-radiance/357170000-radiance-65s/drone_footage_radiance_apache_junction_az_drhorton-18.jpg |
 
+## Queen Creek hub
+
+The city hero is the Queen Creek Historic Town Hall at 22350 South Ellsworth Road. It is not a photo of a home for sale.
+
+| File | Subject | Photographer | Source | License |
+| --- | --- | --- | --- | --- |
+| `src/assets/photos/communities/queen-creek-town-hall.jpg` | Queen Creek Historic Town Hall, main entrance from the east. Queen Creek hub hero only. | Beyond My Ken | https://commons.wikimedia.org/wiki/File:2021_Queen_Creek_Historic_Town_Hall_from_east,_main_entrance.jpg | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+
+Direct image URL: https://upload.wikimedia.org/wikipedia/commons/6/6c/2021_Queen_Creek_Historic_Town_Hall_from_east%2C_main_entrance.jpg
+
+## Encanterra neighborhood photo
+
+This file was downloaded from Shea Homes' official Encanterra page. It is a builder-owned copyrighted photo of the La Casa club and golf course. Permission to republish it is pending. It is not Dan's listing, and it is not a single home interior.
+
+| File | Where it is used | Source page | Direct image URL |
+| --- | --- | --- | --- |
+| `src/assets/photos/communities/encanterra-la-casa.jpg` | Queen Creek hub, Encanterra neighborhood section. La Casa club and golf course. | https://www.sheahomes.com/new-homes/arizona/phoenix-area/queen-creek/encanterra-a-trilogy-resort-community | https://embed.widencdn.net/img/sheahomes/nf22ooyus4/exact/Trilogy_Encanterra_Club_La_Casa_15.webp |
+
 ## Seller page
 
 Photographs on `/sell/`. Home interiors and exteriors from Unsplash are examples of the kind of image used in listing marketing. They are not Dan's listings, not photos of a named city, and not portraits of Dan. The Arizona photographs are of the places named in the subject column. They are not listings.

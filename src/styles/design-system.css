@@ -312,6 +312,46 @@
   color: var(--muted);
 }
 
+.ds-neighborhood {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.ds-neighborhood p {
+  max-width: 65ch;
+}
+
+.ds-neighborhood p + p,
+.ds-neighborhood .ds-stat__sources,
+.ds-neighborhood .ds-tip {
+  margin-top: 0.9rem;
+}
+
+@media (min-width: 800px) {
+  .ds-neighborhood {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    align-items: start;
+    gap: 1.75rem;
+  }
+}
+
+.ds-neighborhood figure {
+  margin: 0;
+}
+
+.ds-neighborhood img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+}
+
+.ds-neighborhood__note {
+  margin-top: 0.55rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
 .ds-cta {
   display: block;
   max-width: 46rem;

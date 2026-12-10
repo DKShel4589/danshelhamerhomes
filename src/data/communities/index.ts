@@ -47,6 +47,7 @@ export const communityGroups: { name: string; href?: string; guides: CommunityGu
   },
   {
     name: 'Queen Creek',
+    href: '/communities/queen-creek/',
     guides: communityGuides.filter((guide) => guide.citySlug === 'queen-creek'),
   },
   {
