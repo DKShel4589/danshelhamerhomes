@@ -12,6 +12,20 @@
   status = 301
   force = true
 
+# Instagram bio short link. /events/this-weekend/ is the stable guide URL.
+# Weekly content is swapped in that page. The short link stays put.
+[[redirects]]
+  from = "/local-events"
+  to = "/events/this-weekend/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/local-events/"
+  to = "/events/this-weekend/"
+  status = 302
+  force = true
+
 # Market Insights used to live at /blog.
 [[redirects]]
   from = "/blog"
