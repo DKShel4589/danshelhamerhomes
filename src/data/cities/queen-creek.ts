@@ -27,7 +27,7 @@ export const queenCreek: CityHub = {
     'A plain guide to Queen Creek, Arizona: town limits, Maricopa and Pinal counties, Harvest, and Encanterra, from Dan Shelhamer.',
   intro: [
     'Queen Creek is a town on the southeast side of the Valley, in Maricopa County and Pinal County. I work with buyers and sellers here.',
-    'The town limits and a Queen Creek mailing address are two different things. The town says ZIP codes are drawn for mail delivery, and they do not always follow the incorporated boundary. This page is the short version. The Harvest guide and the Queen Creek what\'s-coming page go into those pieces.',
+    'This page is the short version. The Harvest guide and the Queen Creek what\'s-coming page go into those pieces.',
   ],
   updatedLabel: 'December 10, 2026',
   stats: [
@@ -69,8 +69,8 @@ export const queenCreek: CityHub = {
     {
       title: 'Town limits and ZIP codes',
       paragraphs: [
-        'The town says it often hears from people in unincorporated Pinal County and Maricopa County who use a Queen Creek mailing address and expect town water, sewer, trash, library, police, or fire service. The town says it generally provides those services inside the incorporated limits.',
-        'ZIP codes come from the Postal Service, for mail delivery. The town says Queen Creek ZIP code boundaries do not always match the incorporated boundary. Homes in 85212 and 85143 may have a mailing address that says Queen Creek even though those ZIP codes are outside the town limits. The town also says its water service area and its planning area extend past the incorporated boundary.',
+        'The town limits and a Queen Creek mailing address are two different things. The town says it often hears from people in unincorporated Pinal County and Maricopa County who use a Queen Creek mailing address and expect town water, sewer, trash, library, police, or fire service. The town says it generally provides those services inside the incorporated limits.',
+        'The town says ZIP codes are drawn for mail delivery, and they do not always follow the incorporated boundary. Homes in 85212 and 85143 may have a mailing address that says Queen Creek even though those ZIP codes are outside the town limits. The town also says its water service area and its planning area extend past the incorporated boundary.',
       ],
       confirm:
         'Confirm the specific address on the town\'s incorporated-boundary map, or call the town at 480-358-3000. A ZIP code is the wrong test.',
@@ -144,7 +144,7 @@ export const queenCreek: CityHub = {
         'Encanterra is a neighborhood in the Town of Queen Creek, in the Pinal County part of town. Property taxes are billed by Pinal County. Shea Homes directs property tax questions to the Pinal County Assessor, and the town\'s annexation page says annexation does not change the county.',
         'The Town Council adopted Ordinance No. 712-19 on October 16, 2019, annexing about 755 acres along Combs Road and Gantzel Road, including Encanterra. Town services began December 19, 2019. On August 25, 2020, the Arizona Supreme Court denied review of the residents\' challenge, CV-20-0076-PR.',
         'Shea Homes builds Encanterra and markets it as a Trilogy resort community. Shea calls it a partial 55+ resort community: select neighborhoods are 55+, and the community also has homes for all ages. Shea describes a gated entry, two clubs named La Casa and The Algarve, restaurants, event spaces, pools, a spa, sports courts including pickleball, and a championship 18-hole golf course. Shea says La Casa is about 60,000 square feet of indoor and outdoor space, and The Algarve is 8,000 square feet.',
-        'The association on Shea\'s page is the Encanterra Community Association. Shea says to ask a community representative for the dues and details. The sales office listed on that page is 1035 East Combs Road, Queen Creek, AZ 85140. That is the sales office address. It is not a claim that every home uses a Queen Creek mailing address.',
+        'The association on Shea\'s page is the Encanterra Community Association. Shea says to ask a community representative for the dues and details. The sales office listed on that page is 1035 East Combs Road, Queen Creek, AZ 85140.',
         'The town\'s utility page places Encanterra south of Combs Road and east of Gantzel Road and says the town is the wastewater provider there. Where a section is age-restricted, that rule belongs to the section, not to the town. Under the federal Housing for Older Persons Act, a 55+ community generally has to keep at least 80 percent of occupied units with one resident who is 55 or older, and it has to follow its own verification policy.',
       ],
       confirm:
