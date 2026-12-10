@@ -1,4 +1,5 @@
 ---
+import '../../styles/weekend-events.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { brokerageLine } from '../../data/site';
 import {
@@ -10,6 +11,7 @@ import {
   weekendIntro,
   weekendTitle,
   weekendVerifiedLabel,
+  type WeekendEvent,
 } from '../../data/events/2026-12-11-weekend';
 
 const current = weekendGuideIsCurrent();
@@ -18,179 +20,152 @@ const title = current ? weekendTitle : 'This weekend in the East Valley';
 const description = current
   ? weekendIntro
   : weekendEndedMessage;
+
+const datedTitle = weekendTitle.match(/^(.*)\s+(\([^)]+\))$/);
+const dayTones = ['coral', 'teal', 'green', 'gold'] as const;
+
+function dayId(heading: string): string {
+  return heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+
+function dayBadge(heading: string): string {
+  return heading.match(/Dec\. \d+/)?.[0] ?? '';
+}
+
+function eventChips(event: WeekendEvent): string[] {
+  const text = `${event.name} ${event.description}`;
+  const chips: string[] = [];
+  if (event.free === true) chips.push('Free');
+  if (/holiday|christmas|santa|lights|jingle/i.test(text)) chips.push('Holiday');
+  if (/\bfamily\b/i.test(text)) chips.push('Family');
+  if (/music|performance|singalong|film|screening/i.test(text)) chips.push('Music');
+  if (/food|cocoa|drink|snack/i.test(text)) chips.push('Food');
+  return chips;
+}
 ---
 
 <BaseLayout title={title} description={description} extraSchema={schema}>
-  {
-    current ? (
-      <>
-        <section class="page-hero">
+  <div class="we-guide">
+    {
+      current ? (
+        <>
+          <section class="page-hero we-hero">
+            <div class="wrap">
+              <nav class="crumb" aria-label="Breadcrumb">
+                <a href="/">Home</a>
+                <span aria-hidden="true"> / </span>
+                <span>This weekend</span>
+              </nav>
+              <h1 class="weekend-title">
+                {
+                  datedTitle ? (
+                    <>
+                      {datedTitle[1]} <span class="we-dates">{datedTitle[2]}</span>
+                    </>
+                  ) : (
+                    weekendTitle
+                  )
+                }
+              </h1>
+              <p class="lede">{weekendIntro}</p>
+            </div>
+            <svg class="we-hero__art" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+              <circle class="we-hero__sun" cx="1188" cy="78" r="46" fill="#ffe7a3" />
+              <path fill="#0f5132" d="M0 150c120-36 210-8 320 6 90 12 150-28 250-18 110 12 160 48 270 36 100-12 150-40 250-24 90 14 160 40 350 18v52H0z" />
+              <path fill="#0b3d26" d="M180 168c8-46 14-78 14-78s8 30 16 78h-8c2-28 4-48 4-48s-2 22-6 48h-20zm520 8c10-62 16-96 16-96s6 34 14 96h-8c2-36 4-60 4-60s-2 26-6 60h-20zm-40 0c6-28 8-40 8-40s4 14 8 40h-16z" />
+            </svg>
+          </section>
+          <section class="section">
+            <div class="wrap">
+              <nav class="we-days" aria-label="Days">
+                {
+                  weekendGroups.map((group) => (
+                    <a href={`#${dayId(group.heading)}`}>{group.heading}</a>
+                  ))
+                }
+              </nav>
+              {
+                weekendGroups.map((group, index) => (
+                  <div class={`we-day we-day--${dayTones[index % dayTones.length]}`} id={dayId(group.heading)}>
+                    <div class="we-day__head">
+                      {dayBadge(group.heading) && <span class="we-badge">{dayBadge(group.heading)}</span>}
+                      <h2>{group.heading}</h2>
+                    </div>
+                    <div class="we-grid">
+                      {group.events.map((event) => (
+                        <article class="we-card">
+                          {eventChips(event).length > 0 && (
+                            <div class="we-chips">
+                              {eventChips(event).map((chip) => (
+                                <span class={`we-chip we-chip--${chip.toLowerCase()}`}>{chip}</span>
+                              ))}
+                            </div>
+                          )}
+                          <h3>{event.name}</h3>
+                          <p>
+                            <span class="event-label">When.</span> {event.when}
+                          </p>
+                          <p>
+                            <span class="event-label">Where.</span> {event.where}
+                          </p>
+                          <p>
+                            <span class="event-label">Cost.</span> {event.cost}
+                          </p>
+                          <p>{event.description}</p>
+                          <div class="event-actions">
+                            <a class="btn btn-secondary" href={event.url} target="_blank" rel="noopener">
+                              Official link
+                            </a>
+                            <p class="event-verified">Last verified {weekendVerifiedLabel}</p>
+                          </div>
+                        </article>
+                      ))}
+                    </div>
+                  </div>
+                ))
+              }
+              <div class="we-markets">
+                <h2>Saturday and Sunday morning farmers markets</h2>
+                <ul class="market-list">
+                  {farmersMarkets.map((market) => (
+                    <li>
+                      <a href={market.url} target="_blank" rel="noopener">
+                        {market.name}
+                      </a>
+                      , {market.when}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div class="we-note">
+                <p>
+                  Last verified {weekendVerifiedLabel}. Times and prices can change, so check the official link before you go.
+                </p>
+                <p>
+                  <a class="text-link" href="/contact/">
+                    Want help finding a home near any of these spots? Let's talk.
+                  </a>
+                </p>
+                <p class="event-byline">{brokerageLine}</p>
+              </div>
+            </div>
+          </section>
+        </>
+      ) : (
+        <section class="page-hero we-hero">
           <div class="wrap">
             <nav class="crumb" aria-label="Breadcrumb">
               <a href="/">Home</a>
               <span aria-hidden="true"> / </span>
               <span>This weekend</span>
             </nav>
-            <h1 class="weekend-title">{weekendTitle}</h1>
-            <p class="lede">{weekendIntro}</p>
+            <h1 class="weekend-title">{weekendEndedMessage}</h1>
+            <p class="lede">
+              <a class="text-link" href="/communities/">Browse communities</a>
+            </p>
           </div>
         </section>
-        <section class="section">
-          <div class="wrap">
-            {
-              weekendGroups.map((group) => (
-                <div class="weekend-day">
-                  <h2>{group.heading}</h2>
-                  <div class="weekend-grid">
-                    {group.events.map((event) => (
-                      <article class="plain-card event-card">
-                        <h3>{event.name}</h3>
-                        <p>
-                          <span class="event-label">When.</span> {event.when}
-                        </p>
-                        <p>
-                          <span class="event-label">Where.</span> {event.where}
-                        </p>
-                        <p>
-                          <span class="event-label">Cost.</span> {event.cost}
-                        </p>
-                        <p>{event.description}</p>
-                        <div class="event-actions">
-                          <a class="btn btn-secondary" href={event.url} target="_blank" rel="noopener">
-                            Official link
-                          </a>
-                          <p class="event-verified">Last verified {weekendVerifiedLabel}</p>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
-                </div>
-              ))
-            }
-            <div class="weekend-day">
-              <h2>Saturday and Sunday morning farmers markets</h2>
-              <ul class="market-list">
-                {farmersMarkets.map((market) => (
-                  <li>
-                    <a href={market.url} target="_blank" rel="noopener">
-                      {market.name}
-                    </a>
-                    , {market.when}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div class="weekend-note">
-              <p>
-                Last verified {weekendVerifiedLabel}. Times and prices can change, so check the official link before you go.
-              </p>
-              <p>
-                <a class="text-link" href="/contact/">
-                  Want help finding a home near any of these spots? Let's talk.
-                </a>
-              </p>
-              <p class="event-byline">{brokerageLine}</p>
-            </div>
-          </div>
-        </section>
-      </>
-    ) : (
-      <section class="page-hero">
-        <div class="wrap">
-          <nav class="crumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
-            <span aria-hidden="true"> / </span>
-            <span>This weekend</span>
-          </nav>
-          <h1 class="weekend-title">{weekendEndedMessage}</h1>
-          <p class="lede">
-            <a class="text-link" href="/communities/">Browse communities</a>
-          </p>
-        </div>
-      </section>
-    )
-  }
-</BaseLayout>
-
-<style>
-  .weekend-title {
-    max-width: 22ch;
-    font-size: clamp(2.35rem, 5vw, 4.15rem);
-  }
-
-  .weekend-day {
-    margin-top: 2.75rem;
-  }
-
-  .weekend-day:first-child {
-    margin-top: 0;
-  }
-
-  .weekend-day h2 {
-    font-size: clamp(1.8rem, 3vw, 2.4rem);
-    margin-bottom: 1rem;
-  }
-
-  .weekend-grid {
-    display: grid;
-    gap: 1rem;
-  }
-
-  .event-card {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .event-card h3 {
-    font-size: clamp(1.55rem, 2.4vw, 1.9rem);
-    margin-bottom: 0.65rem;
-  }
-
-  .event-card p + p {
-    margin-top: 0.4rem;
-  }
-
-  .event-actions {
-    margin-top: auto;
-    padding-top: 0.95rem;
-  }
-
-  .event-verified {
-    margin-top: 0.75rem;
-    font-size: 0.85rem;
-  }
-
-  .market-list {
-    margin: 0;
-    padding-left: 1.15rem;
-    display: grid;
-    gap: 0.55rem;
-  }
-
-  .market-list a {
-    font-weight: 600;
-    text-underline-offset: 0.16em;
-  }
-
-  .weekend-note {
-    margin-top: 2.75rem;
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--line);
-    max-width: 42rem;
-  }
-
-  .weekend-note p + p {
-    margin-top: 0.75rem;
-  }
-
-  .event-byline {
-    color: var(--muted);
-    font-size: 0.92rem;
-  }
-
-  @media (min-width: 800px) {
-    .weekend-grid {
-      grid-template-columns: 1fr 1fr;
+      )
     }
-  }
-</style>
+  </div>
+</BaseLayout>

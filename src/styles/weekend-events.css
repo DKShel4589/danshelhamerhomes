@@ -1,0 +1,303 @@
+/* Weekend guide only. Imported by src/pages/events/this-weekend.astro.
+   Hero art is original SVG and CSS. It is not a photograph of a place or a listing. */
+
+.we-guide {
+  --we-coral: #9a3412;
+  --we-coral-soft: #fde4d8;
+  --we-gold: #8a5a00;
+  --we-gold-soft: #fff1c2;
+  --we-teal: #0c4f57;
+  --we-teal-soft: #d7f4f5;
+  --we-green: #0f5132;
+  --we-green-soft: #d9f3e4;
+  --we-ink: #202321;
+  --we-ivory: #f7f5f0;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(242, 193, 78, 0.18), transparent 28%),
+    radial-gradient(circle at 90% 0%, rgba(196, 83, 42, 0.12), transparent 32%),
+    var(--we-ivory);
+}
+
+.we-guide .we-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2.4rem, 6vw, 4.4rem) 0 0;
+  border-bottom: 0;
+  color: var(--we-ivory);
+  background:
+    linear-gradient(165deg, #12343c 0%, #1d5c62 38%, #c4532a 72%, #e7b043 100%);
+}
+
+.we-guide .we-hero .wrap {
+  position: relative;
+  z-index: 1;
+  padding-bottom: clamp(4.5rem, 10vw, 7rem);
+}
+
+.we-guide .we-hero .crumb,
+.we-guide .we-hero .crumb a,
+.we-guide .we-hero h1,
+.we-guide .we-hero .lede,
+.we-guide .we-hero .lede a {
+  color: var(--we-ivory);
+}
+
+.we-guide .we-hero .crumb a {
+  border-bottom: 1px solid rgba(247, 245, 240, 0.55);
+}
+
+.we-guide .weekend-title {
+  max-width: 16ch;
+  font-size: clamp(2.7rem, 8vw, 5.4rem);
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.we-guide .we-dates {
+  display: block;
+  margin-top: 0.35rem;
+  color: #ffe7a3;
+  font-size: clamp(1.7rem, 4.5vw, 3.1rem);
+  line-height: 1.05;
+}
+
+.we-guide .we-hero .lede {
+  max-width: 38rem;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.we-hero__art {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: clamp(7rem, 18vw, 11rem);
+  display: block;
+}
+
+.we-days {
+  display: flex;
+  gap: 0.55rem;
+  margin: -1.4rem 0 0.4rem;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+  scroll-snap-type: x mandatory;
+}
+
+.we-days a {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  padding: 0.55rem 0.85rem;
+  border-radius: 999px;
+  background: var(--we-ink);
+  color: var(--we-ivory);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.we-days a:nth-child(4n + 1) { background: var(--we-coral); }
+.we-days a:nth-child(4n + 2) { background: var(--we-teal); }
+.we-days a:nth-child(4n + 3) { background: var(--we-green); }
+.we-days a:nth-child(4n + 4) { background: #e0a106; color: #1c1404; }
+
+.we-day {
+  margin-top: 2.4rem;
+  scroll-margin-top: 5.5rem;
+}
+
+.we-day__head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.we-badge {
+  display: grid;
+  place-items: center;
+  min-width: 4.6rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.9rem;
+  background: var(--day, var(--we-coral));
+  color: var(--we-ivory);
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.we-day--gold .we-badge {
+  color: #1c1404;
+}
+
+.we-day h2 {
+  margin: 0;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+.we-grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.we-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.05rem 1.05rem 1.1rem;
+  background: #fffdf8;
+  border: 1px solid rgba(32, 35, 33, 0.08);
+  border-top: 5px solid var(--day, var(--we-coral));
+  border-radius: 1.05rem;
+  box-shadow: 0 10px 24px rgba(32, 35, 33, 0.06);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.we-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 30px rgba(32, 35, 33, 0.12);
+}
+
+.we-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.7rem;
+}
+
+.we-chip {
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.we-chip--free { background: var(--we-green-soft); color: var(--we-green); }
+.we-chip--holiday { background: var(--we-coral-soft); color: var(--we-coral); }
+.we-chip--family { background: var(--we-gold-soft); color: var(--we-gold); }
+.we-chip--music { background: var(--we-teal-soft); color: var(--we-teal); }
+.we-chip--food { background: #ffe4d2; color: #7a3412; }
+
+.we-card h3 {
+  margin: 0 0 0.65rem;
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+}
+
+.we-card p + p {
+  margin-top: 0.4rem;
+}
+
+.we-card .event-label {
+  color: var(--day-ink, var(--we-coral));
+}
+
+.we-card .event-actions {
+  margin-top: auto;
+  padding-top: 0.95rem;
+}
+
+.we-card .btn {
+  background: var(--we-ink);
+  color: var(--we-ivory);
+  border-color: var(--we-ink);
+}
+
+.we-card .btn:hover {
+  background: var(--day, var(--we-coral));
+  border-color: var(--day, var(--we-coral));
+  color: var(--we-ivory);
+}
+
+.we-day--gold .we-card .btn:hover {
+  color: #1c1404;
+}
+
+.we-card .event-verified {
+  margin-top: 0.75rem;
+  color: #4d564c;
+  font-size: 0.85rem;
+}
+
+.we-markets {
+  margin-top: 2.4rem;
+  padding: 1.2rem 1.1rem 1.3rem;
+  border-radius: 1.15rem;
+  background: linear-gradient(160deg, #e7f7ef, #fff6df);
+  border: 1px solid rgba(15, 81, 50, 0.16);
+}
+
+.we-markets h2 {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.we-guide .market-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.we-guide .market-list a {
+  font-weight: 700;
+  color: var(--we-green);
+  text-underline-offset: 0.16em;
+}
+
+.we-note {
+  margin-top: 2.4rem;
+  padding: 1.15rem 1.1rem;
+  max-width: 42rem;
+  border-radius: 1rem;
+  background: #fff;
+  border: 1px solid rgba(32, 35, 33, 0.08);
+}
+
+.we-note p + p {
+  margin-top: 0.75rem;
+}
+
+.we-note .event-byline {
+  color: #4d564c;
+  font-size: 0.92rem;
+}
+
+.we-day--coral { --day: var(--we-coral); --day-ink: var(--we-coral); }
+.we-day--teal { --day: var(--we-teal); --day-ink: var(--we-teal); }
+.we-day--green { --day: var(--we-green); --day-ink: var(--we-green); }
+.we-day--gold { --day: #e0a106; --day-ink: var(--we-gold); }
+
+@media (min-width: 800px) {
+  .we-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .we-hero__sun {
+    transform-origin: center;
+    animation: we-sun 7s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes we-sun {
+  from { transform: translateY(0); }
+  to { transform: translateY(8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .we-card,
+  .we-hero__sun {
+    animation: none;
+    transition: none;
+  }
+
+  .we-card:hover {
+    transform: none;
+  }
+}
