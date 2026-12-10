@@ -153,7 +153,6 @@ export const queenCreek: CityHub = {
         'Shea Homes builds Encanterra and markets it as a Trilogy resort community. Shea calls it a partial 55+ resort community: select neighborhoods are 55+, and the community also has homes for all ages. Shea describes a gated entry, two clubs named La Casa and The Algarve, restaurants, event spaces, pools, a spa, sports courts including pickleball, and a championship 18-hole golf course. Shea says La Casa is about 60,000 square feet of indoor and outdoor space, and The Algarve is 8,000 square feet.',
         'The association on Shea\'s page is the Encanterra Community Association. Shea says to ask a community representative for the dues and details. The sales office listed on that page is 1035 East Combs Road, Queen Creek, AZ 85140.',
         'The town\'s utility page places Encanterra south of Combs Road and east of Gantzel Road and says the town is the wastewater provider there. Where a section is age-restricted, that rule belongs to the section, not to the town. Under the federal Housing for Older Persons Act, a 55+ community generally has to keep at least 80 percent of occupied units with one resident who is 55 or older, and it has to follow its own verification policy.',
-        'My parents and my in-laws both live in Encanterra, so I spend a lot of time out there with my family, and I golf the course often.',
       ],
       social: {
         title: 'Social life',
@@ -191,6 +190,9 @@ export const queenCreek: CityHub = {
         closing:
           'Recent lifestyle-team calendars also included Boozy Bunco, jukebox bingo, karaoke, Name That Tune, comedy night, the Encanterra Encore Series with resident performers, cooking demos, paint and sip, wine tastings, a floating sound bath, yoga, and group hikes. Holiday and family events on those calendars included a Turkey Trot, a members\' Friendsgiving, and a Grandparents\' Day pool party. I treat those as examples. The calendar changes. Most events are open to members and their guests, and many are complimentary. Members register through the member portal, and the full calendar is behind that login.',
       },
+      after: [
+        'My parents and my in-laws both live in Encanterra, so I spend a lot of time out there with my family, and I golf the course often.',
+      ],
       confirm:
         'Ask whether the home is in an all-ages section or a 55+ section, and get the current Encanterra Community Association dues and rules. Shea says to ask a community representative for those details.',
       sources: [

@@ -54,9 +54,11 @@ export type CityNeighborhood = {
   name: string;
   kicker: string;
   paragraphs: string[];
+  /** Paragraphs after an optional social block and before the source links. */
+  after?: string[];
   confirm: string;
   sources: SourceLink[];
-  /** Optional block after the body copy and before the source links. */
+  /** Optional block after the body copy and before any closing paragraphs. */
   social?: CityNeighborhoodSocial;
 };
 

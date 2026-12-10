@@ -325,7 +325,8 @@
 .ds-neighborhood p + p,
 .ds-neighborhood .ds-stat__sources,
 .ds-neighborhood .ds-tip,
-.ds-neighborhood .ds-social {
+.ds-neighborhood .ds-social,
+.ds-neighborhood .ds-social + p {
   margin-top: 0.9rem;
 }
 

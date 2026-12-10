@@ -217,6 +217,7 @@ function statIcon(label: string): 'people' | 'map' | 'calendar' | 'layers' {
                 {neighborhood.social.closing && <p>{neighborhood.social.closing}</p>}
               </div>
             )}
+            {neighborhood.after?.map((paragraph) => <p>{paragraph}</p>)}
             <p class="ds-stat__sources">
               {neighborhood.sources.map((source, index) => (
                 <>
