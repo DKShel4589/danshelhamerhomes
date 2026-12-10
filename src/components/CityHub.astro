@@ -1,6 +1,7 @@
 ---
 import { Picture } from 'astro:assets';
 import AskDanForm from './AskDanForm.astro';
+import ClientReviews from './ClientReviews.astro';
 import HomeValueForm from './HomeValueForm.astro';
 import BuyerTip from './system/BuyerTip.astro';
 import CommunityCard from './system/CommunityCard.astro';
@@ -303,9 +304,10 @@ function statIcon(label: string): 'people' | 'map' | 'calendar' | 'layers' {
     <h2>About Dan Shelhamer</h2>
     <p>{brokerageLine}</p>
     {hub.slug === 'apache-junction' && <p>I live in Eastmark in Mesa, a short drive from Blossom Rock.</p>}
-    <p class="plain-card reviews-note"><strong>Client reviews coming soon.</strong></p>
   </div>
 </Section>
+
+<ClientReviews limit={3} showAllLink />
 
 <section class="section" style="padding-top: 0;">
   <div class="wrap-narrow lead-forms">

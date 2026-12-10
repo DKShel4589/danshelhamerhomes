@@ -678,6 +678,29 @@ body.nav-open .nav-toggle__icon::after {
   border-bottom: 1px solid var(--bronze);
 }
 
+.review-all {
+  margin: 1.35rem 0 0;
+}
+
+.review-all a {
+  font-weight: 600;
+  color: var(--obsidian);
+  text-decoration: none;
+  border-bottom: 1px solid var(--bronze);
+}
+
+@media (min-width: 720px) and (max-width: 1099px) {
+  .review-grid--three > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1100px) {
+  .review-grid--three {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
 .review-stars {
   margin: 0;
   color: var(--bronze);
