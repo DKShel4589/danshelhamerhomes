@@ -4,10 +4,19 @@ import { googleReviewsUrl, site } from '../data/site';
 
 interface Props {
   showHeading?: boolean;
+  /** When set, show this many reviews. City pages use 3. Home and /reviews/ omit it. */
+  limit?: number;
+  showAllLink?: boolean;
 }
 
-const { showHeading = true } = Astro.props;
-const reviews = site.reviews.filter((review) => !review.placeholder && review.quote.trim());
+const { showHeading = true, limit, showAllLink = false } = Astro.props;
+const published = site.reviews.filter((review) => !review.placeholder && review.quote.trim());
+const preferredNames = ['Jerry Samson', 'Carol W.', 'Linda Carter'];
+const preferred = preferredNames
+  .map((name) => published.find((review) => review.name === name))
+  .filter((review) => review !== undefined);
+const reviews =
+  limit === 3 && preferred.length === 3 ? preferred : limit ? published.slice(0, limit) : published;
 ---
 
 {
@@ -24,9 +33,14 @@ const reviews = site.reviews.filter((review) => !review.placeholder && review.qu
           Reviews from clients I helped earlier in my career, while I was with a previous team. These are their words, unedited.{' '}
           <a href={googleReviewsUrl} rel="noopener noreferrer">View on Google</a>
         </p>
-        <div class="review-grid">
+        <div class:list={['review-grid', limit === 3 && 'review-grid--three']}>
           {reviews.map((review) => <ReviewCard review={review} />)}
         </div>
+        {showAllLink && (
+          <p class="review-all">
+            <a href="/reviews/">Read all reviews</a>
+          </p>
+        )}
       </div>
     </section>
   )
