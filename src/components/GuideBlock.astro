@@ -1,4 +1,5 @@
 ---
+import BuyerTip from './system/BuyerTip.astro';
 import Inline from './Inline.astro';
 import type { Block } from '../data/communities/types';
 
@@ -41,4 +42,4 @@ const { block } = Astro.props;
     </div>
   )
 }
-{block.kind === 'note' && <p class="note"><Inline text={block.text} /></p>}
+{block.kind === 'note' && <BuyerTip><Inline text={block.text} /></BuyerTip>}

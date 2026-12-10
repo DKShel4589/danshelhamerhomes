@@ -3,7 +3,10 @@ import AskDanForm from './AskDanForm.astro';
 import HomeValueForm from './HomeValueForm.astro';
 import Inline from './Inline.astro';
 import ListingAlertForm from './ListingAlertForm.astro';
+import CtaBlock from './system/CtaBlock.astro';
 import PageHero from './PageHero.astro';
+import PhotoHero from './system/PhotoHero.astro';
+import { guideHeroes } from '../data/place-photos';
 import WeekendEmailForm from './WeekendEmailForm.astro';
 import { currentEvents } from '../data/communities/events';
 import { ARMLS_SOURCE_LINE, LAST_VERIFIED_LABEL, daysLabel, money, pricePerSqFt, sizeSentence } from '../data/communities/format';
@@ -25,6 +28,13 @@ const crumbs = [
 ];
 const market = guide.market;
 const verifiedLabel = guide.verifiedLabel ?? LAST_VERIFIED_LABEL;
+const hero = guideHeroes[guide.slug];
+const guideActions = [
+  { href: '/property-search/', label: 'Browse homes', solid: true },
+  { href: '/contact/', label: 'Ask Dan a question' },
+  { href: '/home-valuation/', label: "What's my home worth" },
+  { href: '/cash-offer/', label: 'Compare listing vs cash offer' },
+];
 const jumps = [
   ...guide.sections.map((section) => ({ href: `#${section.id}`, label: section.jump })),
   { href: '#faqs', label: 'FAQs' },
@@ -33,14 +43,30 @@ const jumps = [
 
 ---
 
-<PageHero kicker={guide.name} title={guide.h1} lede={guide.intro} crumbs={crumbs} longTitle={true} />
+{
+  hero ? (
+    <PhotoHero
+      title={guide.h1}
+      lede={guide.intro}
+      crumbs={crumbs}
+      image={hero.src}
+      alt={hero.alt}
+      credit={hero.credit}
+      license={hero.license}
+      licenseUrl={hero.licenseUrl}
+      sourceUrl={hero.sourceUrl}
+    />
+  ) : (
+    <PageHero kicker={guide.name} title={guide.h1} lede={guide.intro} crumbs={crumbs} longTitle={true} />
+  )
+}
 
 <section class="fact-band" aria-label="Quick facts">
   <div class="wrap">
     <dl class="fact-grid">
       {
         guide.quickFacts.map((fact) => (
-          <div>
+          <div class="ds-stat">
             <dt>{fact.label}</dt>
             <dd><Inline text={fact.value} /></dd>
           </div>
@@ -199,7 +225,7 @@ const jumps = [
 <section class="guide-section" id="faqs">
   <div class="wrap guide-copy">
     <h2>Frequently asked questions</h2>
-    <div class="faq-list">
+    <div class="faq-list ds-faq">
       {
         guide.faqs.map((faq) => (
           <details>
@@ -211,6 +237,12 @@ const jumps = [
     </div>
   </div>
 </section>
+
+<CtaBlock
+  title={`Talk with me about ${guide.name}.`}
+  text="Browse homes, ask a question, or request a home value. I can also compare a listing with a cash offer."
+  links={guideActions}
+/>
 
 <section class="guide-section" id="ask-dan">
   <div class="wrap-narrow lead-forms">
@@ -242,8 +274,8 @@ const jumps = [
   </div>
 </section>
 
-<section class="guide-section" id="sources">
-  <div class="wrap guide-copy">
+<section class="guide-section ds-section ds-section--gray" id="sources">
+  <div class="wrap guide-copy ds-sources">
     <h2>Sources and last verified</h2>
     <p>
       {guide.verifiedLabel ? 'Last checked' : 'Accessed'} {verifiedLabel} unless a source notes otherwise.

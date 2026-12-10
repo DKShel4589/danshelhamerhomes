@@ -1,0 +1,37 @@
+---
+import Icon from './Icon.astro';
+
+interface Source {
+  label: string;
+  url: string;
+}
+
+interface Props {
+  label: string;
+  value: string;
+  sources: Source[];
+  icon: 'people' | 'map' | 'calendar' | 'layers' | 'drop' | 'mountain' | 'document' | 'compass';
+}
+
+const { label, value, sources, icon } = Astro.props;
+const lead = value.match(/^[\d][\d,.]*/)?.[0];
+const rest = lead && value.slice(lead.length).replace(/^[\s.]+/, '');
+const showLead = Boolean(lead && lead.length <= 16);
+---
+
+<article class="ds-stat">
+  <Icon name={icon} />
+  <p class="ds-kicker">{label}</p>
+  {showLead ? <p class="ds-stat__value">{lead}</p> : <p class={value.length < 32 ? 'ds-stat__value' : 'ds-stat__detail'}>{value}</p>}
+  {showLead && rest && <p class="ds-stat__detail">{rest}</p>}
+  <p class="ds-stat__sources">
+    {
+      sources.map((source, index) => (
+        <>
+          {index > 0 && <span aria-hidden="true"> · </span>}
+          <a href={source.url}>{source.label}</a>
+        </>
+      ))
+    }
+  </p>
+</article>

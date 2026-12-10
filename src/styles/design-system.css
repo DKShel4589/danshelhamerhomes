@@ -1,0 +1,363 @@
+/* Shared layout for city hubs and community guides.
+   Light tints sit on the brand palette. Text on them is obsidian.
+   Bronze is a line and a button accent, not small text. */
+
+:root {
+  --bg-ivory: var(--ivory);
+  --bg-sand: #f0e9df;
+  --bg-gray: #f1f3f4;
+  --bg-sage: #e5ebe5;
+  --bg-charcoal: var(--obsidian);
+}
+
+.ds-section {
+  padding-block: clamp(2rem, 4vw, 3rem);
+  scroll-margin-top: calc(var(--header-h) + 3.5rem);
+}
+
+@media (min-width: 800px) {
+  .ds-section {
+    padding-block: clamp(4rem, 6vw, 6rem);
+  }
+}
+
+.ds-section--ivory { background: var(--bg-ivory); color: var(--obsidian); }
+.ds-section--sand { background: var(--bg-sand); color: var(--obsidian); }
+.ds-section--gray { background: var(--bg-gray); color: var(--obsidian); }
+.ds-section--sage { background: var(--bg-sage); color: var(--obsidian); }
+.ds-section--charcoal { background: var(--bg-charcoal); color: var(--ivory); }
+
+.ds-section--charcoal h2,
+.ds-section--charcoal h3 {
+  color: var(--ivory);
+}
+
+.ds-prose {
+  max-width: 72ch;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.ds-prose p,
+.ds-lead {
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.ds-kicker {
+  margin: 0 0 0.45rem;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.ds-section--charcoal .ds-kicker {
+  color: var(--stone);
+}
+
+.ds-hero {
+  position: relative;
+  min-height: clamp(28rem, 70vh, 40rem);
+  display: grid;
+  align-items: end;
+  color: var(--ivory);
+  background: var(--obsidian);
+  overflow: hidden;
+}
+
+.ds-hero__media,
+.ds-hero__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ds-hero__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(32, 35, 33, 0.35) 0%, rgba(32, 35, 33, 0.82) 72%);
+}
+
+.ds-hero__content {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(2rem, 5vw, 4.5rem);
+  max-width: 40rem;
+}
+
+.ds-hero h1,
+.ds-hero .crumb,
+.ds-hero .crumb a,
+.ds-hero p {
+  color: var(--ivory);
+}
+
+.ds-hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  max-width: 16ch;
+}
+
+.ds-hero .lede {
+  font-size: 1.125rem;
+  line-height: 1.6;
+  max-width: 42rem;
+  margin-top: 0.9rem;
+}
+
+.ds-hero__credit {
+  margin-top: 1.25rem;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--stone-soft);
+}
+
+.ds-hero__credit a {
+  color: var(--ivory);
+}
+
+.ds-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 700px) {
+  .ds-grid--stats,
+  .ds-grid--cards {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 1100px) {
+  .ds-grid--stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.ds-stat,
+.ds-info,
+.ds-tip,
+.ds-community {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--obsidian);
+}
+
+.ds-stat,
+.ds-info {
+  padding: 1.15rem 1.15rem 1.25rem;
+}
+
+.ds-stat__icon,
+.ds-info__icon,
+.ds-tip__icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  color: var(--bronze);
+}
+
+.ds-stat dt,
+.ds-info h3 {
+  margin-top: 0.7rem;
+}
+
+.ds-stat dt {
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.ds-stat dd {
+  margin: 0.35rem 0 0;
+}
+
+.ds-stat__value {
+  font-family: var(--serif);
+  font-size: clamp(1.7rem, 2.4vw, 2.35rem);
+  line-height: 1.05;
+  color: var(--obsidian);
+}
+
+.ds-stat__detail,
+.ds-info p,
+.ds-tip p {
+  font-size: 1rem;
+  line-height: 1.55;
+  margin: 0.4rem 0 0;
+}
+
+.ds-stat__sources,
+.ds-sources {
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.ds-stat__sources a,
+.ds-sources a {
+  text-underline-offset: 0.14em;
+}
+
+.ds-info h3 {
+  font-size: clamp(1.55rem, 2vw, 1.9rem);
+}
+
+.ds-tip {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem 0.9rem;
+  margin-top: 0.9rem;
+  padding: 1rem 1.1rem;
+  background: var(--bg-sage);
+  border: 0;
+  border-left: 3px solid var(--bronze);
+}
+
+.ds-tip h3 {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin: 0.15rem 0 0;
+}
+
+.ds-community {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+}
+
+.ds-community img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.ds-community__body {
+  padding: 1rem 1.1rem 1.2rem;
+}
+
+.ds-community__body span {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--olive);
+}
+
+.ds-community strong {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: var(--serif);
+  font-size: 1.7rem;
+  font-weight: 500;
+}
+
+.ds-community p {
+  margin: 0.35rem 0 0;
+  color: var(--muted);
+}
+
+.ds-community__note {
+  margin-top: 0.55rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.ds-cta {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 800px) {
+  .ds-cta {
+    grid-template-columns: 1fr 180px;
+  }
+}
+
+.ds-cta p {
+  max-width: 46rem;
+  color: var(--stone-soft);
+  margin: 0.75rem 0 0;
+}
+
+.ds-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.25rem;
+}
+
+.ds-btn-light {
+  border-color: var(--ivory);
+  color: var(--ivory);
+  background: transparent;
+}
+
+.ds-btn-light:hover {
+  background: var(--ivory);
+  color: var(--obsidian);
+}
+
+.ds-btn-solid {
+  background: var(--ivory);
+  color: var(--obsidian);
+  border-color: var(--ivory);
+}
+
+.ds-portrait {
+  min-height: 140px;
+  border: 1px dashed rgba(247, 245, 240, 0.45);
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.85rem;
+  color: var(--stone);
+}
+
+.ds-sources {
+  color: var(--muted);
+}
+
+.ds-sources h2 {
+  font-size: 1.6rem;
+}
+
+.ds-sources ol {
+  margin: 0.6rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.ds-sources li + li {
+  margin-top: 0.3rem;
+}
+
+.ds-faq details {
+  border-top: 1px solid var(--line);
+  padding: 0.85rem 0;
+}
+
+.ds-faq summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.ds-faq details p {
+  margin: 0.55rem 0 0;
+  max-width: 72ch;
+}
