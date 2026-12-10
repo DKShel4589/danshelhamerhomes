@@ -126,6 +126,11 @@
   gap: 1rem;
 }
 
+.ds-grid--stats {
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
 @media (min-width: 700px) {
   .ds-grid--stats,
   .ds-grid--cards {
@@ -137,6 +142,16 @@
   .ds-grid--stats {
     grid-template-columns: repeat(4, 1fr);
   }
+}
+
+.ds-icon {
+  width: 28px;
+  height: 28px;
+  max-width: 28px;
+  max-height: 28px;
+  flex: 0 0 28px;
+  display: block;
+  color: var(--bronze);
 }
 
 .ds-stat,
@@ -151,15 +166,17 @@
 
 .ds-stat,
 .ds-info {
-  padding: 1.15rem 1.15rem 1.25rem;
+  padding: 1rem 1rem 1.1rem;
 }
 
-.ds-stat__icon,
-.ds-info__icon,
-.ds-tip__icon {
-  width: 1.6rem;
-  height: 1.6rem;
-  color: var(--bronze);
+.ds-stat__head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ds-stat__head .ds-kicker {
+  margin: 0;
 }
 
 .ds-stat dt,
@@ -182,9 +199,18 @@
 
 .ds-stat__value {
   font-family: var(--serif);
-  font-size: clamp(1.7rem, 2.4vw, 2.35rem);
-  line-height: 1.05;
+  font-weight: 500;
+  font-size: 2.375rem;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
   color: var(--obsidian);
+  margin: 0.35rem 0 0;
+}
+
+@media (min-width: 800px) {
+  .ds-stat__value {
+    font-size: 3.25rem;
+  }
 }
 
 .ds-stat__detail,

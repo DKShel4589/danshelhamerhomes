@@ -14,16 +14,31 @@ interface Props {
 }
 
 const { label, value, sources, icon } = Astro.props;
+const key = label.toLowerCase();
 const lead = value.match(/^[\d][\d,.]*/)?.[0];
-const rest = lead && value.slice(lead.length).replace(/^[\s.]+/, '');
-const showLead = Boolean(lead && lead.length <= 16);
+const rest = lead ? value.slice(lead.length).replace(/^[\s.]+/, '') : '';
+
+let figure = value;
+let support = '';
+if (key.includes('incorporat')) {
+  figure = '1978';
+  support = value;
+} else if (key.includes('count')) {
+  figure = '2';
+  support = `Pinal and Maricopa. ${value}`;
+} else if (lead && lead.length <= 16) {
+  figure = lead;
+  support = rest;
+}
 ---
 
 <article class="ds-stat">
-  <Icon name={icon} />
-  <p class="ds-kicker">{label}</p>
-  {showLead ? <p class="ds-stat__value">{lead}</p> : <p class={value.length < 32 ? 'ds-stat__value' : 'ds-stat__detail'}>{value}</p>}
-  {showLead && rest && <p class="ds-stat__detail">{rest}</p>}
+  <div class="ds-stat__head">
+    <Icon name={icon} />
+    <p class="ds-kicker">{label}</p>
+  </div>
+  <p class="ds-stat__value">{figure}</p>
+  {support && <p class="ds-stat__detail">{support}</p>}
   <p class="ds-stat__sources">
     {
       sources.map((source, index) => (
