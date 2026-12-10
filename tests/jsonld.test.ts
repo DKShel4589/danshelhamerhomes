@@ -311,10 +311,16 @@ test('seller page', () => {
   for (const href of hrefs) {
     if (href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')) continue;
     const [pathname, hash] = href.split('#');
-    if (hash) assert.ok(html.includes(`id="${hash}"`), `missing #${hash}`);
-    if (!pathname || pathname === '') continue;
-    const local = pathname.endsWith('/') ? path.join(dist, pathname.slice(1), 'index.html') : path.join(dist, pathname.slice(1));
-    assert.ok(fs.existsSync(local), `missing ${pathname}`);
+    const local = !pathname || pathname === ''
+      ? file
+      : pathname.endsWith('/')
+        ? path.join(dist, pathname.slice(1), 'index.html')
+        : path.join(dist, pathname.slice(1));
+    if (pathname) assert.ok(fs.existsSync(local), `missing ${pathname}`);
+    if (hash) {
+      const target = pathname ? fs.readFileSync(local, 'utf8') : html;
+      assert.ok(target.includes(`id="${hash}"`), `missing #${hash} for ${href}`);
+    }
   }
 
   const valuation = fs.readFileSync(path.join(dist, 'home-valuation', 'index.html'), 'utf8');

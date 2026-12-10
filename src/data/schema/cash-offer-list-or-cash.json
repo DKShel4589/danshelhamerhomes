@@ -1,0 +1,84 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://danshelhamerhomes.com/cash-offer/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://danshelhamerhomes.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cash offer"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://danshelhamerhomes.com/cash-offer/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "If you buy my house, are you my agent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. When I buy a home directly I am the buyer, so I am not your agent and I do not represent you in that sale. Arizona requires me to tell you in writing, before you sign anything binding, that I hold a real estate license and am acting as a principal. You are welcome to get independent advice first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will a cash offer be lower than a listing price?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can be different, and I cannot promise either way. A listing exposes the home to the open market, so the result depends on the buyers who show up. A direct offer reflects the condition of the home, the timeline you want and my numbers as a buyer. To compare fairly, ask for the estimated amount you would net after costs on each path, in writing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How fast can a cash purchase close?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It can be faster because there is no lender approval or lender appraisal. The date still depends on title, any loan payoff, inspections and when you want to move. I do not promise a closing date before we have a signed agreement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I have to make repairs or clean the house before a cash sale?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. A direct purchase can be as-is, and the price reflects the condition of the home. I may still inspect the property, and what I find can affect the offer. If you list instead, preparation often helps the result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a direct sale cost me?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no listing agreement because I am not your agent. Closing costs such as title, escrow and the payoff of any loans still apply, and who pays what is negotiated. Ask for a written estimate of what you would net on each path."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I get independent advice before I decide?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and I encourage it. You can talk with another real estate agent, a real estate attorney or a tax professional, get a second offer, or ask your lender for a payoff figure. Talking with me does not obligate you to sell to me or to list with me."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if we cannot agree on a price for a cash purchase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Then you can list with me, list with another agent or keep the home. When I list a home I represent you as your agent, and I will tell you clearly whenever my role changes."
+          }
+        }
+      ]
+    }
+  ]
+}
