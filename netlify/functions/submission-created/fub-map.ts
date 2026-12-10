@@ -145,6 +145,7 @@ const COMMUNITY_NAMES: Record<string, string> = {
   'cadence-at-gateway': 'Cadence at Gateway',
   'harvest-queen-creek': 'Harvest Queen Creek',
   'blossom-rock': 'Blossom Rock',
+  'radiance-at-superstition-vistas': 'Radiance at Superstition Vistas',
   'events-hub': 'East Valley',
 };
 

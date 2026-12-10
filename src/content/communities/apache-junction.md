@@ -1,11 +1,9 @@
 ---
 title: Apache Junction
-description: Dan Shelhamer works with buyers, sellers, and investors in Apache Junction, Arizona.
+description: "A plain guide to Apache Junction, Arizona: city and county lines, Superstition Vistas, Blossom Rock and Radiance, from Dan Shelhamer in Eastmark."
 region: East Valley
 order: 6
-placeholder: true
+placeholder: false
 ---
 
-I work with buyers, sellers, and investors in Apache Junction. Tell me what you are trying to do, and I will help you think through the options.
-
-[Start your home search](/property-search/), [request a home valuation](/home-valuation/), or [compare ways to sell](/cash-offer/).
+The Apache Junction page is rendered from src/data/cities/apache-junction.ts. Edit that file, not this stub.

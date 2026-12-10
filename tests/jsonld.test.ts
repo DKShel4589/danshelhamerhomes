@@ -18,7 +18,15 @@ const guides = [
   { slug: 'cadence-at-gateway', name: 'Cadence at Gateway', city: 'Mesa', citySlug: 'mesa', cityHref: '/communities/mesa/', armls: true },
   { slug: 'agritopia', name: 'Agritopia', city: 'Gilbert', citySlug: 'gilbert', cityHref: null, armls: true },
   { slug: 'harvest-queen-creek', name: 'Harvest Queen Creek', city: 'Queen Creek', citySlug: 'queen-creek', cityHref: null, armls: false },
-  { slug: 'blossom-rock', name: 'Blossom Rock', city: 'Apache Junction', citySlug: 'apache-junction', cityHref: null, armls: false },
+  { slug: 'blossom-rock', name: 'Blossom Rock', city: 'Apache Junction', citySlug: 'apache-junction', cityHref: '/communities/apache-junction/', armls: false },
+  {
+    slug: 'radiance-at-superstition-vistas',
+    name: 'Radiance at Superstition Vistas',
+    city: 'Apache Junction',
+    citySlug: 'apache-junction',
+    cityHref: '/communities/apache-junction/',
+    armls: false,
+  },
 ];
 
 function walk(dir: string): string[] {
@@ -130,6 +138,42 @@ test('community guides and the Mesa hub', () => {
   assert.match(mesa, /rel="canonical" href="https:\/\/danshelhamerhomes.com\/communities\/mesa\/"/);
   assert.ok(sitemap.includes('https://danshelhamerhomes.com/communities/mesa/'));
   assert.equal(sitemap.includes('https://danshelhamerhomes.com/communities/gilbert/'), false);
+  assert.ok(sitemap.includes('https://danshelhamerhomes.com/communities/apache-junction/'));
+
+  const apache = fs.readFileSync(path.join(dist, 'communities', 'apache-junction', 'index.html'), 'utf8');
+  assert.equal(apache.includes('\u2013'), false);
+  assert.equal(apache.includes('\u2014'), false);
+  assert.equal(apache.includes('Done Deal Realty'), false);
+  assert.equal(apache.includes('Swift Home Team'), false);
+  assert.ok(apache.includes('I live in Eastmark in Mesa, a short drive from Blossom Rock.'));
+  assert.ok(apache.includes('Live MLS search coming soon.'));
+  assert.ok(apache.includes('45,672'));
+  const apacheGraph = jsonLdBlocks(apache).flatMap((block) => {
+    const record = block as { '@graph'?: Record<string, unknown>[] };
+    return record['@graph'] ?? [record as Record<string, unknown>];
+  });
+  const apacheFaq = apacheGraph.find((node) => node['@type'] === 'FAQPage') as {
+    mainEntity: { name: string; acceptedAnswer: { text: string } }[];
+  };
+  assert.ok(apacheFaq.mainEntity.length >= 5 && apacheFaq.mainEntity.length <= 7);
+  for (const item of apacheFaq.mainEntity) {
+    assert.ok(apache.includes(item.acceptedAnswer.text), item.name);
+  }
+  assert.ok(apacheGraph.some((node) => node['@type'] === 'City'));
+  assert.ok(apacheGraph.some((node) => node['@type'] === 'BreadcrumbList'));
+
+  const radiance = fs.readFileSync(
+    path.join(dist, 'communities', 'radiance-at-superstition-vistas', 'index.html'),
+    'utf8',
+  );
+  const radianceMain = radiance.split('<main id="main">')[1]?.split('</main>')[0] ?? '';
+  assert.equal(radianceMain.includes('\u2013'), false);
+  assert.equal(radianceMain.includes('\u2014'), false);
+  assert.equal(radiance.includes('Done Deal Realty'), false);
+  assert.equal(radiance.includes('Swift Home Team'), false);
+  assert.ok(radianceMain.includes('D.R. Horton, drhorton.com'));
+  assert.ok(radianceMain.includes('Builder photo, not a listing.'));
+  assert.ok(radiance.includes('Last checked December 10, 2026'));
   assert.equal(sitemap.includes('https://danshelhamerhomes.com/communities/queen-creek/'), false);
 
   const blossom = fs.readFileSync(path.join(dist, 'communities', 'blossom-rock', 'index.html'), 'utf8');
@@ -172,6 +216,7 @@ test('community guides and the Mesa hub', () => {
   assert.equal(mesaPage?.name, 'Mesa Community Guides: Eastmark, Las Sendas, Cadence | Dan Shelhamer');
   assert.equal(harvest.includes('From Dan'), false);
   assert.equal(blossom.includes('From Dan'), false);
+  assert.equal(blossom.includes('I live in Eastmark in Mesa, a short drive from Blossom Rock.'), false);
   assert.equal(harvest.includes('final opportunity'), false);
   assert.equal(blossom.includes('final opportunity'), false);
   assert.equal(blossom.includes('30 model homes'), false);

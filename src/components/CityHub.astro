@@ -1,0 +1,270 @@
+---
+import AskDanForm from './AskDanForm.astro';
+import HomeValueForm from './HomeValueForm.astro';
+import BuyerTip from './system/BuyerTip.astro';
+import CommunityCard from './system/CommunityCard.astro';
+import CtaBlock from './system/CtaBlock.astro';
+import InfoCard from './system/InfoCard.astro';
+import PhotoHero from './system/PhotoHero.astro';
+import Section from './system/Section.astro';
+import StatCard from './system/StatCard.astro';
+import { brokerageLine } from '../data/site';
+import type { CityHub } from '../data/cities';
+import { communityCardPhotos, superstitionCliffs } from '../data/place-photos';
+
+interface Props {
+  hub: CityHub;
+}
+
+const { hub } = Astro.props;
+
+// TODO: pros/cons and cost-of-living pages are not part of this pilot. Do not link them until the pages exist.
+// Live MLS search will replace the listings block when IDX connects. Do not add listing counts or prices.
+
+const actions = [
+  { href: '/property-search/', label: 'Browse homes', solid: true },
+  { href: '/contact/', label: 'Ask Dan a question' },
+  { href: '/home-valuation/', label: "What's my home worth" },
+  { href: '/cash-offer/', label: 'Compare listing vs cash offer' },
+];
+
+const actionText =
+  'Browse homes, ask a question, or request a home value. I can also compare a listing with a cash offer.';
+
+function topicIcon(title: string): 'people' | 'map' | 'calendar' | 'layers' | 'drop' | 'mountain' | 'compass' {
+  const text = title.toLowerCase();
+  if (text.includes('sewer') || text.includes('septic')) return 'drop';
+  if (text.includes('mountain') || text.includes('park')) return 'mountain';
+  if (text.includes('hoa')) return 'people';
+  if (text.includes('age') || text.includes('rv')) return 'calendar';
+  if (text.includes('lot') || text.includes('animal') || text.includes('horse')) return 'compass';
+  if (text.includes('city') || text.includes('county') || text.includes('zoning')) return 'map';
+  return 'layers';
+}
+
+function statIcon(label: string): 'people' | 'map' | 'calendar' | 'layers' {
+  const text = label.toLowerCase();
+  if (text.includes('population')) return 'people';
+  if (text.includes('land')) return 'map';
+  if (text.includes('incorporat')) return 'calendar';
+  return 'layers';
+}
+---
+
+<PhotoHero
+  title={hub.name}
+  lede={hub.intro[0]}
+  crumbs={[
+    { href: '/', label: 'Home' },
+    { href: '/communities/', label: 'Communities' },
+    { label: hub.name },
+  ]}
+  image={superstitionCliffs.src}
+  alt={superstitionCliffs.alt}
+  credit={superstitionCliffs.credit}
+  creditKind={superstitionCliffs.creditKind}
+  license={superstitionCliffs.license}
+  licenseUrl={superstitionCliffs.licenseUrl}
+  sourceUrl={superstitionCliffs.sourceUrl}
+/>
+
+<nav class="jump-nav" aria-label="On this page">
+  <div class="wrap">
+    <a href="#stats">Stats</a>
+    <a href="#before-you-buy">Before you buy</a>
+    <a href="#communities">Communities</a>
+    <a href="#history">History</a>
+    <a href="#areas">Areas</a>
+    <a href="#questions">Questions</a>
+    <a href="#talk">Talk with Dan</a>
+  </div>
+</nav>
+
+<Section prose compact>
+  {hub.intro.slice(1).map((paragraph) => <p>{paragraph}</p>)}
+</Section>
+
+<Section variant="sand" id="stats">
+  <h2>Quick stats</h2>
+  <div class="ds-grid ds-grid--stats">
+    {hub.stats.map((stat) => (
+      <StatCard label={stat.label} value={stat.value} sources={stat.sources} icon={statIcon(stat.label)} />
+    ))}
+  </div>
+  <p class="fact-asof">Last updated {hub.updatedLabel}</p>
+</Section>
+
+<CtaBlock title={`Talk with me about ${hub.name}.`} text={actionText} links={actions} />
+
+<Section variant="gray" id="listings">
+  <div class="ds-prose">
+    <h2>Listings</h2>
+    <div class="plain-card listings-note">
+      <p><strong>Live MLS search coming soon.</strong></p>
+      <p>I am not publishing listing counts or prices on this page.</p>
+      <a class="text-link" href="/property-search/">Go to the home search form</a>
+    </div>
+  </div>
+</Section>
+
+<Section id="before-you-buy">
+  <h2>What to know before you buy in {hub.name}</h2>
+  <div class="ds-grid ds-grid--cards">
+    {
+      hub.topics.map((topic) => (
+        <div>
+          <InfoCard title={topic.title} icon={topicIcon(topic.title)}>
+            {topic.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            <p class="ds-stat__sources">
+              {topic.sources.map((source, index) => (
+                <>
+                  {index > 0 && <span aria-hidden="true"> · </span>}
+                  <a href={source.url}>{source.label}</a>
+                </>
+              ))}
+            </p>
+          </InfoCard>
+          <BuyerTip>What to confirm. {topic.confirm}</BuyerTip>
+        </div>
+      ))
+    }
+  </div>
+</Section>
+
+<Section variant="sand" id="communities">
+  <h2>Community guides</h2>
+  {
+    hub.guideGroups.map((group) => (
+      <div class="guide-group">
+        <h3>{group.name}</h3>
+        <div class="ds-grid ds-grid--cards">
+          {group.guides.map((guide) => {
+            const photo = communityCardPhotos[guide.href];
+            return photo ? (
+              <CommunityCard
+                href={guide.href}
+                name={guide.name}
+                kicker={group.name}
+                hook={guide.hook}
+                image={photo.src}
+                alt={photo.alt}
+                credit={photo.credit}
+              />
+            ) : (
+              <a class="city-card" href={guide.href}>
+                <span>{group.name}</span>
+                <strong>{guide.name}</strong>
+                <p>{guide.hook}</p>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    ))
+  }
+</Section>
+
+<CtaBlock title="Want a dated pull for one of these areas?" text={actionText} links={actions} />
+
+<Section prose id="history">
+  <h2>History and growth</h2>
+  {hub.history.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  <p class="ds-stat__sources">
+    {
+      hub.history.sources.map((source, index) => (
+        <>
+          {index > 0 && <span aria-hidden="true"> · </span>}
+          <a href={source.url}>{source.label}</a>
+        </>
+      ))
+    }
+  </p>
+</Section>
+
+<Section variant="gray" id="areas">
+  <div class="ds-prose">
+    <h2>How {hub.name} breaks down</h2>
+    <p>These are areas a buyer runs into. They are not surveyed boundaries.</p>
+  </div>
+  <div class="ds-grid ds-grid--cards">
+    {
+      hub.areas.map((area) => (
+        <InfoCard title={area.name} icon="map">
+          <p>{area.text}</p>
+          <p class="ds-stat__sources">
+            {area.sources.map((source, index) => (
+              <>
+                {index > 0 && <span aria-hidden="true"> · </span>}
+                <a href={source.url}>{source.label}</a>
+              </>
+            ))}
+          </p>
+        </InfoCard>
+      ))
+    }
+  </div>
+</Section>
+
+<Section id="questions">
+  <div class="ds-prose">
+    <h2>Frequently asked questions</h2>
+    <div class="faq-list ds-faq">
+      {
+        hub.faqs.map((faq) => (
+          <details>
+            <summary>{faq.question}</summary>
+            <p>{faq.answer}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</Section>
+
+<Section variant="sand">
+  <h2>Other city pages</h2>
+  <ul class="checks" style="list-style: none; padding: 0;">
+    {hub.otherCities.map((city) => (
+      <li><a class="text-link" href={city.href}>{city.name}</a></li>
+    ))}
+  </ul>
+</Section>
+
+<Section id="talk">
+  <div class="ds-prose">
+    <h2>About Dan Shelhamer</h2>
+    <p>{brokerageLine}</p>
+    <p>I live in Eastmark in Mesa, a short drive from Blossom Rock.</p>
+    <p class="plain-card reviews-note"><strong>Client reviews coming soon.</strong></p>
+  </div>
+</Section>
+
+<section class="section" style="padding-top: 0;">
+  <div class="wrap-narrow lead-forms">
+    <AskDanForm
+      id={`${hub.slug}-custom-pull`}
+      communityName={hub.name}
+      communitySlug={hub.slug}
+      citySlug={hub.slug}
+    />
+    <HomeValueForm
+      id={`${hub.slug}-home-value`}
+      communityName={hub.name}
+      communitySlug={hub.slug}
+      citySlug={hub.slug}
+    />
+  </div>
+</section>
+
+<Section variant="gray">
+  <div class="ds-sources">
+    <h2>Photo credits</h2>
+    <p>
+      City hero: {superstitionCliffs.credit}, <a href={superstitionCliffs.licenseUrl}>{superstitionCliffs.license}</a>,
+      <a href={superstitionCliffs.sourceUrl}>Wikimedia Commons</a>.
+      Blossom Rock card: <a href={communityCardPhotos['/communities/blossom-rock/'].sourceUrl}>{communityCardPhotos['/communities/blossom-rock/'].credit}</a>.
+      Radiance card: <a href={communityCardPhotos['/communities/radiance-at-superstition-vistas/'].sourceUrl}>{communityCardPhotos['/communities/radiance-at-superstition-vistas/'].credit}</a>.
+      The community photos are builder-owned. They are not listings.
+    </p>
+  </div>
+</Section>

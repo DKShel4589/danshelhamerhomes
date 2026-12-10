@@ -5,6 +5,7 @@ import { cadenceAtGateway } from './cadence-at-gateway';
 import { eastmark } from './eastmark';
 import { harvestQueenCreek } from './harvest-queen-creek';
 import { lasSendas } from './las-sendas';
+import { radianceAtSuperstitionVistas } from './radiance-at-superstition-vistas';
 import type { CommunityGuide } from './types';
 
 export type { CommunityGuide } from './types';
@@ -18,6 +19,7 @@ export const communityGuides: CommunityGuide[] = [
   agritopia,
   harvestQueenCreek,
   blossomRock,
+  radianceAtSuperstitionVistas,
 ];
 
 const citySlugs = new Set(cities.map((city) => city.slug));

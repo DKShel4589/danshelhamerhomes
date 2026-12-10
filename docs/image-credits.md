@@ -20,6 +20,24 @@ Older Unsplash stand-ins used elsewhere on the site stay credited in the README.
 
 Files were downloaded from Wikimedia Commons, resized to a maximum width of 2000 pixels, and saved as JPEG. Alt text on the page describes the photograph. It does not name a community unless the photograph is of that place, and it does not present any image as a home for sale.
 
+## Apache Junction hub
+
+The city hero is the Superstition Mountains at Lost Dutchman State Park. It is not a photo of a community or a home for sale.
+
+| File | Subject | Photographer | Source | License |
+| --- | --- | --- | --- | --- |
+| `src/assets/photos/communities/superstition-dutchman.jpg` | Superstition Mountains from Lost Dutchman State Park. Apache Junction hub hero only. | Beyond My Ken | https://commons.wikimedia.org/wiki/File:2021_Superstition_Mountains_from_Lost_Dutchman_State_Park_2.jpg | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
+
+## Builder photos on the Blossom Rock and Radiance guides
+
+These files were downloaded from the builders' official community pages. They are builder-owned copyrighted photos. Permission to republish them is pending. They are not Dan's listings.
+
+| File | Where it is used | Source page | Direct image URL |
+| --- | --- | --- | --- |
+| `src/assets/photos/communities/blossom-dutch-aerial.jpg` | Blossom Rock guide hero. Aerial of The Dutch clubhouse, pool, and lake. | https://www.blossomrock.com/ | https://www.blossomrock.com/media/vcubudea/the-dutch-aerial.jpg?width=2000&quality=80 |
+| `src/assets/photos/communities/blossom-entrance.jpg` | Apache Junction hub card for Blossom Rock. Community entry monument. | https://www.blossomrock.com/ | https://www.blossomrock.com/media/9711291/blossom-rock-community-entrance-east-valley-apache-junction-az.jpg?width=2000&quality=80 |
+| `src/assets/photos/communities/radiance-monument.jpg` | Radiance guide hero and the Apache Junction hub card for Radiance. Entry monument and streetscape. | https://www.drhorton.com/arizona/phoenix/apache-junction/radiance-at-superstition-vistas | https://www.drhorton.com/-/media/drhorton/productcatalog/584-phoenix-central/35710-radiance/357170000-radiance-65s/drone_footage_radiance_apache_junction_az_drhorton-18.jpg |
+
 ## Seller page
 
 Photographs on `/sell/`. Home interiors and exteriors from Unsplash are examples of the kind of image used in listing marketing. They are not Dan's listings, not photos of a named city, and not portraits of Dan. The Arizona photographs are of the places named in the subject column. They are not listings.

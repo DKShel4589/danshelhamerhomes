@@ -1,0 +1,16 @@
+---
+interface Props {
+  variant?: 'ivory' | 'sand' | 'gray' | 'sage' | 'charcoal';
+  id?: string;
+  prose?: boolean;
+  compact?: boolean;
+}
+
+const { variant = 'ivory', id, prose = false, compact = false } = Astro.props;
+---
+
+<section class:list={['ds-section', `ds-section--${variant}`, compact && 'ds-section--compact']} id={id}>
+  <div class:list={['wrap', prose && 'ds-prose']}>
+    <slot />
+  </div>
+</section>
