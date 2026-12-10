@@ -1,0 +1,196 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { brokerageLine } from '../../data/site';
+import {
+  farmersMarkets,
+  weekendEndedMessage,
+  weekendEventJsonLd,
+  weekendGroups,
+  weekendGuideIsCurrent,
+  weekendIntro,
+  weekendTitle,
+  weekendVerifiedLabel,
+} from '../../data/events/2026-12-11-weekend';
+
+const current = weekendGuideIsCurrent();
+const schema = weekendEventJsonLd();
+const title = current ? weekendTitle : 'This weekend in the East Valley';
+const description = current
+  ? weekendIntro
+  : weekendEndedMessage;
+---
+
+<BaseLayout title={title} description={description} extraSchema={schema}>
+  {
+    current ? (
+      <>
+        <section class="page-hero">
+          <div class="wrap">
+            <nav class="crumb" aria-label="Breadcrumb">
+              <a href="/">Home</a>
+              <span aria-hidden="true"> / </span>
+              <span>This weekend</span>
+            </nav>
+            <h1 class="weekend-title">{weekendTitle}</h1>
+            <p class="lede">{weekendIntro}</p>
+          </div>
+        </section>
+        <section class="section">
+          <div class="wrap">
+            {
+              weekendGroups.map((group) => (
+                <div class="weekend-day">
+                  <h2>{group.heading}</h2>
+                  <div class="weekend-grid">
+                    {group.events.map((event) => (
+                      <article class="plain-card event-card">
+                        <h3>{event.name}</h3>
+                        <p>
+                          <span class="event-label">When.</span> {event.when}
+                        </p>
+                        <p>
+                          <span class="event-label">Where.</span> {event.where}
+                        </p>
+                        <p>
+                          <span class="event-label">Cost.</span> {event.cost}
+                        </p>
+                        <p>{event.description}</p>
+                        <div class="event-actions">
+                          <a class="btn btn-secondary" href={event.url} target="_blank" rel="noopener">
+                            Official link
+                          </a>
+                          <p class="event-verified">Last verified {weekendVerifiedLabel}</p>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              ))
+            }
+            <div class="weekend-day">
+              <h2>Saturday and Sunday morning farmers markets</h2>
+              <ul class="market-list">
+                {farmersMarkets.map((market) => (
+                  <li>
+                    <a href={market.url} target="_blank" rel="noopener">
+                      {market.name}
+                    </a>
+                    , {market.when}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class="weekend-note">
+              <p>
+                Last verified {weekendVerifiedLabel}. Times and prices can change, so check the official link before you go.
+              </p>
+              <p>
+                <a class="text-link" href="/contact/">
+                  Want help finding a home near any of these spots? Let's talk.
+                </a>
+              </p>
+              <p class="event-byline">{brokerageLine}</p>
+            </div>
+          </div>
+        </section>
+      </>
+    ) : (
+      <section class="page-hero">
+        <div class="wrap">
+          <nav class="crumb" aria-label="Breadcrumb">
+            <a href="/">Home</a>
+            <span aria-hidden="true"> / </span>
+            <span>This weekend</span>
+          </nav>
+          <h1 class="weekend-title">{weekendEndedMessage}</h1>
+          <p class="lede">
+            <a class="text-link" href="/communities/">Browse communities</a>
+          </p>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .weekend-title {
+    max-width: 22ch;
+    font-size: clamp(2.35rem, 5vw, 4.15rem);
+  }
+
+  .weekend-day {
+    margin-top: 2.75rem;
+  }
+
+  .weekend-day:first-child {
+    margin-top: 0;
+  }
+
+  .weekend-day h2 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    margin-bottom: 1rem;
+  }
+
+  .weekend-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .event-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .event-card h3 {
+    font-size: clamp(1.55rem, 2.4vw, 1.9rem);
+    margin-bottom: 0.65rem;
+  }
+
+  .event-card p + p {
+    margin-top: 0.4rem;
+  }
+
+  .event-actions {
+    margin-top: auto;
+    padding-top: 0.95rem;
+  }
+
+  .event-verified {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+  }
+
+  .market-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .market-list a {
+    font-weight: 600;
+    text-underline-offset: 0.16em;
+  }
+
+  .weekend-note {
+    margin-top: 2.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    max-width: 42rem;
+  }
+
+  .weekend-note p + p {
+    margin-top: 0.75rem;
+  }
+
+  .event-byline {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  @media (min-width: 800px) {
+    .weekend-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

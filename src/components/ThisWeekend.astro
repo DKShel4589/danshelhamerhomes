@@ -1,0 +1,46 @@
+---
+import {
+  homepageHighlights,
+  weekendGuideIsCurrent,
+} from '../data/events/2026-12-11-weekend';
+
+const current = weekendGuideIsCurrent();
+---
+
+{
+  current && (
+    <section class="section" aria-labelledby="this-weekend-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Dec. 11 to 13</p>
+          <h2 id="this-weekend-heading">This weekend in the East Valley</h2>
+        </div>
+        <div class="insight-grid">
+          {homepageHighlights.map((item) => (
+            <article class="plain-card">
+              <h3>{item.name}</h3>
+              {item.lines.map((line) => (
+                <p>{line}</p>
+              ))}
+            </article>
+          ))}
+        </div>
+        <p class="weekend-more">
+          <a class="text-link" href="/events/this-weekend/">
+            See the full weekend guide
+          </a>
+        </p>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .plain-card p + p {
+    margin-top: 0.35rem;
+  }
+
+  .weekend-more {
+    margin-top: 1.25rem;
+  }
+</style>

@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import ClientReviews from '../components/ClientReviews.astro';
 import FinalCta from '../components/FinalCta.astro';
 import Headshot from '../components/Headshot.astro';
+import ThisWeekend from '../components/ThisWeekend.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { benefits, cities, headshotIsPlaceholder, introParagraphs, site } from '../data/site';
 import { photos } from '../data/photos';
@@ -89,6 +90,8 @@ const insights = [
       />
     </figure>
   </section>
+
+  <ThisWeekend />
 
   <section class="section band-obsidian">
     <div class="wrap pillar-grid">
