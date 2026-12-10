@@ -324,8 +324,40 @@
 
 .ds-neighborhood p + p,
 .ds-neighborhood .ds-stat__sources,
-.ds-neighborhood .ds-tip {
+.ds-neighborhood .ds-tip,
+.ds-neighborhood .ds-social,
+.ds-neighborhood .ds-social + p {
   margin-top: 0.9rem;
+}
+
+.ds-social h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+}
+
+.ds-social p,
+.ds-social ul {
+  margin-top: 0.7rem;
+}
+
+.ds-social ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  max-width: 65ch;
+  margin-bottom: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ds-social li {
+  font-size: 0.95rem;
+}
+
+.ds-social li:not(:last-child)::after {
+  content: " ·";
 }
 
 @media (min-width: 800px) {

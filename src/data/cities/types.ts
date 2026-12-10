@@ -42,13 +42,24 @@ export type CityFaq = {
   answer: string;
 };
 
+export type CityNeighborhoodSocial = {
+  title: string;
+  paragraphs: string[];
+  list?: string[];
+  closing?: string;
+};
+
 export type CityNeighborhood = {
   id: string;
   name: string;
   kicker: string;
   paragraphs: string[];
+  /** Paragraphs after an optional social block and before the source links. */
+  after?: string[];
   confirm: string;
   sources: SourceLink[];
+  /** Optional block after the body copy and before any closing paragraphs. */
+  social?: CityNeighborhoodSocial;
 };
 
 export type CityHub = {

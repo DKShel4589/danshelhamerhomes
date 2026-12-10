@@ -205,6 +205,19 @@ function statIcon(label: string): 'people' | 'map' | 'calendar' | 'layers' {
           )}
           <div>
             {neighborhood.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+            {neighborhood.social && (
+              <div class="ds-social">
+                <h3>{neighborhood.social.title}</h3>
+                {neighborhood.social.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+                {neighborhood.social.list && neighborhood.social.list.length > 0 && (
+                  <ul>
+                    {neighborhood.social.list.map((item) => <li>{item}</li>)}
+                  </ul>
+                )}
+                {neighborhood.social.closing && <p>{neighborhood.social.closing}</p>}
+              </div>
+            )}
+            {neighborhood.after?.map((paragraph) => <p>{paragraph}</p>)}
             <p class="ds-stat__sources">
               {neighborhood.sources.map((source, index) => (
                 <>
