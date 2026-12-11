@@ -76,7 +76,7 @@ export const vendorCategories: VendorCategory[] = [
     name: 'HVAC',
     vendors: [
       {
-        // Claimed AZ ROC #319730, CR-39. Do not display until verified.
+        // License verified on official records Dec 10, 2026. ROC 319730, CR-39, active. Do not display the license number.
         company: 'POLAiR HVAC Services Inc.',
         contact: 'TBD (placeholder)',
         phone: '(480) 297-2800',
@@ -94,12 +94,12 @@ export const vendorCategories: VendorCategory[] = [
     name: 'Painting',
     vendors: [
       {
-        // Claimed AZ ROC #321493, CR-34. Do not display until verified.
+        // License verified on official records Dec 10, 2026. ROC 321493, CR-34, active. Do not display the license number.
         company: 'Freedom Painting Professionals',
         contact: 'TBD (placeholder)',
         phone: '(602) 833-4390',
         website: 'https://freedompaintingprofessionals.com/',
-        serviceArea: 'Gilbert and the East Valley',
+        serviceArea: 'Mesa and the East Valley',
         services: 'Interior, exterior, cabinet and commercial painting.',
         placeholder: false,
       },
@@ -110,7 +110,7 @@ export const vendorCategories: VendorCategory[] = [
     name: 'Pest Control',
     vendors: [
       {
-        // Licensed through AZ Dept of Agriculture Pest Management Division. Verification pending. Do not display until verified.
+        // License verified on official records Dec 10, 2026. AZ Dept of Agriculture PMD license 8906, active. Office city is Chandler only. Do not display the license number or a street address.
         company: 'Green Mango Pest Control LLC',
         contact: 'TBD (placeholder)',
         phone: '(480) 717-8174',
