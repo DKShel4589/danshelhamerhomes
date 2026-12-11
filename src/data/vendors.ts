@@ -272,7 +272,7 @@ export const vendorCategories: VendorCategory[] = [
         contact: 'Erika Villarreal',
         phone: '(602) 575-9787',
         website: '',
-        office: 'Mesa',
+        office: '',
         serviceArea: '',
         placeholder: false,
       },

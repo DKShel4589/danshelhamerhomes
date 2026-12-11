@@ -4,8 +4,6 @@ import PageHero from '../components/PageHero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { vendorCategories, type Vendor } from '../data/vendors';
 
-// TODO: remove noindex once the real vendor list is in.
-
 function phoneHref(phone: string): string {
   return `tel:${phone.replace(/[^\d+]/g, '')}`;
 }
@@ -22,7 +20,6 @@ function showWebsite(vendor: Vendor): boolean {
 <BaseLayout
   title="Preferred Vendors & Contractors | Dan Shelhamer"
   description="People I have worked with, or would call myself. The list is still being filled in."
-  noindex={true}
 >
   <PageHero
     kicker="Vendors"

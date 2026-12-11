@@ -50,8 +50,6 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         if (page.includes('/thank-you') || page.includes('/style-guide')) return false;
-        // TODO: drop this when /vendors/ loses noindex and the real list is in.
-        if (page.includes('/vendors')) return false;
         if (draftSlugs.some((slug) => page.includes(`/market-insights/${slug}`))) return false;
         if (unfinishedCommunities.some((slug) => page.includes(`/communities/${slug}`))) return false;
         return true;
