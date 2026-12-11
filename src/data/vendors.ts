@@ -51,7 +51,24 @@ export const vendorCategories: VendorCategory[] = [
     ]),
   },
   { id: 'title-escrow', name: 'Title & Escrow', vendors: withPlaceholder([]) },
-  { id: 'home-inspectors', name: 'Home Inspectors', vendors: withPlaceholder([]) },
+  {
+    id: 'home-inspectors',
+    name: 'Home Inspectors',
+    vendors: [
+      {
+        // AZ Board of Technical Registration home inspector certification, verification pending. Do not display until verified.
+        company: 'Stratton Inspection Services LLC',
+        contact: 'TBD (placeholder)',
+        phone: '(480) 215-7264',
+        website: 'https://strattoninspections.com/',
+        serviceArea:
+          'Phoenix metro in Maricopa and Pinal counties, with a focus on Queen Creek, Gilbert, Chandler, Mesa and San Tan Valley',
+        services:
+          'Residential, pre-listing, new build phase, solar and commercial inspections, plus sewer scopes.',
+        placeholder: false,
+      },
+    ],
+  },
   { id: 'contractors', name: 'Contractors & Handymen', vendors: withPlaceholder([]) },
   { id: 'roofing', name: 'Roofing', vendors: withPlaceholder([]) },
   {
