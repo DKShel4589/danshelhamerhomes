@@ -202,7 +202,7 @@ export const vendorCategories: VendorCategory[] = [
       {
         // License verified on official records Dec 10, 2026. ROC 321493, CR-34, active. Do not display the license number.
         company: 'Freedom Painting Professionals',
-        contact: 'TBD (placeholder)',
+        contact: 'Gina',
         phone: '(602) 833-4390',
         website: 'https://freedompaintingprofessionals.com/',
         serviceArea: 'Mesa and the East Valley',
