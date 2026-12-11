@@ -45,14 +45,41 @@ function showWebsite(vendor: Vendor): boolean {
             {category.vendors.map((vendor) => (
               <article class:list={['plain-card', 'vendor-card', vendor.placeholder && 'vendor-card--placeholder']}>
                 {vendor.placeholder && <p class="eyebrow">Placeholder</p>}
+                {!vendor.placeholder && (
+                  <div class="vendor-logo">
+                    {vendor.logo ? (
+                      <img
+                        src={vendor.logo.src}
+                        alt={`${vendor.company} logo`}
+                        width={vendor.logo.width}
+                        height={vendor.logo.height}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <p class="vendor-wordmark">{vendor.company}</p>
+                    )}
+                  </div>
+                )}
                 <h3>{vendor.company}</h3>
                 <p>
                   <span class="vendor-label">Contact.</span> {vendor.contact}
                 </p>
+                {vendor.nmls && <p>NMLS# {vendor.nmls}</p>}
+                {vendor.companyNmls && <p>Company NMLS# {vendor.companyNmls}</p>}
                 <p>
                   <span class="vendor-label">Phone.</span>{' '}
                   {showPhone(vendor) ? <a href={phoneHref(vendor.phone)}>{vendor.phone}</a> : '[Placeholder]'}
                 </p>
+                {vendor.emergency && (
+                  <p>
+                    24/7 emergency: <a href={phoneHref(vendor.emergency)}>{vendor.emergency}</a>
+                  </p>
+                )}
+                {vendor.email && (
+                  <p>
+                    <span class="vendor-label">Email.</span> <a href={`mailto:${vendor.email}`}>{vendor.email}</a>
+                  </p>
+                )}
                 <p>
                   <span class="vendor-label">Website.</span>{' '}
                   {showWebsite(vendor) ? (
@@ -63,9 +90,16 @@ function showWebsite(vendor: Vendor): boolean {
                     '[Placeholder]'
                   )}
                 </p>
-                <p>
-                  <span class="vendor-label">Service area.</span> {vendor.serviceArea || '[Placeholder]'}
-                </p>
+                {vendor.office && (
+                  <p>
+                    <span class="vendor-label">Office.</span> {vendor.office}
+                  </p>
+                )}
+                {(vendor.serviceArea || !vendor.office) && (
+                  <p>
+                    <span class="vendor-label">Service area.</span> {vendor.serviceArea || '[Placeholder]'}
+                  </p>
+                )}
                 {vendor.services && (
                   <p class="vendor-services">
                     <span class="vendor-label">Services.</span> {vendor.services}
@@ -121,6 +155,37 @@ function showWebsite(vendor: Vendor): boolean {
   .vendor-grid {
     display: grid;
     gap: 1rem;
+  }
+
+  .vendor-logo {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 48px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 0.85rem;
+    padding: 4px 8px;
+    background: #f7f5f0;
+    border: 1px solid var(--line);
+  }
+
+  .vendor-logo img {
+    display: block;
+    height: auto;
+    max-height: 40px;
+    width: auto;
+    max-width: 220px;
+    object-fit: contain;
+  }
+
+  .vendor-wordmark {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
   }
 
   .vendor-card p + p {
