@@ -214,10 +214,39 @@ export const vendorCategories: VendorCategory[] = [
       },
     ],
   },
-  { id: 'pool-service', name: 'Pool Service', vendors: withPlaceholder([]) },
+  {
+    id: 'pool-service',
+    name: 'Pool Service',
+    vendors: [
+      {
+        // No public listing matched (480) 522-7400. AZ ROC search for "Dave Adams" found no record. "David Adams" and "Adams Pool" returned other Adams pool licenses with different phone numbers, so none is attached.
+        company: 'Dave Adams, Pool Service',
+        contact: 'Dave Adams',
+        phone: '(480) 522-7400',
+        website: '',
+        serviceArea: '',
+        placeholder: false,
+      },
+    ],
+  },
   { id: 'landscaping', name: 'Landscaping', vendors: withPlaceholder([]) },
   { id: 'movers', name: 'Movers', vendors: withPlaceholder([]) },
-  { id: 'cleaners', name: 'Cleaners', vendors: withPlaceholder([]) },
+  {
+    id: 'cleaners',
+    name: 'Cleaners',
+    vendors: [
+      {
+        // No website showed (602) 575-9787. Gilbert listings for this name use a different phone, so they were not used.
+        company: 'Star House Cleaning',
+        contact: 'Erika Villarreal',
+        phone: '(602) 575-9787',
+        website: '',
+        office: 'Mesa',
+        serviceArea: '',
+        placeholder: false,
+      },
+    ],
+  },
   {
     id: 'carpet-cleaning',
     name: 'Carpet Cleaning',
@@ -273,7 +302,7 @@ export const vendorCategories: VendorCategory[] = [
     name: 'Homeowners Insurance',
     vendors: [
       {
-        // AZ DOI producer license: pending verification
+        // AZ DIFI producer license 17467338 (NPN 17467338), active through 2030-05-31, Property and Casualty; verified 2026-12-10 via sbs.naic.org
         company: 'David Baxter',
         contact: 'State Farm agent',
         phone: '(480) 757-3000',
