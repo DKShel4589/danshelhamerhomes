@@ -1,0 +1,162 @@
+---
+import FinalCta from '../components/FinalCta.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { vendorCategories, type Vendor } from '../data/vendors';
+
+// TODO: remove noindex once the real vendor list is in.
+
+function phoneHref(phone: string): string {
+  return `tel:${phone.replace(/[^\d+]/g, '')}`;
+}
+
+function showPhone(vendor: Vendor): boolean {
+  return !vendor.placeholder && /\d/.test(vendor.phone);
+}
+
+function showWebsite(vendor: Vendor): boolean {
+  return !vendor.placeholder && vendor.website.startsWith('http');
+}
+---
+
+<BaseLayout
+  title="Preferred Vendors & Contractors | Dan Shelhamer"
+  description="People I have worked with, or would call myself. The list is still being filled in."
+  noindex={true}
+>
+  <PageHero
+    kicker="Vendors"
+    title="Preferred Vendors & Contractors"
+    lede="These are people I've worked with, or people I would call myself. I'm still adding to this list."
+  />
+
+  <nav class="jump-nav" aria-label="Vendor categories">
+    <div class="wrap">
+      {vendorCategories.map((category) => <a href={`#${category.id}`}>{category.name}</a>)}
+    </div>
+  </nav>
+
+  {
+    vendorCategories.map((category) => (
+      <section class="section vendor-section" id={category.id}>
+        <div class="wrap">
+          <h2>{category.name}</h2>
+          <div class="vendor-grid">
+            {category.vendors.map((vendor) => (
+              <article class:list={['plain-card', 'vendor-card', vendor.placeholder && 'vendor-card--placeholder']}>
+                {vendor.placeholder && <p class="eyebrow">Placeholder</p>}
+                <h3>{vendor.company}</h3>
+                <p>
+                  <span class="vendor-label">Contact.</span> {vendor.contact}
+                </p>
+                <p>
+                  <span class="vendor-label">Phone.</span>{' '}
+                  {showPhone(vendor) ? <a href={phoneHref(vendor.phone)}>{vendor.phone}</a> : '[Placeholder]'}
+                </p>
+                <p>
+                  <span class="vendor-label">Website.</span>{' '}
+                  {showWebsite(vendor) ? (
+                    <a href={vendor.website} rel="noopener noreferrer">
+                      {vendor.website}
+                    </a>
+                  ) : (
+                    '[Placeholder]'
+                  )}
+                </p>
+                <p>
+                  <span class="vendor-label">Service area.</span> {vendor.serviceArea || '[Placeholder]'}
+                </p>
+                {vendor.note && (
+                  <p>
+                    <span class="vendor-label">Dan's note.</span>{' '}
+                    {vendor.noteHref ? <a href={vendor.noteHref}>{vendor.note}</a> : vendor.note}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section">
+    <div class="wrap prose" style="max-width: 42rem;">
+      <h2>A note before you hire</h2>
+      <!-- TODO: Dan must confirm this sentence before launch. It is a factual claim. -->
+      <p class="vendor-confirm">
+        <span class="vendor-confirm__flag">Placeholder. Needs Dan's confirmation before launch.</span>
+        I don't receive compensation for these referrals.
+      </p>
+      <p>You're free to choose any provider you like.</p>
+      <p>
+        Please verify licenses and insurance before hiring anyone; for contractors, you can check the Arizona
+        Registrar of Contractors (ROC) at <a href="https://roc.az.gov/" rel="noopener noreferrer">https://roc.az.gov/</a>.
+      </p>
+    </div>
+  </section>
+
+  <FinalCta
+    title="Need a name for a job?"
+    text="Tell me what the job is. If I have someone on this list, I'll share them."
+    label="Let's Talk Real Estate."
+    href="/contact/"
+  />
+</BaseLayout>
+
+<style>
+  .vendor-section {
+    scroll-margin-top: calc(var(--header-h) + 3.5rem);
+  }
+
+  .vendor-section h2 {
+    margin-bottom: 1rem;
+  }
+
+  .vendor-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .vendor-card p + p {
+    margin-top: 0.45rem;
+  }
+
+  .vendor-label {
+    font-weight: 600;
+  }
+
+  .vendor-card--placeholder {
+    background: var(--ivory-deep);
+    color: var(--muted);
+  }
+
+  .vendor-card--placeholder h3,
+  .vendor-card--placeholder .vendor-label {
+    color: var(--olive);
+  }
+
+  .vendor-confirm {
+    margin-top: 0.5rem;
+    padding: 0.9rem 1rem;
+    background: var(--ivory-deep);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--bronze);
+  }
+
+  .vendor-confirm__flag {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--olive);
+  }
+
+  @media (min-width: 800px) {
+    .vendor-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
