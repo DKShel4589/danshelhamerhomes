@@ -268,6 +268,22 @@ export const vendorCategories: VendorCategory[] = [
       },
     ],
   },
-  { id: 'insurance', name: 'Insurance', vendors: withPlaceholder([]) },
+  {
+    id: 'insurance',
+    name: 'Homeowners Insurance',
+    vendors: [
+      {
+        // AZ DOI producer license: pending verification
+        company: 'David Baxter',
+        contact: 'State Farm agent',
+        phone: '(480) 757-3000',
+        email: 'david.baxter.eyzv@statefarm.com',
+        website: 'https://www.statefarm.com/agent/us/az/scottsdale/david-baxter-cgqb97jb2al',
+        office: 'Scottsdale',
+        serviceArea: '',
+        placeholder: false,
+      },
+    ],
+  },
   { id: 'stagers', name: 'Stagers & Photographers', vendors: withPlaceholder([]) },
 ];
