@@ -123,7 +123,21 @@ export const vendorCategories: VendorCategory[] = [
       },
     ],
   },
-  { id: 'contractors', name: 'Contractors & Handymen', vendors: withPlaceholder([]) },
+  {
+    id: 'contractors',
+    name: 'Contractors & Handymen',
+    vendors: [
+      {
+        // No ROC record or public listing ties (480) 869-4555 to Carlos Mendoza. Other Carlos Mendoza licenses use different phones, so none is attached.
+        company: 'Carlos Mendoza, General Contractor',
+        contact: 'Carlos Mendoza',
+        phone: '(480) 869-4555',
+        website: '',
+        serviceArea: '',
+        placeholder: false,
+      },
+    ],
+  },
   {
     id: 'roofing',
     name: 'Roofing',
@@ -224,6 +238,23 @@ export const vendorCategories: VendorCategory[] = [
         contact: 'Dave Adams',
         phone: '(480) 522-7400',
         website: '',
+        serviceArea: '',
+        placeholder: false,
+      },
+    ],
+  },
+  {
+    id: 'misting-systems',
+    name: 'Misting Systems',
+    vendors: [
+      {
+        // ROC 323376, CR-54 Water Conditioning Equipment, Active. Qualifying party William H Kendall. Phone on record (480) 861-4410. City Gilbert. Expiration was not shown on the ROC search result. Do not display this license.
+        company: 'Kendall Misting Systems',
+        contact: 'Bill Kendall',
+        phone: '(480) 861-4410',
+        email: 'BillMistAZ@gmail.com',
+        website: '',
+        office: 'Gilbert',
         serviceArea: '',
         placeholder: false,
       },
