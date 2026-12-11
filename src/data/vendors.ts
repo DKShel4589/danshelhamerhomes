@@ -93,13 +93,14 @@ export const vendorCategories: VendorCategory[] = [
     name: 'Title & Escrow',
     vendors: [
       {
-        // Official logo is white on a transparent background and does not read on the light card. Text wordmark.
+        // Header wordmark is white on transparent. The favicon is the M mark and reads on the light card.
         company: 'Magnus Title Agency',
         contact: 'Melinda Samora',
         phone: '(480) 339-7030',
         email: 'Melinda.Samora@magnustitle.com',
         website: 'https://magnustitle.com/',
         serviceArea: 'Tempe',
+        logo: { src: '/vendors/magnus.webp', width: 96, height: 96 },
         placeholder: false,
       },
     ],
@@ -217,13 +218,14 @@ export const vendorCategories: VendorCategory[] = [
     name: 'Pest Control',
     vendors: [
       {
-        // License verified on official records Dec 10, 2026. AZ Dept of Agriculture PMD license 8906, active. Office city is Chandler only. Header logo is white on a transparent background and does not read on the light card. Text wordmark. Do not display the license number or a street address.
+        // License verified on official records Dec 10, 2026. AZ Dept of Agriculture PMD license 8906, active. Office city is Chandler only. Header wordmark has white letters that do not read on the light card. The site icon is the leaf mark. Do not display the license number or a street address.
         company: 'Green Mango Pest Control LLC',
         contact: 'TBD (placeholder)',
         phone: '(480) 717-8174',
         website: 'https://greenmangopest.com/',
         serviceArea: 'the whole Valley (office in Chandler)',
         services: 'General pests, scorpions, termites, bed bugs, mosquitoes, rodents and weeds.',
+        logo: { src: '/vendors/green-mango.webp', width: 87, height: 96 },
         placeholder: false,
       },
     ],
@@ -239,6 +241,19 @@ export const vendorCategories: VendorCategory[] = [
         phone: '(480) 522-7400',
         website: '',
         serviceArea: '',
+        placeholder: false,
+      },
+      {
+        // ROC 331368, CR-6 Swimming Pool Service and Repair, Active. Qualifying party Jason B Goodwin. Phone on record 480-404-5554, matches. City Scottsdale. Expiration was not shown on the ROC search result. Do not display this license.
+        company: 'Marlin Pools, LLC',
+        contact: 'TBD (placeholder)',
+        phone: '(480) 404-5554',
+        email: 'marlinpoolsaz@gmail.com',
+        website: 'https://marlinpoolsaz.com/',
+        office: 'Scottsdale',
+        serviceArea: '',
+        services: 'Pool equipment and parts repair and replacement.',
+        logo: { src: '/vendors/marlin-pools.webp', width: 152, height: 96 },
         placeholder: false,
       },
     ],
@@ -299,7 +314,7 @@ export const vendorCategories: VendorCategory[] = [
     name: 'Locksmith',
     vendors: [
       {
-        // Official site matches this phone. The site blocked a logo download, so this card uses a text wordmark.
+        // Official site matches this phone. A second try with a browser still got a security check and no logo image, so this card uses a text wordmark.
         company: 'Avid Locksmith',
         contact: 'TBD (placeholder)',
         phone: '(480) 510-6827',
