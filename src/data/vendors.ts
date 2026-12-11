@@ -151,6 +151,24 @@ export const vendorCategories: VendorCategory[] = [
     ],
   },
   {
+    id: 'garage-doors',
+    name: 'Garage Doors',
+    vendors: [
+      {
+        // ROC 353727 (per their website; verification pending). Do not display the license number.
+        company: 'Swiftly Garage Doors',
+        contact: '',
+        phone: '(623) 216-7185',
+        website: 'https://swiftlygaragedoors.com/',
+        office: 'Phoenix',
+        serviceArea: '',
+        services: '24/7 garage door repair across the Phoenix area.',
+        logo: { src: '/vendors/swiftly-garage-doors.webp', width: 247, height: 96 },
+        placeholder: false,
+      },
+    ],
+  },
+  {
     id: 'roofing',
     name: 'Roofing',
     vendors: [
@@ -182,6 +200,25 @@ export const vendorCategories: VendorCategory[] = [
         serviceArea: 'Phoenix metro (based in Mesa)',
         services: 'Residential and commercial heating and AC, installs, maintenance, duct cleaning.',
         logo: { src: '/vendors/polair.webp', width: 312, height: 96 },
+        placeholder: false,
+      },
+    ],
+  },
+  {
+    id: 'electricians',
+    name: 'Electricians',
+    vendors: [
+      {
+        // ROC 313648 (per Dan's source card; verification pending). Do not display the license number.
+        company: 'Javi Electric',
+        contact: '',
+        phone: '(480) 406-5300',
+        website: 'https://www.javielectric.com/',
+        office: 'Mesa',
+        serviceArea: '',
+        services:
+          'A family owned electrical company that works with real estate professionals on inspection repairs and closing deadlines. They cover most of the Phoenix metro.',
+        logo: { src: '/vendors/javi-electric.svg', width: 235, height: 96 },
         placeholder: false,
       },
     ],
