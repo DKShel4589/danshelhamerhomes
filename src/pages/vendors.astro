@@ -1,0 +1,220 @@
+---
+import FinalCta from '../components/FinalCta.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { vendorCategories, type Vendor } from '../data/vendors';
+
+function phoneHref(phone: string): string {
+  return `tel:${phone.replace(/[^\d+]/g, '')}`;
+}
+
+function showPhone(vendor: Vendor): boolean {
+  return !vendor.placeholder && /\d/.test(vendor.phone);
+}
+
+function showWebsite(vendor: Vendor): boolean {
+  return !vendor.placeholder && vendor.website.startsWith('http');
+}
+---
+
+<BaseLayout
+  title="Preferred Vendors & Contractors | Dan Shelhamer"
+  description="People I have worked with, or would call myself. The list is still being filled in."
+>
+  <PageHero
+    kicker="Vendors"
+    title="Preferred Vendors & Contractors"
+    lede="These are people I've worked with, or people I would call myself. I'm still adding to this list."
+  />
+
+  <nav class="jump-nav" aria-label="Vendor categories">
+    <div class="wrap">
+      {vendorCategories.map((category) => <a href={`#${category.id}`}>{category.name}</a>)}
+    </div>
+  </nav>
+
+  {
+    vendorCategories.map((category) => (
+      <section class="section vendor-section" id={category.id}>
+        <div class="wrap">
+          <h2>{category.name}</h2>
+          <div class="vendor-grid">
+            {category.vendors.map((vendor) => (
+              <article class:list={['plain-card', 'vendor-card', vendor.placeholder && 'vendor-card--placeholder']}>
+                {vendor.placeholder && <p class="eyebrow">Placeholder</p>}
+                {!vendor.placeholder && (
+                  <div class="vendor-logo">
+                    {vendor.logo ? (
+                      <img
+                        src={vendor.logo.src}
+                        alt={`${vendor.company} logo`}
+                        width={vendor.logo.width}
+                        height={vendor.logo.height}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <p class="vendor-wordmark">{vendor.company}</p>
+                    )}
+                  </div>
+                )}
+                <h3>{vendor.company}</h3>
+                <p>
+                  <span class="vendor-label">Contact.</span> {vendor.contact}
+                </p>
+                {vendor.nmls && <p>NMLS# {vendor.nmls}</p>}
+                {vendor.companyNmls && <p>Company NMLS# {vendor.companyNmls}</p>}
+                <p>
+                  <span class="vendor-label">Phone.</span>{' '}
+                  {showPhone(vendor) ? <a href={phoneHref(vendor.phone)}>{vendor.phone}</a> : '[Placeholder]'}
+                </p>
+                {vendor.emergency && (
+                  <p>
+                    24/7 emergency: <a href={phoneHref(vendor.emergency)}>{vendor.emergency}</a>
+                  </p>
+                )}
+                {vendor.email && (
+                  <p>
+                    <span class="vendor-label">Email.</span> <a href={`mailto:${vendor.email}`}>{vendor.email}</a>
+                  </p>
+                )}
+                <p>
+                  <span class="vendor-label">Website.</span>{' '}
+                  {showWebsite(vendor) ? (
+                    <a href={vendor.website} rel="noopener noreferrer">
+                      {vendor.website}
+                    </a>
+                  ) : (
+                    '[Placeholder]'
+                  )}
+                </p>
+                {vendor.office && (
+                  <p>
+                    <span class="vendor-label">Office.</span> {vendor.office}
+                  </p>
+                )}
+                {(vendor.serviceArea || !vendor.office) && (
+                  <p>
+                    <span class="vendor-label">Service area.</span> {vendor.serviceArea || '[Placeholder]'}
+                  </p>
+                )}
+                {vendor.services && (
+                  <p class="vendor-services">
+                    <span class="vendor-label">Services.</span> {vendor.services}
+                  </p>
+                )}
+                {vendor.note && (
+                  <p>
+                    <span class="vendor-label">Dan's note.</span>{' '}
+                    {vendor.noteHref ? <a href={vendor.noteHref}>{vendor.note}</a> : vendor.note}
+                  </p>
+                )}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section">
+    <div class="wrap prose" style="max-width: 42rem;">
+      <h2>A note before you hire</h2>
+      <p>I don't receive compensation for these referrals.</p>
+      <p>You're free to choose any provider you like.</p>
+      <p>
+        Please verify licenses and insurance before hiring anyone; for contractors, you can check the Arizona
+        Registrar of Contractors (ROC) at <a href="https://roc.az.gov/" rel="noopener noreferrer">https://roc.az.gov/</a>.
+        Pest control companies are licensed by the Arizona Department of Agriculture, Pest Management Division
+        (<a href="https://agriculture.az.gov/about-us/divisions/pest-management-division" rel="noopener noreferrer">agriculture.az.gov</a>).
+        Arizona home inspectors are certified by the Arizona Board of Technical Registration
+        (<a href="https://btr.az.gov/" rel="noopener noreferrer">btr.az.gov</a>).
+      </p>
+    </div>
+  </section>
+
+  <FinalCta
+    title="Need a name for a job?"
+    text="Tell me what the job is. If I have someone on this list, I'll share them."
+    label="Let's Talk Real Estate."
+    href="/contact/"
+  />
+</BaseLayout>
+
+<style>
+  .vendor-section {
+    scroll-margin-top: calc(var(--header-h) + 3.5rem);
+  }
+
+  .vendor-section h2 {
+    margin-bottom: 1rem;
+  }
+
+  .vendor-grid {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .vendor-logo {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 48px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 0.85rem;
+    padding: 4px 8px;
+    background: #f7f5f0;
+    border: 1px solid var(--line);
+  }
+
+  .vendor-logo img {
+    display: block;
+    height: auto;
+    max-height: 40px;
+    width: auto;
+    max-width: 220px;
+    object-fit: contain;
+  }
+
+  .vendor-wordmark {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+
+  .vendor-card p + p {
+    margin-top: 0.45rem;
+  }
+
+  .vendor-label {
+    font-weight: 600;
+  }
+
+  .vendor-services {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .vendor-services .vendor-label {
+    color: var(--ink);
+  }
+
+  .vendor-card--placeholder {
+    background: var(--ivory-deep);
+    color: var(--muted);
+  }
+
+  .vendor-card--placeholder h3,
+  .vendor-card--placeholder .vendor-label {
+    color: var(--olive);
+  }
+
+  @media (min-width: 800px) {
+    .vendor-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>
