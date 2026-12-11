@@ -15,6 +15,20 @@ function showPhone(vendor: Vendor): boolean {
 function showWebsite(vendor: Vendor): boolean {
   return !vendor.placeholder && vendor.website.startsWith('http');
 }
+
+function isReal(value?: string): boolean {
+  const text = (value ?? '').trim();
+  if (!text) return false;
+  const lower = text.toLowerCase();
+  return !lower.includes('placeholder') && !lower.includes('coming soon') && !lower.startsWith('tbd');
+}
+
+const visibleCategories = vendorCategories
+  .map((category) => ({
+    ...category,
+    vendors: category.vendors.filter((vendor) => !vendor.placeholder && isReal(vendor.company)),
+  }))
+  .filter((category) => category.vendors.length > 0);
 ---
 
 <BaseLayout
@@ -29,80 +43,78 @@ function showWebsite(vendor: Vendor): boolean {
 
   <nav class="jump-nav" aria-label="Vendor categories">
     <div class="wrap">
-      {vendorCategories.map((category) => <a href={`#${category.id}`}>{category.name}</a>)}
+      {visibleCategories.map((category) => <a href={`#${category.id}`}>{category.name}</a>)}
     </div>
   </nav>
 
   {
-    vendorCategories.map((category) => (
+    visibleCategories.map((category) => (
       <section class="section vendor-section" id={category.id}>
         <div class="wrap">
           <h2>{category.name}</h2>
           <div class="vendor-grid">
             {category.vendors.map((vendor) => (
-              <article class:list={['plain-card', 'vendor-card', vendor.placeholder && 'vendor-card--placeholder']}>
-                {vendor.placeholder && <p class="eyebrow">Placeholder</p>}
-                {!vendor.placeholder && (
-                  <div class="vendor-logo">
-                    {vendor.logo ? (
-                      <img
-                        src={vendor.logo.src}
-                        alt={`${vendor.company} logo`}
-                        width={vendor.logo.width}
-                        height={vendor.logo.height}
-                        loading="lazy"
-                      />
-                    ) : (
-                      <p class="vendor-wordmark">{vendor.company}</p>
-                    )}
-                  </div>
-                )}
+              <article class="plain-card vendor-card">
+                <div class="vendor-logo">
+                  {vendor.logo ? (
+                    <img
+                      src={vendor.logo.src}
+                      alt={`${vendor.company} logo`}
+                      width={vendor.logo.width}
+                      height={vendor.logo.height}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <p class="vendor-wordmark">{vendor.company}</p>
+                  )}
+                </div>
                 <h3>{vendor.company}</h3>
-                <p>
-                  <span class="vendor-label">Contact.</span> {vendor.contact}
-                </p>
-                {vendor.nmls && <p>NMLS# {vendor.nmls}</p>}
-                {vendor.companyNmls && <p>Company NMLS# {vendor.companyNmls}</p>}
-                <p>
-                  <span class="vendor-label">Phone.</span>{' '}
-                  {showPhone(vendor) ? <a href={phoneHref(vendor.phone)}>{vendor.phone}</a> : '[Placeholder]'}
-                </p>
-                {vendor.emergency && (
+                {isReal(vendor.contact) && (
+                  <p>
+                    <span class="vendor-label">Contact.</span> {vendor.contact}
+                  </p>
+                )}
+                {vendor.nmls && isReal(vendor.nmls) && <p>NMLS# {vendor.nmls}</p>}
+                {vendor.companyNmls && isReal(vendor.companyNmls) && <p>Company NMLS# {vendor.companyNmls}</p>}
+                {showPhone(vendor) && isReal(vendor.phone) && (
+                  <p>
+                    <span class="vendor-label">Phone.</span> <a href={phoneHref(vendor.phone)}>{vendor.phone}</a>
+                  </p>
+                )}
+                {vendor.emergency && isReal(vendor.emergency) && (
                   <p>
                     24/7 emergency: <a href={phoneHref(vendor.emergency)}>{vendor.emergency}</a>
                   </p>
                 )}
-                {vendor.email && (
+                {vendor.email && isReal(vendor.email) && (
                   <p>
                     <span class="vendor-label">Email.</span> <a href={`mailto:${vendor.email}`}>{vendor.email}</a>
                   </p>
                 )}
-                <p>
-                  <span class="vendor-label">Website.</span>{' '}
-                  {showWebsite(vendor) ? (
+                {showWebsite(vendor) && (
+                  <p>
+                    <span class="vendor-label">Website.</span>{' '}
                     <a href={vendor.website} rel="noopener noreferrer">
                       {vendor.website}
                     </a>
-                  ) : (
-                    '[Placeholder]'
-                  )}
-                </p>
-                {vendor.office && (
+                  </p>
+                )}
+                {isReal(vendor.office) && (
                   <p>
                     <span class="vendor-label">Office.</span> {vendor.office}
                   </p>
                 )}
-                {(vendor.serviceArea || !vendor.office) && (
+                {isReal(vendor.serviceArea) && (
                   <p>
-                    <span class="vendor-label">Service area.</span> {vendor.serviceArea || '[Placeholder]'}
+                    <span class="vendor-label">Service area.</span> {vendor.serviceArea}
                   </p>
                 )}
-                {vendor.services && (
+                {isReal(vendor.services) && (
                   <p class="vendor-services">
                     <span class="vendor-label">Services.</span> {vendor.services}
                   </p>
                 )}
-                {vendor.note && (
+                {isReal(vendor.note) && (
                   <p>
                     <span class="vendor-label">Dan's note.</span>{' '}
                     {vendor.noteHref ? <a href={vendor.noteHref}>{vendor.note}</a> : vendor.note}
@@ -200,16 +212,6 @@ function showWebsite(vendor: Vendor): boolean {
 
   .vendor-services .vendor-label {
     color: var(--ink);
-  }
-
-  .vendor-card--placeholder {
-    background: var(--ivory-deep);
-    color: var(--muted);
-  }
-
-  .vendor-card--placeholder h3,
-  .vendor-card--placeholder .vendor-label {
-    color: var(--olive);
   }
 
   @media (min-width: 800px) {

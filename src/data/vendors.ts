@@ -137,6 +137,17 @@ export const vendorCategories: VendorCategory[] = [
         serviceArea: '',
         placeholder: false,
       },
+      {
+        // ROC 347449, B-1 General Commercial Contractor, Active. Qualifying party Ricardo Antonio Soriano. Phone on record (602) 615-6376, matches. City Phoenix. Expiration was not shown on the ROC search result. Do not display this license.
+        company: 'Beacon to Freedom Building & Handyman Services, LLC',
+        contact: 'Ricardo Soriano',
+        phone: '(602) 615-6376',
+        email: 'Rsoriano23@hotmail.com',
+        website: '',
+        office: 'Phoenix',
+        serviceArea: '',
+        placeholder: false,
+      },
     ],
   },
   {
