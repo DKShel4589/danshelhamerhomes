@@ -7,6 +7,8 @@ export type Vendor = {
   website: string;
   /** Empty until a real area is known. Do not invent one. */
   serviceArea: string;
+  /** Optional short services line. Omit when unknown. */
+  services?: string;
   note?: string;
   noteHref?: string;
   placeholder: boolean;
@@ -52,10 +54,56 @@ export const vendorCategories: VendorCategory[] = [
   { id: 'home-inspectors', name: 'Home Inspectors', vendors: withPlaceholder([]) },
   { id: 'contractors', name: 'Contractors & Handymen', vendors: withPlaceholder([]) },
   { id: 'roofing', name: 'Roofing', vendors: withPlaceholder([]) },
-  { id: 'hvac', name: 'HVAC', vendors: withPlaceholder([]) },
+  {
+    id: 'hvac',
+    name: 'HVAC',
+    vendors: [
+      {
+        // Claimed AZ ROC #319730, CR-39. Do not display until verified.
+        company: 'POLAiR HVAC Services Inc.',
+        contact: 'TBD (placeholder)',
+        phone: '(480) 297-2800',
+        website: 'https://polairservices.com/',
+        serviceArea: 'Phoenix metro (based in Mesa)',
+        services: 'Residential and commercial heating and AC, installs, maintenance, duct cleaning.',
+        placeholder: false,
+      },
+    ],
+  },
   { id: 'plumbing', name: 'Plumbing', vendors: withPlaceholder([]) },
   { id: 'electrical', name: 'Electrical', vendors: withPlaceholder([]) },
-  { id: 'pest-control', name: 'Pest Control', vendors: withPlaceholder([]) },
+  {
+    id: 'painting',
+    name: 'Painting',
+    vendors: [
+      {
+        // Claimed AZ ROC #321493, CR-34. Do not display until verified.
+        company: 'Freedom Painting Professionals',
+        contact: 'TBD (placeholder)',
+        phone: '(602) 833-4390',
+        website: 'https://freedompaintingprofessionals.com/',
+        serviceArea: 'Gilbert and the East Valley',
+        services: 'Interior, exterior, cabinet and commercial painting.',
+        placeholder: false,
+      },
+    ],
+  },
+  {
+    id: 'pest-control',
+    name: 'Pest Control',
+    vendors: [
+      {
+        // Licensed through AZ Dept of Agriculture Pest Management Division. Verification pending. Do not display until verified.
+        company: 'Green Mango Pest Control LLC',
+        contact: 'TBD (placeholder)',
+        phone: '(480) 717-8174',
+        website: 'https://greenmangopest.com/',
+        serviceArea: 'the whole Valley (office in Chandler)',
+        services: 'General pests, scorpions, termites, bed bugs, mosquitoes, rodents and weeds.',
+        placeholder: false,
+      },
+    ],
+  },
   { id: 'pool-service', name: 'Pool Service', vendors: withPlaceholder([]) },
   { id: 'landscaping', name: 'Landscaping', vendors: withPlaceholder([]) },
   { id: 'movers', name: 'Movers', vendors: withPlaceholder([]) },

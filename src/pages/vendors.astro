@@ -66,6 +66,11 @@ function showWebsite(vendor: Vendor): boolean {
                 <p>
                   <span class="vendor-label">Service area.</span> {vendor.serviceArea || '[Placeholder]'}
                 </p>
+                {vendor.services && (
+                  <p class="vendor-services">
+                    <span class="vendor-label">Services.</span> {vendor.services}
+                  </p>
+                )}
                 {vendor.note && (
                   <p>
                     <span class="vendor-label">Dan's note.</span>{' '}
@@ -92,6 +97,8 @@ function showWebsite(vendor: Vendor): boolean {
       <p>
         Please verify licenses and insurance before hiring anyone; for contractors, you can check the Arizona
         Registrar of Contractors (ROC) at <a href="https://roc.az.gov/" rel="noopener noreferrer">https://roc.az.gov/</a>.
+        Pest control companies are licensed by the Arizona Department of Agriculture, Pest Management Division
+        (<a href="https://agriculture.az.gov/about-us/divisions/pest-management-division" rel="noopener noreferrer">agriculture.az.gov</a>).
       </p>
     </div>
   </section>
@@ -124,6 +131,15 @@ function showWebsite(vendor: Vendor): boolean {
 
   .vendor-label {
     font-weight: 600;
+  }
+
+  .vendor-services {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
+  .vendor-services .vendor-label {
+    color: var(--ink);
   }
 
   .vendor-card--placeholder {
