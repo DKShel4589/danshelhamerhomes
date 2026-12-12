@@ -1,9 +1,9 @@
 ---
 title: Paradise Valley
-description: Dan Shelhamer works with buyers, sellers, and investors in Paradise Valley, Arizona.
+description: A guide to Paradise Valley, Arizona, for buyers, sellers, and investors, from Dan Shelhamer.
 region: Phoenix metro
 order: 11
-placeholder: true
+placeholder: false
 ---
 
 I work with buyers, sellers, and investors in Paradise Valley. Tell me what you are trying to do, and I will help you think through the options.

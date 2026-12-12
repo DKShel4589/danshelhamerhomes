@@ -42,6 +42,13 @@ export type CityFaq = {
   answer: string;
 };
 
+/** Buyer, seller, or investor notes. Facts in the paragraphs need a public source on the page. */
+export type CityAudience = {
+  id: string;
+  title: string;
+  paragraphs: string[];
+};
+
 export type CityNeighborhoodSocial = {
   title: string;
   paragraphs: string[];
@@ -76,6 +83,8 @@ export type CityHub = {
   history: { paragraphs: string[]; sources: SourceLink[] };
   areas: CityArea[];
   faqs: CityFaq[];
+  /** Optional selling and investing notes. Omit on hubs that do not have them. */
+  audiences?: CityAudience[];
   /** Neighborhood blocks on the city page. Omit when the hub has none. */
   neighborhoods?: CityNeighborhood[];
   /** Quiet source list at the bottom. Omit when sources stay on each card only. */

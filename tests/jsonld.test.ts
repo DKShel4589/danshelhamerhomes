@@ -16,7 +16,7 @@ const guides = [
   { slug: 'eastmark', name: 'Eastmark', city: 'Mesa', citySlug: 'mesa', cityHref: '/communities/mesa/', armls: true },
   { slug: 'las-sendas', name: 'Las Sendas', city: 'Mesa', citySlug: 'mesa', cityHref: '/communities/mesa/', armls: true },
   { slug: 'cadence-at-gateway', name: 'Cadence at Gateway', city: 'Mesa', citySlug: 'mesa', cityHref: '/communities/mesa/', armls: true },
-  { slug: 'agritopia', name: 'Agritopia', city: 'Gilbert', citySlug: 'gilbert', cityHref: null, armls: true },
+  { slug: 'agritopia', name: 'Agritopia', city: 'Gilbert', citySlug: 'gilbert', cityHref: '/communities/gilbert/', armls: true },
   { slug: 'harvest-queen-creek', name: 'Harvest Queen Creek', city: 'Queen Creek', citySlug: 'queen-creek', cityHref: null, armls: false },
   { slug: 'blossom-rock', name: 'Blossom Rock', city: 'Apache Junction', citySlug: 'apache-junction', cityHref: '/communities/apache-junction/', armls: false },
   {
@@ -137,7 +137,19 @@ test('community guides and the Mesa hub', () => {
   assert.match(mesa, /href="\/communities\/cadence-at-gateway\/"/);
   assert.match(mesa, /rel="canonical" href="https:\/\/danshelhamerhomes.com\/communities\/mesa\/"/);
   assert.ok(sitemap.includes('https://danshelhamerhomes.com/communities/mesa/'));
-  assert.equal(sitemap.includes('https://danshelhamerhomes.com/communities/gilbert/'), false);
+  for (const slug of [
+    'gilbert',
+    'chandler',
+    'scottsdale',
+    'tempe',
+    'phoenix',
+    'paradise-valley',
+    'san-tan-valley',
+    'surprise',
+    'goodyear',
+  ]) {
+    assert.equal(sitemap.includes(`https://danshelhamerhomes.com/communities/${slug}/`), true, slug);
+  }
   assert.ok(sitemap.includes('https://danshelhamerhomes.com/communities/apache-junction/'));
 
   const apache = fs.readFileSync(path.join(dist, 'communities', 'apache-junction', 'index.html'), 'utf8');

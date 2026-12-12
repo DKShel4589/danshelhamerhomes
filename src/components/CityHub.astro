@@ -7,6 +7,7 @@ import BuyerTip from './system/BuyerTip.astro';
 import CommunityCard from './system/CommunityCard.astro';
 import CtaBlock from './system/CtaBlock.astro';
 import InfoCard from './system/InfoCard.astro';
+import PageHero from './PageHero.astro';
 import PhotoHero from './system/PhotoHero.astro';
 import Section from './system/Section.astro';
 import StatCard from './system/StatCard.astro';
@@ -20,7 +21,11 @@ interface Props {
 
 const { hub } = Astro.props;
 const hero = cityHeroes[hub.slug];
-if (!hero) throw new Error(`No hero photo for city hub "${hub.slug}".`);
+const crumbs = [
+  { href: '/', label: 'Home' },
+  { href: '/communities/', label: 'Communities' },
+  { label: hub.name },
+];
 
 // TODO: pros/cons and cost-of-living pages are not part of this pilot. Do not link them until the pages exist.
 // Live MLS search will replace the listings block when IDX connects. Do not add listing counts or prices.
@@ -55,27 +60,32 @@ function statIcon(label: string): 'people' | 'map' | 'calendar' | 'layers' {
 }
 ---
 
-<PhotoHero
-  title={hub.name}
-  lede={hub.intro[0]}
-  crumbs={[
-    { href: '/', label: 'Home' },
-    { href: '/communities/', label: 'Communities' },
-    { label: hub.name },
-  ]}
-  image={hero.src}
-  alt={hero.alt}
-  credit={hero.credit}
-  creditKind={hero.creditKind}
-  license={hero.license}
-  licenseUrl={hero.licenseUrl}
-  sourceUrl={hero.sourceUrl}
-/>
+{
+  hero ? (
+    <PhotoHero
+      title={hub.name}
+      lede={hub.intro[0]}
+      crumbs={crumbs}
+      image={hero.src}
+      alt={hero.alt}
+      credit={hero.credit}
+      creditKind={hero.creditKind}
+      license={hero.license}
+      licenseUrl={hero.licenseUrl}
+      sourceUrl={hero.sourceUrl}
+    />
+  ) : (
+    <PageHero kicker={hub.name} title={hub.name} lede={hub.intro[0]} crumbs={crumbs} longTitle={true} />
+  )
+}
 
 <nav class="jump-nav" aria-label="On this page">
   <div class="wrap">
     <a href="#stats">Stats</a>
     <a href="#before-you-buy">Before you buy</a>
+    {hub.audiences?.map((audience) => (
+      <a href={`#${audience.id}`}>{audience.title}</a>
+    ))}
     <a href="#communities">Communities</a>
     {hub.neighborhoods?.map((neighborhood) => (
       <a href={`#${neighborhood.id}`}>{neighborhood.name}</a>
@@ -144,6 +154,15 @@ function statIcon(label: string): 'people' | 'map' | 'calendar' | 'layers' {
     }
   </div>
 </Section>
+
+{
+  hub.audiences?.map((audience) => (
+    <Section prose id={audience.id}>
+      <h2>{audience.title}</h2>
+      {audience.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </Section>
+  ))
+}
 
 <Section variant="sand" id="communities">
   <h2>Community guides</h2>
@@ -338,7 +357,7 @@ function statIcon(label: string): 'people' | 'map' | 'calendar' | 'layers' {
           Radiance card: <a href={communityCardPhotos['/communities/radiance-at-superstition-vistas/'].sourceUrl}>{communityCardPhotos['/communities/radiance-at-superstition-vistas/'].credit}</a>.
           The community photos are builder-owned. They are not listings.
         </p>
-      ) : (
+      ) : hero ? (
         <p>
           City hero: {hero.credit}, <a href={hero.licenseUrl}>{hero.license}</a>,
           <a href={hero.sourceUrl}>Wikimedia Commons</a>. Not a listing.
@@ -352,6 +371,8 @@ function statIcon(label: string): 'people' | 'map' | 'calendar' | 'layers' {
             ) : null;
           })}
         </p>
+      ) : (
+        <p>No photo on this page. I am not using a stock image in place of one.</p>
       )
     }
   </div>

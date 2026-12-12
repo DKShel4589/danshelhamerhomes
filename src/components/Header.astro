@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import { communityGuides } from '../data/communities';
 import { cityHubFor } from '../data/cities';
-import { nav } from '../data/site';
+import { nav, phoneHref, site } from '../data/site';
 
 const current = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 
@@ -132,6 +132,7 @@ const menuColumns = [menuCities.slice(0, columnSplit), menuCities.slice(columnSp
           ),
         )
       }
+      <a class="header-phone" href={phoneHref(site.phone)}>{site.phone}</a>
       <a class="btn btn-primary" href="/contact/" aria-current={active('/contact/') ? 'page' : undefined}>Let's Talk</a>
     </nav>
   </div>

@@ -1,9 +1,9 @@
 ---
 title: Gilbert
-description: Dan Shelhamer works with buyers, sellers, and investors in Gilbert, Arizona.
+description: A guide to Gilbert, Arizona, for buyers, sellers, and investors, from Dan Shelhamer.
 region: East Valley
 order: 2
-placeholder: true
+placeholder: false
 ---
 
 I work with buyers, sellers, and investors in Gilbert. Tell me what you are trying to do, and I will help you think through the options.

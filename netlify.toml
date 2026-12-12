@@ -37,6 +37,31 @@
   to = "/market-insights/:splat"
   status = 301
 
+# Cash offer search phrases. These are redirects, not extra pages.
+[[redirects]]
+  from = "/we-buy-houses"
+  to = "/cash-offer/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/we-buy-houses/"
+  to = "/cash-offer/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sell-my-house-fast"
+  to = "/cash-offer/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sell-my-house-fast/"
+  to = "/cash-offer/"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

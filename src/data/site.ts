@@ -134,6 +134,11 @@ export function phoneHref(phone: string): string {
   return `tel:${phone.replace(/[^\d+]/g, '')}`;
 }
 
+/** sms: link using the same number as phoneHref. */
+export function smsHref(phone: string): string {
+  return phoneHref(phone).replace(/^tel:/, 'sms:');
+}
+
 export function brokerageAddressLine(): string {
   return [site.brokerageStreet, site.brokerageCity, site.brokeragePostalCode].filter((part) => filled(part)).join(', ');
 }

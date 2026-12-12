@@ -29,7 +29,7 @@ export const agritopia: CommunityGuide = {
   name: 'Agritopia',
   cityName: 'Gilbert',
   citySlug: 'gilbert',
-  cityCrumbLinks: false,
+  cityCrumbLinks: true,
   h1: 'Agritopia, Gilbert, Arizona: A Local Guide',
   title: 'Agritopia, Gilbert AZ: Homes and Events | Dan Shelhamer',
   description:
@@ -407,6 +407,7 @@ export const agritopia: CommunityGuide = {
     { label: 'Barnone', url: 'https://barnoneaz.com/' },
   ],
   related: [
+    { href: '/communities/gilbert/', label: 'Gilbert' },
     { href: '/communities/', label: 'All communities' },
     { href: '/new-construction/', label: 'New construction' },
     { href: '/assumable-mortgages/', label: 'Assumable mortgages' },

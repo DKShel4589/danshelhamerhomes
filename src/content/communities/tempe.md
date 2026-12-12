@@ -1,9 +1,9 @@
 ---
 title: Tempe
-description: Dan Shelhamer works with buyers, sellers, and investors in Tempe, Arizona.
+description: A guide to Tempe, Arizona, for buyers, sellers, and investors, from Dan Shelhamer.
 region: East Valley
 order: 12
-placeholder: true
+placeholder: false
 ---
 
 I work with buyers, sellers, and investors in Tempe. Tell me what you are trying to do, and I will help you think through the options.
