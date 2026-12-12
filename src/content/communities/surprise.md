@@ -1,9 +1,9 @@
 ---
 title: Surprise
-description: Dan Shelhamer works with buyers, sellers, and investors in Surprise, Arizona.
+description: A guide to Surprise, Arizona, for buyers, sellers, and investors, from Dan Shelhamer.
 region: West Valley
 order: 8
-placeholder: true
+placeholder: false
 ---
 
 I work with buyers, sellers, and investors in Surprise. Tell me what you are trying to do, and I will help you think through the options.

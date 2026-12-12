@@ -12,7 +12,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { photos } from '../data/photos';
 import { entityJsonLd } from '../data/schema';
-import { site } from '../data/site';
+import { phoneHref, site, smsHref } from '../data/site';
 import { clickTrackingScript, gtagConfigSnippet, leadTrackingScript, measurementId } from '../lib/analytics';
 
 interface Props {
@@ -88,6 +88,10 @@ const includeGoogleAnalytics = process.env.CONTEXT === 'production';
       <slot />
     </main>
     <Footer />
+    <nav class="call-bar" aria-label="Call or text Dan">
+      <a class="btn btn-primary" href={phoneHref(site.phone)} aria-label={`Call ${site.phone}`}>Call</a>
+      <a class="btn btn-secondary" href={smsHref(site.phone)} aria-label={`Text ${site.phone}`}>Text</a>
+    </nav>
     <script is:inline set:html={leadTrackingScript}></script>
     <script is:inline set:html={clickTrackingScript}></script>
   </body>

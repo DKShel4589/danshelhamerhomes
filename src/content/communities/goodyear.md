@@ -1,9 +1,9 @@
 ---
 title: Goodyear
-description: Dan Shelhamer works with buyers, sellers, and investors in Goodyear, Arizona.
+description: A guide to Goodyear, Arizona, for buyers, sellers, and investors, from Dan Shelhamer.
 region: West Valley
 order: 9
-placeholder: true
+placeholder: false
 ---
 
 I work with buyers, sellers, and investors in Goodyear. Tell me what you are trying to do, and I will help you think through the options.

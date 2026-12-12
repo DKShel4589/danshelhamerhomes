@@ -1,9 +1,9 @@
 ---
 title: Chandler
-description: Dan Shelhamer works with buyers, sellers, and investors in Chandler, Arizona.
+description: A guide to Chandler, Arizona, for buyers, sellers, and investors, from Dan Shelhamer.
 region: East Valley
 order: 3
-placeholder: true
+placeholder: false
 ---
 
 I work with buyers, sellers, and investors in Chandler. Tell me what you are trying to do, and I will help you think through the options.
