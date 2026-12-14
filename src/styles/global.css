@@ -1341,8 +1341,16 @@ input[type='radio'] {
 /* Ten links plus Let's Talk do not fit beside the wordmark at 1024px.
    Desktop nav starts at 1240px, where the row stays on one line. */
 @media (min-width: 1240px) {
+  .header-bar {
+    gap: 0.65rem;
+  }
+
   .header-bar .logo {
     flex-shrink: 0;
+  }
+
+  .header-bar .logo .logo-full {
+    height: 50px;
   }
 
   .nav-toggle {
@@ -1355,7 +1363,7 @@ input[type='radio'] {
     flex-wrap: nowrap;
     flex-shrink: 1;
     min-width: 0;
-    gap: 0.18rem;
+    gap: 0;
   }
 
   .site-nav > a:not(.btn),
@@ -1368,10 +1376,12 @@ input[type='radio'] {
   .site-nav > .nav-dropdown::before {
     content: "";
     width: 1px;
-    height: 14px;
-    margin-right: 0.18rem;
-    background: var(--stone);
+    height: 13px;
+    margin-left: 7px;
+    margin-right: 7px;
+    background: #b8aa98;
     flex: none;
+    transform: translateY(-1px);
   }
 
   .site-nav a {
@@ -1386,7 +1396,7 @@ input[type='radio'] {
   }
 
   .site-nav .btn {
-    margin-left: 0.35rem;
+    margin-left: 10px;
     padding-inline: 0.7rem;
     flex-shrink: 0;
   }
@@ -1394,6 +1404,18 @@ input[type='radio'] {
   .header-phone {
     font-weight: 600;
     white-space: nowrap;
+  }
+}
+
+@media (min-width: 1440px) {
+  .header-bar .logo .logo-full {
+    height: 58px;
+  }
+
+  .site-nav > a:not(.btn):not(:first-child)::before,
+  .site-nav > .nav-dropdown::before {
+    margin-left: 10px;
+    margin-right: 10px;
   }
 }
 
