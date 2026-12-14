@@ -21,6 +21,7 @@ interface Props {
 
 const { hub } = Astro.props;
 const hero = cityHeroes[hub.slug];
+const pageH1 = `Living in ${hub.name}, Arizona: A Local Guide`;
 const crumbs = [
   { href: '/', label: 'Home' },
   { href: '/communities/', label: 'Communities' },
@@ -63,7 +64,7 @@ function statIcon(label: string): 'people' | 'map' | 'calendar' | 'layers' {
 {
   hero ? (
     <PhotoHero
-      title={hub.name}
+      title={pageH1}
       lede={hub.intro[0]}
       crumbs={crumbs}
       image={hero.src}
@@ -75,7 +76,7 @@ function statIcon(label: string): 'people' | 'map' | 'calendar' | 'layers' {
       sourceUrl={hero.sourceUrl}
     />
   ) : (
-    <PageHero kicker={hub.name} title={hub.name} lede={hub.intro[0]} crumbs={crumbs} longTitle={true} />
+    <PageHero kicker={hub.name} title={pageH1} lede={hub.intro[0]} crumbs={crumbs} longTitle={true} />
   )
 }
 
