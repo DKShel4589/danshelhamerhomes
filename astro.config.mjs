@@ -49,6 +49,8 @@ export default defineConfig({
     mdx(),
     sitemap({
       filter: (page) => {
+        const pathname = page.replace(/\/$/, '');
+        if (pathname.endsWith('/events/this-weekend')) return false;
         if (page.includes('/thank-you') || page.includes('/style-guide')) return false;
         if (draftSlugs.some((slug) => page.includes(`/market-insights/${slug}`))) return false;
         if (unfinishedCommunities.some((slug) => page.includes(`/communities/${slug}`))) return false;
