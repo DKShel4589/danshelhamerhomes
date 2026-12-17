@@ -12,7 +12,7 @@ import {
   weekendTitle,
   weekendVerifiedLabel,
   type WeekendEvent,
-} from '../../data/events/2026-12-11-weekend';
+} from '../../data/events/2026-12-18-weekend';
 
 const current = weekendGuideIsCurrent();
 const schema = weekendEventJsonLd();
@@ -130,19 +130,21 @@ function eventChips(event: WeekendEvent): string[] {
                   </div>
                 ))
               }
-              <div class="we-markets">
-                <h2>Saturday and Sunday morning farmers markets</h2>
-                <ul class="market-list">
-                  {farmersMarkets.map((market) => (
-                    <li>
-                      <a href={market.url} target="_blank" rel="noopener">
-                        {market.name}
-                      </a>
-                      , {market.when}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {farmersMarkets.length > 0 && (
+                <div class="we-markets">
+                  <h2>Saturday and Sunday morning farmers markets</h2>
+                  <ul class="market-list">
+                    {farmersMarkets.map((market) => (
+                      <li>
+                        <a href={market.url} target="_blank" rel="noopener">
+                          {market.name}
+                        </a>
+                        , {market.when}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <div class="we-note">
                 <p>
                   Last verified {weekendVerifiedLabel}. Times and prices can change, so check the official link before you go.
