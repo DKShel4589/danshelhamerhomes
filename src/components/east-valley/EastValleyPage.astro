@@ -25,6 +25,8 @@ const headings = [...(entry.body ?? '').matchAll(/^##\s+(.+)$/gm)]
   .map((match) => match[1].trim())
   .filter((heading) => !/^what this means for buyers/i.test(heading));
 
+const faqs = faqEntries(entry.body);
+
 const graph: Record<string, unknown>[] = [
   {
     '@type': 'Article',
@@ -60,6 +62,17 @@ if (data.schemaType !== 'Article') {
   });
 }
 
+if (faqs.length > 0) {
+  graph.push({
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.name,
+      acceptedAnswer: { '@type': 'Answer', text: faq.text },
+    })),
+  });
+}
+
 if (data.schemaItemList && headings.length > 0) {
   graph.push({
     '@type': 'ItemList',
@@ -75,6 +88,22 @@ const schema = {
   '@context': 'https://schema.org',
   '@graph': graph,
 };
+
+function faqEntries(body: string | undefined): { name: string; text: string }[] {
+  if (!body) return [];
+  const match = body.match(/^## Frequently asked questions\s*$/m);
+  if (!match || match.index === undefined) return [];
+  const rest = body.slice(match.index + match[0].length);
+  const section = rest.split(/^## /m)[0];
+  return section
+    .split(/^### /m)
+    .slice(1)
+    .map((chunk) => {
+      const lines = chunk.replace(/\s+$/, '').split('\n');
+      return { name: lines[0].trim(), text: lines.slice(1).join('\n').trim() };
+    })
+    .filter((item) => item.name && item.text);
+}
 ---
 
 <BaseLayout title={data.seoTitle} description={data.metaDescription} ogType="article" extraSchema={schema}>
