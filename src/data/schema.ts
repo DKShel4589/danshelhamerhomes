@@ -45,6 +45,7 @@ export function entityJsonLd(imageUrl: string): Record<string, unknown> {
           'https://www.biggerpockets.com/users/dans89',
           'https://maps.google.com/?cid=5657734014112239647',
           'https://www.zillow.com/profile/DanielShelhamer',
+          'https://www.instagram.com/eastvalleylocal/',
         ],
       },
       {
@@ -62,6 +63,7 @@ export function entityJsonLd(imageUrl: string): Record<string, unknown> {
         sameAs: [
           'https://maps.google.com/?cid=5657734014112239647',
           'https://www.zillow.com/profile/DanielShelhamer',
+          'https://www.instagram.com/eastvalleylocal/',
         ],
         parentOrganization: {
           '@type': 'RealEstateAgent',
