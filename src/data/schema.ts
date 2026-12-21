@@ -44,6 +44,7 @@ export function entityJsonLd(imageUrl: string): Record<string, unknown> {
           'https://www.linkedin.com/in/dan-shelhamer-33b01b37',
           'https://www.biggerpockets.com/users/dans89',
           'https://maps.google.com/?cid=5657734014112239647',
+          'https://www.zillow.com/profile/DanielShelhamer',
         ],
       },
       {
@@ -58,7 +59,10 @@ export function entityJsonLd(imageUrl: string): Record<string, unknown> {
           containedInPlace: { '@type': 'State', name: 'Arizona' },
         })),
         founder: { '@id': personId },
-        sameAs: ['https://maps.google.com/?cid=5657734014112239647'],
+        sameAs: [
+          'https://maps.google.com/?cid=5657734014112239647',
+          'https://www.zillow.com/profile/DanielShelhamer',
+        ],
         parentOrganization: {
           '@type': 'RealEstateAgent',
           name: 'Done Deal',
