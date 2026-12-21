@@ -87,7 +87,7 @@ export const site = {
 
   // TODO: social links — paste a full URL, or leave href empty to hide the link.
   social: [
-    { label: 'Instagram', href: '' },
+    { label: 'Instagram', href: 'https://www.instagram.com/eastvalleylocal/' },
     { label: 'Facebook', href: '' },
     { label: 'LinkedIn', href: '' },
     { label: 'YouTube', href: '' },
