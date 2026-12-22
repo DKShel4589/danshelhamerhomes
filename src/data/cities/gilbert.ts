@@ -6,6 +6,7 @@ const planning =
   'https://alex.gilbertaz.gov/performance-management-program/';
 const gps = 'https://www.gilbertschools.net/our-schools/boundary-maps';
 const agritopia = '/communities/agritopia/';
+const powerRanch = '/communities/power-ranch/';
 
 export const gilbert: CityHub = {
   slug: 'gilbert',
@@ -98,6 +99,11 @@ export const gilbert: CityHub = {
           name: 'Agritopia',
           href: agritopia,
           hook: 'A planned neighborhood built around a working urban farm.',
+        },
+        {
+          name: 'Power Ranch',
+          href: powerRanch,
+          hook: 'A master-planned community in southeast Gilbert with lakes, trails and 12 neighborhoods.',
         },
       ],
     },

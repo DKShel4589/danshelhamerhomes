@@ -5,6 +5,7 @@ import { cadenceAtGateway } from './cadence-at-gateway';
 import { eastmark } from './eastmark';
 import { harvestQueenCreek } from './harvest-queen-creek';
 import { lasSendas } from './las-sendas';
+import { powerRanch } from './power-ranch';
 import { radianceAtSuperstitionVistas } from './radiance-at-superstition-vistas';
 import type { CommunityGuide } from './types';
 
@@ -17,6 +18,7 @@ export const communityGuides: CommunityGuide[] = [
   lasSendas,
   cadenceAtGateway,
   agritopia,
+  powerRanch,
   harvestQueenCreek,
   blossomRock,
   radianceAtSuperstitionVistas,
