@@ -5,6 +5,7 @@ import { cadenceAtGateway } from './cadence-at-gateway';
 import { eastmark } from './eastmark';
 import { harvestQueenCreek } from './harvest-queen-creek';
 import { lasSendas } from './las-sendas';
+import { mountainBridge } from './mountain-bridge';
 import { radianceAtSuperstitionVistas } from './radiance-at-superstition-vistas';
 import type { CommunityGuide } from './types';
 
@@ -15,6 +16,7 @@ export { ARMLS_SOURCE_LINE } from './format';
 export const communityGuides: CommunityGuide[] = [
   eastmark,
   lasSendas,
+  mountainBridge,
   cadenceAtGateway,
   agritopia,
   harvestQueenCreek,
