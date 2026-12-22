@@ -18,6 +18,7 @@ const guides = [
   { slug: 'mountain-bridge', name: 'Mountain Bridge', city: 'Mesa', citySlug: 'mesa', cityHref: '/communities/mesa/', armls: false },
   { slug: 'cadence-at-gateway', name: 'Cadence at Gateway', city: 'Mesa', citySlug: 'mesa', cityHref: '/communities/mesa/', armls: true },
   { slug: 'agritopia', name: 'Agritopia', city: 'Gilbert', citySlug: 'gilbert', cityHref: '/communities/gilbert/', armls: true },
+  { slug: 'power-ranch', name: 'Power Ranch', city: 'Gilbert', citySlug: 'gilbert', cityHref: '/communities/gilbert/', armls: false },
   { slug: 'harvest-queen-creek', name: 'Harvest Queen Creek', city: 'Queen Creek', citySlug: 'queen-creek', cityHref: null, armls: false },
   { slug: 'blossom-rock', name: 'Blossom Rock', city: 'Apache Junction', citySlug: 'apache-junction', cityHref: '/communities/apache-junction/', armls: false },
   {
