@@ -10,35 +10,49 @@ interface Props {
   offers: BuilderOffer[];
   asOf: string;
   expired?: boolean;
+  headingLevel?: 'h3' | 'h4';
 }
 
-const { offers, asOf, expired = false } = Astro.props;
+const { offers, asOf, expired = false, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
 ---
 
 {
   offers.map((offer) => (
-    <article class="offer" data-offer={offer.id} data-expired={expired ? 'true' : 'false'}>
+    <article class="offer" data-offer={offer.id} data-expired={expired ? 'true' : 'false'} data-group={offer.group}>
       {expired && offer.end_date && <p class="expired-label">Expired on {formatLongDate(offer.end_date)}</p>}
-      <h3>{offerHeading(offer)}</h3>
+      <Heading>{offerHeading(offer)}</Heading>
       <ul>
-        <li>
-          <strong>Where:</strong> {offer.communities}
-        </li>
-        <li>
-          <strong>The incentive in plain words:</strong> {offer.incentive}
-        </li>
-        <li>
-          <strong>Rate type:</strong> {offer.rate_type}
-        </li>
-        <li>
-          <strong>APR shown by the builder:</strong> {offer.apr}
-        </li>
-        <li>
-          <strong>Lender:</strong> {offer.lender}
-        </li>
-        <li>
-          <strong>Deadline:</strong> {offer.deadline_text}
-        </li>
+        {offer.communities.trim() && (
+          <li>
+            <strong>Where:</strong> {offer.communities}
+          </li>
+        )}
+        {offer.incentive.trim() && (
+          <li>
+            <strong>The incentive in plain words:</strong> {offer.incentive}
+          </li>
+        )}
+        {offer.rate_type.trim() && (
+          <li>
+            <strong>Rate type:</strong> {offer.rate_type}
+          </li>
+        )}
+        {offer.apr.trim() && (
+          <li>
+            <strong>APR shown by the builder:</strong> {offer.apr}
+          </li>
+        )}
+        {offer.lender.trim() && (
+          <li>
+            <strong>Lender:</strong> {offer.lender}
+          </li>
+        )}
+        {offer.deadline_text.trim() && (
+          <li>
+            <strong>Deadline:</strong> {offer.deadline_text}
+          </li>
+        )}
         {offer.notes.trim() && (
           <li>
             <strong>Good to know:</strong> {offer.notes}
