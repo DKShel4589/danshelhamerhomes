@@ -19,6 +19,7 @@ export type BuilderOffer = {
   source_urls: string[];
   notes: string;
   last_verified?: string;
+  checked_text?: string;
 };
 
 export type IncentiveFile = {
@@ -91,6 +92,7 @@ export function offerHeading(offer: Pick<BuilderOffer, 'builder' | 'temporary'>)
   return offer.temporary ? `${offer.builder} (TEMPORARY buydown)` : offer.builder;
 }
 
-export function checkedLabel(offer: Pick<BuilderOffer, 'last_verified'>, asOf: string): string {
+export function checkedLabel(offer: Pick<BuilderOffer, 'last_verified' | 'checked_text'>, asOf: string): string {
+  if (offer.checked_text) return offer.checked_text;
   return formatLongDate(offer.last_verified ?? asOf);
 }

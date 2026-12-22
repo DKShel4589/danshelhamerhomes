@@ -5,10 +5,9 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import incentiveFile from '../../data/incentives/builder-incentives.json';
 import incentiveSchema from '../../data/schema/phoenix-builder-incentives.json';
 import {
-  formatLongDate,
-  glanceEndLabel,
   incentiveToday,
   partitionOffers,
+  type BuilderOffer,
   type IncentiveFile,
 } from '../../data/incentives/offers';
 
@@ -23,7 +22,88 @@ type FaqEntry = {
 const data = incentiveFile as IncentiveFile;
 const today = incentiveToday(process.env.INCENTIVES_TODAY);
 const { current, expired } = partitionOffers(data.items, today);
-const checked = formatLongDate(data.as_of);
+const fileOrder = new Map(data.items.map((item, index) => [item.id, index]));
+const currentInFileOrder = current.slice().sort((a, b) => (fileOrder.get(a.id) ?? 0) - (fileOrder.get(b.id) ?? 0));
+const offerGroups = [
+  {
+    id: 'fixed',
+    title: 'Permanent 30-year fixed rates',
+    intro: '',
+  },
+  {
+    id: 'arm',
+    title: 'Adjustable-rate mortgages (ARMs)',
+    intro: 'An adjustable rate is fixed for an initial period and can change after that. The starting rate is not the rate for the life of the loan.',
+  },
+  {
+    id: 'temporary',
+    title: 'Temporary buydowns (TEMPORARY)',
+    intro: 'In a temporary buydown the payment is lower for the first one or two years and then rises to the full note rate. It is not a permanent fixed rate.',
+  },
+  {
+    id: 'cash',
+    title: 'Flex Cash, closing cost, upgrade and price offers',
+    intro: '',
+  },
+].map((group) => ({
+  ...group,
+  offers: currentInFileOrder.filter((offer) => offer.group === group.id),
+}));
+
+const glanceTables = [
+  {
+    title: 'Permanent 30-year fixed rates',
+    columns: ['Builder', 'Offer (as advertised)', 'APR shown', 'Contract deadline (as stated)'],
+    rows: [
+      ['Starlight Homes', '3.99% 30-year fixed, FHA or VA', '4.22%', 'December 31, 2026'],
+      ['Ashton Woods (most participating communities)', 'As low as 3.99% 30-year fixed, plus two extras of your choice', '4.737% banner; 4.744% to 4.819% by community', 'December 31, 2026'],
+      ['Lennar', '4.50% FHA 30-year fixed, plus up to $10,000 toward closing costs', '5.269%', 'December 27, 2026'],
+      ['Meritage Homes', 'As low as 4.99% 30-year fixed, plus 1% toward closing costs', '5.752%', 'December 31, 2026'],
+      ['Pulte and Centex', '5.25% FHA 30-year fixed', '5.941%', 'Not Disclosed (close by June 30, 2027)'],
+      ['Pulte, Centex and Del Webb', '5.99% conventional 30-year fixed', '5.978%', 'Not Disclosed (close by June 30, 2027)'],
+      ['Shea Homes (select homes)', '4.99% fixed on select quick move-in homes', '5.420% to 5.435%', 'Not Disclosed'],
+      ['Toll Brothers', '5.99% 30-year fixed with No-Cost Extended Rate Lock', '6.28%', 'January 3, 2027'],
+      ['Woodside Homes', '5.500% FHA, 5.500% VA, 5.999% conventional, 30-year fixed', '6.244% FHA; 5.796% VA; 6.140% conventional', 'December 27, 2026'],
+      ['Blandford Homes', '4.99% 30-year fixed for a limited time', 'Not Disclosed', 'Not Disclosed'],
+    ],
+  },
+  {
+    title: 'Adjustable-rate mortgages (ARMs), not permanent fixed rates',
+    columns: ['Builder', 'Offer (as advertised)', 'APR shown', 'Contract deadline (as stated)'],
+    rows: [
+      ['Ashton Woods, North Copper Canyon (Surprise)', '3.99% 5/1 ARM', '7.223%', 'December 31, 2026'],
+      ['Ashton Woods, Sabino at Wales Ranch (San Tan Valley)', '3.25% 5/1 ARM', '7.750%', 'December 31, 2026'],
+      ['Ashton Woods, Retreat at Aloravita (Peoria)', '3.75% 7/6 ARM, conventional', '6.607%', 'December 31, 2026'],
+      ['Mattamy Homes', '4.875% FHA 5/1 ARM for the first 60 months, plus eligible closing costs covered', '6.619%', 'December 31, 2026'],
+      ['KB Home', 'As low as 4.99% 5/1 FHA ARM', '5.781%', 'Not Disclosed'],
+      ['Shea Homes, Emblem at Avalon Crossing (Mesa)', '7/6 ARM starting at 4.875%', '5.808%', 'Not Disclosed'],
+      ['Shea Homes, Emblem at Blossom Rock (Apache Junction)', '7/6 ARM starting at 4.875%', '5.817%', 'Not Disclosed'],
+      ['Shea Homes, Skymark at Northpointe (Peoria)', '7/6 ARM starting at 4.875%', '6.176%', 'Not Disclosed'],
+    ],
+  },
+  {
+    title: 'Temporary buydowns (TEMPORARY)',
+    columns: ['Builder', 'Offer (as advertised)', 'APR shown', 'Deadline (as stated)'],
+    rows: [
+      ['Dream Finders Homes (now includes Beazer Homes)', '2-1 temporary buydown: 2.99% year 1, 3.99% year 2, 4.99% note rate, plus price cuts on select homes', '5.959%', 'Loans must close by December 31, 2026'],
+      ['Fulton Homes', '2-1 temporary buydown: 2.99% year 1, 3.99% year 2, 4.99% note rate, FHA or VA only; or $8,000 toward closing costs', '5.748%', 'Close by December 31, 2026'],
+      ['Tri Pointe Homes', '1-0 temporary buydown: 3.99% year 1, 4.99% years 2 to 30', '5.71%', 'Purchase agreement and close by January 31, 2027'],
+      ['Shea Homes, Symmetry at Magnolia (Chandler)', '2-1 temporary buydown starting at a 3.75% first-year payment rate', '6.389%', 'Not Disclosed'],
+    ],
+  },
+  {
+    title: 'Flex Cash, closing cost, upgrade and price offers (no verified rate offer)',
+    columns: ['Builder', 'Offer (as advertised)', 'Contract deadline (as stated)'],
+    rows: [
+      ['William Ryan Homes', 'Up to $35,000 Flex Cash, $25,000 in free design options, plus closing costs (varies by community)', 'December 31, 2026'],
+      ['K. Hovnanian Homes', 'Up to $40,000 in total incentives on select homes', 'Not Disclosed'],
+      ['Risewell Homes (formerly Landsea Homes)', 'Up to $60,000 Flex Cash toward below-market rates, closing costs or upgrades', 'December 31, 2026'],
+      ['Shea Homes, Ascent and Emblem at Aloravita (Peoria)', 'Up to 6% toward closing costs with Shea Mortgage; Emblem also 25% off lot premiums', 'Not Disclosed'],
+      ['Shea Homes, select move-in homes', 'Built-in price incentives of $45,000 to $100,000+ on select move-in homes', 'Not Disclosed'],
+    ],
+  },
+];
+
 const h1 = `Phoenix Builder Incentives, ${data.month_label}: Rates, Buydowns and Deadlines`;
 const pageSchema = structuredClone(incentiveSchema) as {
   '@context': string;
@@ -32,23 +112,25 @@ const pageSchema = structuredClone(incentiveSchema) as {
 const article = pageSchema['@graph'].find((node) => node['@type'] === 'Article');
 if (article) {
   article.headline = h1;
-  article.datePublished = data.as_of;
+  article.datePublished = '2026-12-08';
   article.dateModified = data.as_of;
 }
 const faqNode = pageSchema['@graph'].find((node) => node['@type'] === 'FAQPage') as { mainEntity: FaqEntry[] };
 const faqs = faqNode.mainEntity;
+const description =
+  'A dated, sourced list of Phoenix new home builder incentives checked December 22, 2026, with rates, APRs, lenders and deadlines, plus how to compare them.';
 ---
 
 <BaseLayout
   title={`Phoenix Builder Incentives: ${data.month_label} | Dan Shelhamer`}
-  description="A dated, sourced list of Phoenix new home builder incentives checked December 8, 2026, with rates, APRs, lenders and deadlines, plus how to compare them."
+  description={description}
   ogType="article"
   extraSchema={pageSchema}
 >
   <PageHero
     kicker="Builder incentives"
     title={h1}
-    lede={`Last checked: ${checked} (Arizona time). Next scheduled check: December 22, 2026.`}
+    lede="Last checked: December 22, 2026 (Arizona time). Next scheduled check: January 5, 2027."
     crumbs={[
       { href: '/', label: 'Home' },
       { href: '/new-construction/', label: 'New construction' },
@@ -57,7 +139,7 @@ const faqs = faqNode.mainEntity;
   />
   <section class="section">
     <article class="wrap prose guide">
-      <p>Builders advertise a lot of rates, credits and extras at the end of the year. This page collects the ones I could confirm on each builder's official website on December 8, 2026, in plain words, with the lender, the APR the builder shows, the deadline and a link to the source. It is a reference, not an offer from me. Builders can change or end an offer without notice, so confirm everything with the builder before you rely on it.</p>
+      <p>Builders advertise a lot of rates, credits and extras at the end of the year. This page collects the ones I could confirm on each builder's official website, in plain words, with the lender, the APR the builder shows, the deadline and a link to the source. It was first published with offers checked on December 8, 2026 and refreshed with offers checked on December 22, 2026. It is a reference, not an offer from me. Builders can change or end an offer without notice, so confirm everything with the builder before you rely on it.</p>
 
       <h2>What this page is</h2>
       <ul>
@@ -65,36 +147,88 @@ const faqs = faqNode.mainEntity;
         <li>Only offers I could confirm on the builder's own page. If an offer is missing, it may be because the builder's page did not state clear terms. Ask me and I will check.</li>
         <li>Not a ranking. I am not saying any offer is the best one. The right choice depends on your loan, how long you will keep it and what the home costs.</li>
         <li>No rate or approval is guaranteed. Rates shown are the builder's advertised examples, and your own rate depends on your credit, down payment, loan type and lender.</li>
+        <li>Sorted by loan type, so a permanent fixed rate, an adjustable rate and a temporary buydown are never mixed together.</li>
+      </ul>
+
+      <h2>What changed since December 8, 2026</h2>
+      <ul>
+        <li><strong>Lennar:</strong> The 4.50% FHA 30-year fixed offer (5.269% APR) plus up to $10,000 toward closing costs is active again, with purchase agreements signed December 16 to December 27, 2026 and closing and funding by January 29, 2027. Lennar's 4.75% 30-year conventional offer (20% down) ended December 8.</li>
+        <li><strong>Richmond American Homes:</strong> All four campaigns that ended December 15 (the 4.999% FHA/VA fixed offer, the 3-2-1 buydown, the 1-0 buydown and the adjustable-rate offers) are no longer listed. Richmond American is advertising a new promotion through December 27, but I have not verified its current rate and APR terms, so it is not listed as an offer.</li>
+        <li><strong>Woodside Homes:</strong> The 4.999% FHA/VA and 5.375% conventional offer ended December 15. The replacement offer is 5.500% FHA, 5.500% VA and 5.999% conventional, with purchase agreements signed December 16 to December 27, 2026 and closing by June 30, 2027.</li>
+        <li><strong>David Weekley Homes:</strong> The below-market 7/6 adjustable-rate offer ended December 15, and I found no new verified offer.</li>
+        <li><strong>Meritage Homes:</strong> The earlier 4.5% offer with 2% toward closing costs ended December 6. The current offer is a 30-year fixed rate as low as 4.99% (5.752% APR) plus 1% toward closing costs, extended through December 31, 2026.</li>
+        <li><strong>Mattamy Homes:</strong> The MOVE Savings Event (FHA 5/1 adjustable rate) was extended. It now covers contracts from December 21 to December 31, 2026, closing by January 31, 2027.</li>
+        <li><strong>Toll Brothers:</strong> The no-cost extended rate lock is now 5.99% (6.28% APR), running December 5, 2026 to January 3, 2027.</li>
+        <li><strong>Pulte, Centex and Del Webb:</strong> Closing deadlines moved out to June 30, 2027.</li>
+        <li><strong>Ashton Woods:</strong> The banner APR on the 3.99% 30-year fixed offer is now 4.737%. North Copper Canyon (Surprise) and Sabino at Wales Ranch (San Tan Valley) are 5/1 adjustable rates, and Retreat at Aloravita (Peoria) is a 7/6 adjustable rate, not fixed rates.</li>
+        <li><strong>Beazer Homes:</strong> Beazer is now part of Dream Finders Homes, and beazer.com redirects to Dream Finders.</li>
+        <li><strong>K. Hovnanian Homes:</strong> The "Big Home Savings Event" banner came down after December 13. The ongoing offer of up to $40,000 in incentives remains.</li>
+        <li><strong>Brookfield Residential:</strong> The Way Home Sales Event is still advertised for contracts through December 31, 2026, but the rate and APR are only in the terms and conditions, so it is listed under builders without publicly verified terms.</li>
       </ul>
 
       <h2>At a glance</h2>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Builder</th>
-              <th scope="col">Offer type</th>
-              <th scope="col">Last day to act (as stated)</th>
-            </tr>
-          </thead>
-          <tbody>
-            {
-              current.map((offer) => (
-                <tr>
-                  <th scope="row">{offer.builder}</th>
-                  <td>{offer.rate_type}</td>
-                  <td>{glanceEndLabel(offer)}</td>
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
-      <p>Dates are the last day the builder's own text allows for the stated step (usually signing a contract, sometimes closing). Always read the full deadline in each offer below.</p>
+      <p>The tables below group offers by loan type. A permanent fixed rate stays the same for the life of the loan. An adjustable rate (ARM) is fixed for an initial period and can change after that. A temporary buydown lowers the payment for the first one or two years and then returns to the full note rate. Cash, closing cost and upgrade offers do not change the loan type by themselves.</p>
+      {
+        glanceTables.map((table) => (
+          <>
+            <p><strong>{table.title}</strong></p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    {table.columns.map((column) => <th scope="col">{column}</th>)}
+                  </tr>
+                </thead>
+                <tbody>
+                  {table.rows.map((row) => (
+                    <tr>
+                      <th scope="row">{row[0]}</th>
+                      {row.slice(1).map((cell) => <td>{cell}</td>)}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        ))
+      }
+      <p>Dates are the last day the builder's own text allows for signing a contract, unless the cell says closing. Always read the full deadline in each offer below.</p>
 
       <h2>The offers, builder by builder</h2>
-      <p>Temporary buydowns are marked TEMPORARY. In a temporary buydown the payment is lower for one to three years and then rises to the full note rate.</p>
-      <IncentiveOffers offers={current} asOf={data.as_of} />
+      {
+        offerGroups.map((group) => (
+          <>
+            <h3>{group.title}</h3>
+            {group.intro && <p>{group.intro}</p>}
+            <IncentiveOffers offers={group.offers as BuilderOffer[]} asOf={data.as_of} headingLevel="h4" />
+          </>
+        ))
+      }
+
+      <h2>East Valley highlights</h2>
+      <p>These are the offers above that name an East Valley community on the builder's page. Builder pages change often, and a community named here may not have an eligible home today. Ask the builder which specific homes qualify.</p>
+      <ul>
+        <li><strong>Mesa:</strong> Shea Homes at Avalon Crossing. Ascent at Avalon Crossing lists a 4.99% fixed rate (5.420% APR) and Medley at Avalon Crossing lists 4.99% fixed (5.434% APR). Emblem at Avalon Crossing lists a 7/6 adjustable rate starting at 4.875% (5.808% APR). Risewell Homes includes Rialta in its up to $60,000 Flex Cash promotion.</li>
+        <li><strong>Gilbert:</strong> Woodside Homes lists Gilbert among its Arizona markets for its 30-year fixed special financing (agreements by December 27, 2026).</li>
+        <li><strong>Queen Creek:</strong> Shea Homes, Acclaim at Jorde Farms, lists a 4.99% fixed rate (5.435% APR). Woodside Homes lists Queen Creek among its Arizona markets.</li>
+        <li><strong>Apache Junction:</strong> Shea Homes, Emblem at Blossom Rock, lists a 7/6 adjustable rate starting at 4.875% (5.817% APR). Risewell Homes includes Towns at Blossom Rock in its Flex Cash promotion.</li>
+        <li><strong>San Tan Valley:</strong> Ashton Woods, Skyline Village, lists 3.99% 30-year fixed. Ashton Woods, Sabino at Wales Ranch, lists 3.25% on a 5/1 adjustable rate (7.750% APR), which is not a fixed rate.</li>
+        <li><strong>Gold Canyon:</strong> Woodside Homes lists Gold Canyon among its Arizona markets.</li>
+        <li><strong>Chandler:</strong> Shea Homes, Symmetry at Magnolia, lists a 2-1 temporary buydown starting at a 3.75% first-year payment rate (6.389% APR), and shows built-in price incentives on select move-in homes.</li>
+      </ul>
+      <p>Community pages for more local context: <a href="/communities/mesa/">Mesa</a>, <a href="/communities/gilbert/">Gilbert</a>, <a href="/communities/queen-creek/">Queen Creek</a>, <a href="/communities/apache-junction/">Apache Junction</a>, <a href="/communities/san-tan-valley/">San Tan Valley</a>, <a href="/communities/blossom-rock/">Blossom Rock</a> and <a href="/east-valley/">East Valley Local</a>.</p>
+      <p>Several metro-wide offers from Lennar, Starlight Homes, Meritage Homes, PulteGroup, Mattamy Homes, Tri Pointe Homes and others may also apply to East Valley communities, but those builder pages do not name which communities qualify.</p>
+
+      <h2>Offers and closing windows carrying into 2027</h2>
+      <ul>
+        <li><strong>Contract windows open into January 2027:</strong> Toll Brothers (through January 3, 2027).</li>
+        <li><strong>Offers with no stated end date:</strong> Pulte, Centex and Del Webb, Shea Homes, KB Home, Tri Pointe Homes, Blandford Homes and K. Hovnanian Homes. No stated end date does not mean an offer will last; these builders can change or end offers without notice.</li>
+        <li><strong>Closing windows in 2027 for December contracts:</strong> Meritage Homes (close by January 15, 2027); Lennar and Richmond American's new window (close by January 29, 2027); Starlight Homes, Mattamy Homes and Ashton Woods (close by January 30 or 31, 2027); Tri Pointe Homes (close by January 31, 2027); Pulte, Centex, Del Webb and Woodside Homes (close by June 30, 2027).</li>
+        <li><strong>Ended by January 1, 2027 unless extended:</strong> Most offers with a December 27 or December 31, 2026 contract deadline. The next scheduled check is January 5, 2027, and any offer past its end date moves to Expired offers automatically.</li>
+      </ul>
+
+      <h2>Builders without publicly verified terms as of December 22, 2026</h2>
+      <p>Some builders are left out on purpose. D.R. Horton's, Taylor Morrison's and David Weekley Homes' official Phoenix pages did not show public incentive terms that I could read on December 22, 2026. Brightland Homes was not confirmed on its official page. Brookfield Residential advertises The Way Home Sales Event for contracts through December 31, 2026, but its rate and APR are only in the terms and conditions. LGI Homes' official page does not publish rate terms, and Century Communities' official page does not publish dollar terms. I do not list rates from third-party websites. If you are looking at one of these builders, ask me and I will help you get the terms in writing.</p>
 
       <h2>How to compare these offers</h2>
       <h3>A buyer's agent and the builder</h3>
@@ -106,7 +240,7 @@ const faqs = faqNode.mainEntity;
       <p>Now suppose the builder gave you a price reduction of that same $9,312 instead. On the same loan at the 4.99% note rate, the lower price would reduce the loan by about $9,144 and the payment by about $49 a month, for as long as you keep the loan. Over 30 years that adds up to roughly $17,650. Neither is better in every case. The buydown gives more help in the first two years. The price cut gives less each month but keeps giving. The answer depends on how long you will keep the loan, whether you can afford the full payment from year 3 on without counting on a refinance, and what else the builder will negotiate. This is my arithmetic for illustration, not a quote, and it leaves out taxes, insurance, mortgage insurance and the time value of money.</p>
 
       <h3>Reading APR</h3>
-      <p>The interest rate is the cost of borrowing the money. The APR also includes points, fees and other loan costs, so it is usually higher (see the CFPB explanation linked below). When the APR is far above the rate, find out why. Three examples from this page: Richmond American's 3-2-1 buydown starts at 2.999% but shows a 6.749% APR, because the loan reaches 5.999% in year 4. Ashton Woods shows 3.25% with a 7.750% APR at Wales Ranch, on an adjustable rate. Starlight Homes shows 3.99% with a 4.22% APR on a fixed loan. A small gap and a large gap tell different stories, and neither is a payment. The Loan Estimate shows the real numbers for your loan.</p>
+      <p>The interest rate is the cost of borrowing the money. The APR also includes points, fees and other loan costs, so it is usually higher (see the CFPB explanation linked below). When the APR is far above the rate, find out why. Three examples from this page: Dream Finders Homes' 2-1 buydown starts at 2.99% but shows a 5.959% APR, because the loan reaches 4.99% in year 3. Ashton Woods shows 3.25% with a 7.750% APR at Sabino at Wales Ranch, on a 5/1 adjustable rate. Starlight Homes shows 3.99% with a 4.22% APR on a fixed loan. A small gap and a large gap tell different stories, and neither is a payment. The Loan Estimate shows the real numbers for your loan.</p>
 
       <h3>Questions to ask in writing</h3>
       <ol>
@@ -149,9 +283,9 @@ const faqs = faqNode.mainEntity;
         <li>CFPB, Compare and negotiate your loan offers: <a href="https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/" rel="noopener noreferrer">https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/</a></li>
         <li>VA, Temporary buydowns: <a href="https://benefits.va.gov/homeloans/temporary-buydown.asp" rel="noopener noreferrer">https://benefits.va.gov/homeloans/temporary-buydown.asp</a></li>
       </ul>
-      <p>Builder pages checked December 8, 2026.</p>
+      <p>Builder pages checked December 17 to December 22, 2026.</p>
       <p>{brokerageLine}</p>
-      <p>Builder information is as published by each builder and may change without notice. This page is not an offer to sell, a rate quote or a commitment to lend. Equal Housing Opportunity.</p>
+      <p>Rates, APRs and incentives on this page are set by builders and their affiliated lenders. They are subject to change without notice, to credit and income qualification, and in some cases to limited fund allocations. Dan Shelhamer is a licensed Arizona real estate agent (SA708630000), not a mortgage lender. Verify current terms directly with the builder and the lender before signing. Builder information is as published by each builder. This page is not an offer to sell, a rate quote or a commitment to lend. Equal Housing Opportunity.</p>
       <p><a href="/contact/">Bring me the builder and the community and I will read the contract with you</a></p>
       <p><a href="/buy/">Buying a home</a></p>
       <h2>Related pages</h2>
