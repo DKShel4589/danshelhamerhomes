@@ -1,22 +1,49 @@
 ---
 import PageHero from './PageHero.astro';
+import PhotoHero from './system/PhotoHero.astro';
 import { guidesForCity } from '../data/communities';
+import { cityHeroes } from '../data/place-photos';
 import { brokerageLine } from '../data/site';
+
+const hero = cityHeroes.mesa;
 
 const guides = guidesForCity('mesa');
 ---
 
-<PageHero
-  kicker="Mesa"
-  title="Mesa communities"
-  lede="Eastmark, Las Sendas, Mountain Bridge, and Cadence at Gateway are the Mesa communities with guides here."
-  crumbs={[
-    { href: '/', label: 'Home' },
-    { href: '/communities/', label: 'Communities' },
-    { label: 'Mesa' },
-  ]}
-  longTitle={true}
-/>
+{
+  hero ? (
+    <PhotoHero
+      title="Mesa communities"
+      lede="Eastmark, Las Sendas, Mountain Bridge, and Cadence at Gateway are the Mesa communities with guides here."
+      crumbs={[
+        { href: '/', label: 'Home' },
+        { href: '/communities/', label: 'Communities' },
+        { label: 'Mesa' },
+      ]}
+      image={hero.src}
+      alt={hero.alt}
+      credit={hero.credit}
+      creditKind={hero.creditKind}
+      license={hero.license}
+      licenseUrl={hero.licenseUrl}
+      sourceUrl={hero.sourceUrl}
+      caption={hero.caption}
+      objectPosition={hero.objectPosition}
+    />
+  ) : (
+    <PageHero
+      kicker="Mesa"
+      title="Mesa communities"
+      lede="Eastmark, Las Sendas, Mountain Bridge, and Cadence at Gateway are the Mesa communities with guides here."
+      crumbs={[
+        { href: '/', label: 'Home' },
+        { href: '/communities/', label: 'Communities' },
+        { label: 'Mesa' },
+      ]}
+      longTitle={true}
+    />
+  )
+}
 
 <section class="section">
   <div class="wrap guide-copy">
