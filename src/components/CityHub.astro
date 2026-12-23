@@ -74,6 +74,8 @@ function statIcon(label: string): 'people' | 'map' | 'calendar' | 'layers' {
       license={hero.license}
       licenseUrl={hero.licenseUrl}
       sourceUrl={hero.sourceUrl}
+      caption={hero.caption}
+      objectPosition={hero.objectPosition}
     />
   ) : (
     <PageHero kicker={hub.name} title={pageH1} lede={hub.intro[0]} crumbs={crumbs} longTitle={true} />

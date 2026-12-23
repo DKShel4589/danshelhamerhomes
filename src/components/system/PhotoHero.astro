@@ -18,6 +18,8 @@ interface Props {
   license?: string;
   licenseUrl?: string;
   sourceUrl: string;
+  caption?: string;
+  objectPosition?: string;
   eager?: boolean;
 }
 
@@ -32,6 +34,8 @@ const {
   license = '',
   licenseUrl = '',
   sourceUrl,
+  caption = '',
+  objectPosition = '',
   eager = true,
 } = Astro.props;
 ---
@@ -47,6 +51,7 @@ const {
     alt={alt}
     loading={eager ? 'eager' : 'lazy'}
     fetchpriority={eager ? 'high' : 'auto'}
+    style={objectPosition ? `object-position: ${objectPosition}` : undefined}
   />
   </div>
   <div class="ds-hero__shade"></div>
@@ -63,6 +68,7 @@ const {
     </nav>
     <h1>{title}</h1>
     {lede && <p class="lede">{lede}</p>}
+    {caption && <p class="ds-hero__caption">{caption}</p>}
     <p class="ds-hero__credit">
       {
         creditKind === 'builder' ? (
