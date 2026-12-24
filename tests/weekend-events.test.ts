@@ -8,7 +8,7 @@ import {
   weekendGroups,
   weekendGuideIsCurrent,
   weekendTitle,
-} from '../src/data/events/2026-12-18-weekend.ts';
+} from '../src/data/events/2026-12-25-weekend.ts';
 
 const dash = /[\u2013\u2014]/;
 
@@ -29,24 +29,24 @@ function walk(value: unknown, visit: (node: Record<string, unknown>) => void): v
   }
 }
 
-test('the guide stays up until Monday Dec. 21 at 6:00 AM Phoenix time', () => {
-  assert.equal(weekendGuideIsCurrent('2026-12-18'), true);
-  assert.equal(weekendGuideIsCurrent('2026-12-20'), true);
-  assert.equal(weekendGuideIsCurrent('2026-12-21T05:59:00-07:00'), true);
-  assert.equal(weekendGuideIsCurrent('2026-12-21T06:00:00-07:00'), false);
-  assert.equal(weekendEventJsonLd('2026-12-20') !== null, true);
-  assert.equal(weekendEventJsonLd('2026-12-21T06:00:00-07:00'), null);
+test('the guide stays up until Monday Dec. 28 at 6:00 AM Phoenix time', () => {
+  assert.equal(weekendGuideIsCurrent('2026-12-25'), true);
+  assert.equal(weekendGuideIsCurrent('2026-12-27'), true);
+  assert.equal(weekendGuideIsCurrent('2026-12-28T05:59:00-07:00'), true);
+  assert.equal(weekendGuideIsCurrent('2026-12-28T06:00:00-07:00'), false);
+  assert.equal(weekendEventJsonLd('2026-12-27') !== null, true);
+  assert.equal(weekendEventJsonLd('2026-12-28T06:00:00-07:00'), null);
 });
 
 test('homepage feature is three text cards', () => {
   assert.equal(homepageHighlights.length, 3);
-  assert.equal(homepageHighlights[0]?.name, 'Christmas Neon Moon Market and Surf with Santa');
-  assert.equal(homepageHighlights[1]?.name, 'Riparian After Dark (final weekend)');
-  assert.equal(homepageHighlights[2]?.name, 'Queen Creek Cowboy Christmas & Trade Days');
+  assert.equal(homepageHighlights[0]?.name, 'Christmas at Schnepf Farms (final weekend)');
+  assert.equal(homepageHighlights[1]?.name, 'Mesa Temple Christmas Lights');
+  assert.equal(homepageHighlights[2]?.name, 'Cactus Bowl Block Party');
 });
 
 test('event JSON-LD parses and matches only the visible events', () => {
-  const raw = JSON.stringify(weekendEventJsonLd('2026-12-18'));
+  const raw = JSON.stringify(weekendEventJsonLd('2026-12-25'));
   const data = JSON.parse(raw) as {
     '@type': string;
     name: string;
@@ -58,6 +58,10 @@ test('event JSON-LD parses and matches only the visible events', () => {
   const cardCount = weekendGroups.reduce((sum, group) => sum + group.events.length, 0);
   assert.equal(events.length, cardCount + farmersMarkets.length);
   assert.equal(events.length, 12);
+  assert.deepEqual(
+    weekendGroups.map((group) => group.heading),
+    ['Friday, Dec. 25 (Christmas Day)', 'Saturday, Dec. 26', 'Sunday, Dec. 27', 'Also open this weekend'],
+  );
 
   for (const event of events) {
     assert.equal(event['@type'], 'Event');
@@ -78,15 +82,14 @@ test('event JSON-LD parses and matches only the visible events', () => {
   });
 
   const byName = new Map(events.map((event) => [event.name, event]));
-  const santa = byName.get("Santa's House in Downtown Chandler");
-  assert.equal(santa?.isAccessibleForFree, true);
-  assert.equal(santa?.offers, undefined);
-  const riparian = byName.get('Riparian After Dark (final weekend)');
-  assert.equal(riparian?.isAccessibleForFree, false);
-  assert.equal(Array.isArray(riparian?.offers), true);
-  const zoo = byName.get('Nearby (Phoenix): ZooLights Drone Show Night');
-  assert.equal(zoo?.isAccessibleForFree, false);
-  assert.equal(Array.isArray(zoo?.offers), true);
+  const temple = byName.get('Mesa Temple Christmas Lights');
+  assert.equal(temple?.isAccessibleForFree, true);
+  assert.equal(temple?.offers, undefined);
+  const schnepf = byName.get('Christmas at Schnepf Farms (final weekend)');
+  assert.equal(schnepf?.isAccessibleForFree, false);
+  assert.equal(Array.isArray(schnepf?.offers), true);
+  const party = byName.get('Cactus Bowl Block Party');
+  assert.equal(party?.isAccessibleForFree, true);
 
   const dashed = stringsIn(data).filter((value) => dash.test(value));
   assert.deepEqual(dashed, []);
@@ -94,7 +97,7 @@ test('event JSON-LD parses and matches only the visible events', () => {
 
 test('weekend copy files have no em or en dashes', () => {
   const files = [
-    new URL('../src/data/events/2026-12-18-weekend.ts', import.meta.url),
+    new URL('../src/data/events/2026-12-25-weekend.ts', import.meta.url),
     new URL('../src/pages/events/this-weekend.astro', import.meta.url),
     new URL('../src/components/ThisWeekend.astro', import.meta.url),
   ];
