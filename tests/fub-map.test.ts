@@ -5,7 +5,7 @@
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { clickTrackingScript, leadTrackingScript } from '../src/lib/analytics.ts';
+import { clickTrackingScript, contentLeadScript, leadTrackingScript } from '../src/lib/analytics.ts';
 import { deliverToFollowUpBoss, FUB_EVENTS_URL, loggableTag } from '../netlify/functions/submission-created/fub-deliver.ts';
 import { actionPlanIdFor, DAN_ASSIGNED_USER_ID, FORM_EVENT_TYPES, FUB_SOURCE, FUB_SYSTEM, mapSubmission } from '../netlify/functions/submission-created/fub-map.ts';
 
@@ -220,6 +220,11 @@ test('existing forms keep a sensible event type and form-<name> tag', () => {
     ['investment-inquiry', 'General Inquiry', 'form-investment-inquiry'],
     ['newsletter', 'Registration', 'form-newsletter'],
     ['assumable-alert', 'Registration', 'form-assumable-alert'],
+    ['incentives-updates', 'Registration', 'form-incentives-updates'],
+    ['eastvalley-updates-gilbert', 'Registration', 'form-eastvalley-updates-gilbert'],
+    ['eastvalley-updates-chandler', 'Registration', 'form-eastvalley-updates-chandler'],
+    ['eastvalley-updates-queen-creek', 'Registration', 'form-eastvalley-updates-queen-creek'],
+    ['eastvalley-updates-apache-junction', 'Registration', 'form-eastvalley-updates-apache-junction'],
   ];
   for (const [formName, type, tag] of cases) {
     const event = mapSubmission({ 'form-name': formName, email: 'ada@example.com', name: 'Ada Lovelace' });
@@ -754,7 +759,11 @@ test('generate_lead script is valid and carries the extra parameters', () => {
   assert.match(leadTrackingScript, /community/);
   assert.match(leadTrackingScript, /page_path/);
   assert.match(leadTrackingScript, /generate_lead/);
+  assert.match(leadTrackingScript, /dshTrackLeadForm/);
   assert.equal(leadTrackingScript.includes('email'), false);
+  new Function(contentLeadScript);
+  assert.match(contentLeadScript, /dshTrackLeadForm/);
+  assert.equal(contentLeadScript.includes('email'), false);
 });
 
 test('buyer page price labels map, and older buckets still map', () => {

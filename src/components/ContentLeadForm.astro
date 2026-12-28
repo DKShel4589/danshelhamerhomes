@@ -1,0 +1,99 @@
+---
+import NetlifyForm from './NetlifyForm.astro';
+
+interface Props {
+  formName:
+    | 'incentives-updates'
+    | 'eastvalley-updates-gilbert'
+    | 'eastvalley-updates-chandler'
+    | 'eastvalley-updates-queen-creek'
+    | 'eastvalley-updates-apache-junction';
+  placement: 'mid' | 'bottom';
+}
+
+const { formName, placement } = Astro.props;
+const incentives = formName === 'incentives-updates';
+const heading = incentives ? 'Get the monthly builder incentives update' : 'Get East Valley updates';
+const body = incentives
+  ? 'Builder offers change every few weeks. I check them at the source and send one short email when the page updates. No spam, unsubscribe anytime.'
+  : 'New roads, parks, rezoning and new home communities, explained once a month. No spam, unsubscribe anytime.';
+const button = incentives ? 'Send me the update' : 'Send me updates';
+const id = `${formName}-${placement}`;
+const headingId = `${id}-heading`;
+---
+
+<div class="form-card content-lead-form" id={id} data-content-lead>
+  <p class="eyebrow">Email</p>
+  <h2 id={headingId}>{heading}</h2>
+  <p class="form-intro">{body}</p>
+  <NetlifyForm name={formName} labelledBy={headingId}>
+    <div class="field-grid">
+      <div class="field">
+        <label for={`${id}-name`}>First name</label>
+        <input id={`${id}-name`} name="name" type="text" autocomplete="given-name" required />
+      </div>
+      <div class="field">
+        <label for={`${id}-email`}>Email</label>
+        <input id={`${id}-email`} name="email" type="email" autocomplete="email" required />
+      </div>
+    </div>
+    <div class="field">
+      <label for={`${id}-area`}>Which area are you considering?</label>
+      <input id={`${id}-area`} name="area" type="text" autocomplete="off" />
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit">{button}</button>
+    </div>
+    <p class="form-help">
+      See how I use what you send in the <a href="/privacy/">privacy policy</a>.
+    </p>
+    <p class="form-status" data-lead-success hidden>
+      Thanks, you're on the list. I'll send the next update when new details post.
+    </p>
+    <p class="form-status form-status-error" data-lead-error hidden>
+      Something went wrong. Please use the <a href="/contact/">contact page</a>.
+    </p>
+  </NetlifyForm>
+</div>
+
+<style>
+  .content-lead-form {
+    max-width: 42rem;
+    margin: 1.6rem 0;
+    background: var(--white);
+  }
+
+  .content-lead-form h2 {
+    max-width: none;
+  }
+
+  .content-lead-form .form-intro,
+  .content-lead-form .form-help,
+  .content-lead-form .form-status,
+  .content-lead-form .field label {
+    max-width: none;
+  }
+
+  .content-lead-form .form-intro {
+    margin: 0 0 1rem;
+  }
+
+  .content-lead-form .field {
+    margin-top: 1rem;
+  }
+
+  .content-lead-form .form-status {
+    margin: 0.9rem 0 0;
+    color: var(--obsidian);
+    font-weight: 600;
+  }
+
+  .content-lead-form .form-status-error {
+    color: var(--obsidian);
+    font-weight: 500;
+  }
+
+  .content-lead-form .form-status a {
+    color: inherit;
+  }
+</style>

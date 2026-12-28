@@ -13,7 +13,7 @@ import Footer from '../components/Footer.astro';
 import { photos } from '../data/photos';
 import { entityJsonLd } from '../data/schema';
 import { phoneHref, site, smsHref } from '../data/site';
-import { clickTrackingScript, gtagConfigSnippet, leadTrackingScript, measurementId } from '../lib/analytics';
+import { clickTrackingScript, contentLeadScript, gtagConfigSnippet, leadTrackingScript, measurementId } from '../lib/analytics';
 
 interface Props {
   title: string;
@@ -93,6 +93,7 @@ const includeGoogleAnalytics = process.env.CONTEXT === 'production';
       <a class="btn btn-secondary" href={smsHref(site.phone)} aria-label={`Text ${site.phone}`}>Text</a>
     </nav>
     <script is:inline set:html={leadTrackingScript}></script>
+    <script is:inline set:html={contentLeadScript}></script>
     <script is:inline set:html={clickTrackingScript}></script>
   </body>
 </html>

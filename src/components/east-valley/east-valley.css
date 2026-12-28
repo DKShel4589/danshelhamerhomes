@@ -246,7 +246,15 @@
 }
 
 .ev-cta {
+  padding: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.ev-lead-bottom {
   padding: 0 0 clamp(3rem, 6vw, 5rem);
+}
+
+.ev-lead-bottom .content-lead-form {
+  margin-top: 0;
 }
 
 .ev-cta .wrap {
