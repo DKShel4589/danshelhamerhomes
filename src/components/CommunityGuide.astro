@@ -163,7 +163,7 @@ const jumps = [
             <div class="event-list">
               {currentEvents(section.events).map((event) => (
                 <article class="event-card">
-                  <h3>{event.name}</h3>
+                  <h3>{event.heading ?? event.name}</h3>
                   <p><span class="event-label">When.</span> {event.when}</p>
                   <p><span class="event-label">Where.</span> <Inline text={event.where} /></p>
                   <p><span class="event-label">Cost.</span> <Inline text={event.cost} /></p>
@@ -262,6 +262,7 @@ const jumps = [
       communityName={guide.name}
       communitySlug={guide.slug}
       citySlug={guide.citySlug}
+      heading={guide.slug === 'eastmark' ? `Request a tour of ${guide.name}` : undefined}
     />
   </div>
 </section>

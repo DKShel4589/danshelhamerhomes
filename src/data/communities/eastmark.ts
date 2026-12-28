@@ -116,6 +116,64 @@ export const eastmark: CommunityGuide = {
       ],
     },
     {
+      id: 'neighborhoods',
+      jump: 'Neighborhoods',
+      title: 'Neighborhoods and enclaves inside Eastmark',
+      blocks: [
+        {
+          kind: 'p',
+          text: "Eastmark is not one neighborhood. It is a group of separately named neighborhoods, and a few of them work differently from the rest. I live in Eastmark myself, in The Estates at Eastmark, so I know these neighborhoods from living here. Here is how the named neighborhoods in Eastmark's official documents break down.",
+        },
+        { kind: 'h3', text: 'The Estates at Eastmark (gated)' },
+        {
+          kind: 'p',
+          text: 'Eastmark\'s Master Disclosure Statement calls The Estates at Eastmark a "gated executive club community." It has its own homeowners association and its own club. The association\'s website lists a clubhouse with a fitness studio, fireplace, TVs and a kitchen area, plus a resort-style pool with lap lanes, a shaded play structure, outdoor fire pits and an event lawn. Its trail system connects to the club and gives access to the Eastmark Great Park. The Estates includes a mix of single-story and two-story homes; Shea Homes described its Reserves Estates at Eastmark homes, at the southwest corner of Ray Road and Signal Butte Road, as single-story floor plans on 90-foot-wide homesites.',
+        },
+        {
+          kind: 'p',
+          text: "Owners in The Estates are not members of Eastmark's three master associations. They do contribute to the Community Alliance for upkeep of the Great Park and the perimeter landscaping around The Estates. If you are comparing a home here with one elsewhere in Eastmark, check that neighborhood's Public Report for the assessments that apply.",
+        },
+        { kind: 'h3', text: 'Encore at Eastmark (age-restricted, 55+)' },
+        {
+          kind: 'p',
+          text: 'Encore at Eastmark is the age-restricted neighborhood inside Eastmark, and it is not gated. The Encore association says at least one person in each home must be 55 or older, and it describes about 970 single-story homes. At the center is the Encore Club, which the association describes as a 15,000-square-foot clubhouse with a fitness center, movement studio, billiards room, arts and crafts room, library and cafe, plus a resort-style pool and spa, tennis, bocce and pickleball courts, and an event lawn. The clubhouse is at 5620 S. Encore.',
+        },
+        {
+          kind: 'p',
+          text: 'Like The Estates, Encore is not a member of the three master associations, and it has its own assessments. I wrote a short note on an assumable VA loan in Encore in my [assumable mortgage guide](/assumable-mortgages/).',
+        },
+        { kind: 'h3', text: 'Everton Heights (gated)' },
+        {
+          kind: 'p',
+          text: 'Everton Heights is a gated neighborhood, listed in Eastmark\'s fee schedules as the "Everton Heights Gated Neighborhood" (Special Service Area 8). On Eastmark\'s Special Service Area map it sits north of Point Twenty-Two Boulevard, between Everton Terrace and Signal Butte Road. Homes here pay an added monthly neighborhood assessment on top of the master assessments.',
+        },
+        { kind: 'h3', text: 'Innovation Park (gated)' },
+        {
+          kind: 'p',
+          text: "Innovation Park is also gated, according to Eastmark's governance page. On the Special Service Area map it is Special Service Area 1, on the south side of Ray Road between Ellsworth Road and Crismon. It also carries an added monthly neighborhood assessment.",
+        },
+        { kind: 'h3', text: 'Inspirian Park' },
+        {
+          kind: 'p',
+          text: 'Inspirian Park is split into four Special Service Areas (2, 3, 4 and 9), each with its own small added monthly assessment. The map shows these areas in two clusters: one on the east side of Ellsworth Road near Inspirian Road, and one around Inspirian Parkway and Copernicus between Point Twenty-Two Boulevard and Ray Road. When Eastmark introduced Inspirian Park in 2017, it described the neighborhood as sitting directly across the street from the Eastmark Great Park, with front yard maintenance handled for owners.',
+        },
+        { kind: 'h3', text: 'Towns at Eastmark and Element at Eastmark' },
+        {
+          kind: 'p',
+          text: "These two are the only neighborhoods with their own sub-associations inside the master associations. Eastmark's governance page places Towns at Eastmark on the northwest corner of Point Twenty-Two and Eastmark Parkway, and Element at Eastmark on the southwest corner of the same intersection. The 2027 assessment schedule names Lennar for Towns at Eastmark and The New Home Company for Element at Eastmark. Both add a monthly sub-association assessment on top of the master assessments.",
+        },
+        { kind: 'h3', text: 'The rest of Eastmark' },
+        {
+          kind: 'p',
+          text: 'Most homes in Eastmark are outside these named areas and pay only the master assessments. Eastmark as a whole is not gated. Its disclosure statement notes that some neighborhoods have restricted access, but the community itself is not a controlled-access community.',
+        },
+        {
+          kind: 'p',
+          text: "If you are looking at a specific street, I can pull the neighborhood name, gate status and current assessments for that address. [Let's Talk Real Estate.](/contact/)",
+        },
+      ],
+    },
+    {
       id: 'housing',
       jump: 'Housing',
       title: 'Housing and real estate',
@@ -200,7 +258,7 @@ export const eastmark: CommunityGuide = {
             'The Bus Stop: a resident-only community center with games, including shuffleboard, skee-ball and pool tables.',
             "Community pool at The 'Mark: more than 4,000 square feet, plus a 560-square-foot toddler pool.",
             'Access requires an approved resident amenity request, and the Resident Agreement limits non-resident guests to four per household unless a guest request is approved.',
-            'Gated neighborhoods (Everton Heights, The Estates at Eastmark, Encore at Eastmark) have their own gate access.',
+            'Gated neighborhoods (The Estates at Eastmark, Everton Heights, Innovation Park) have their own gate access.',
           ],
         },
       ],
@@ -353,6 +411,7 @@ export const eastmark: CommunityGuide = {
         },
         {
           name: 'Eastmark Farmers Market',
+          heading: 'Saturday market at the Great Park',
           when: 'Saturdays, 8:00 a.m. to noon. Listed dates on the organizer\'s calendar include December 12, December 19, January 2, January 9 and January 16.',
           where: 'Great Park parking lot, just south of Gateway Library, Eastmark, Mesa.',
           cost: 'Not stated on the organizer pages.',
@@ -419,6 +478,28 @@ export const eastmark: CommunityGuide = {
       url: 'https://residents.eastmark.com/wp-content/uploads/2025/12/2026-Assessment-and-Fee-Schedule.pdf',
     },
     { label: 'Eastmark Community Governance', url: 'https://residents.eastmark.com/community-governance/' },
+    {
+      label: 'Eastmark Special Service Area map, revised October 1, 2026',
+      url: 'https://residents.eastmark.com/wp-content/uploads/2026/10/EM_MAP_SSA_REV_10.1.2026.pdf',
+    },
+    {
+      label: 'Everton Heights 2027 governance package',
+      url: 'https://residents.eastmark.com/wp-content/uploads/2026/11/Everton-Heights-Governance-Package-2027.pdf',
+    },
+    {
+      label: 'Innovation Park 2027 governance package',
+      url: 'https://residents.eastmark.com/wp-content/uploads/2026/11/Innovation-Park-Governance-Package-2027.pdf',
+    },
+    { label: 'The Estates at Eastmark association website', url: 'https://estatesateastmark.org/' },
+    {
+      label: 'Shea Homes, Reserves Estates at Eastmark models now open, April 16, 2020',
+      url: 'https://www.sheahomes.com/blog/reserves-estates-at-eastmark-models-now-open',
+    },
+    { label: 'Encore at Eastmark HOA website', url: 'https://encoreateastmarkhoa.org/' },
+    {
+      label: 'Eastmark blog, Define Your Lifestyle at Inspirian Park, January 2017',
+      url: 'https://www.eastmark.com/2017/01/define-lifestyle-inspirian-park/',
+    },
     { label: 'Blossom Rock', url: 'https://www.blossomrock.com/' },
     { label: 'Eastmark New Resident Resources', url: 'https://residents.eastmark.com/new-resident-resources/' },
     { label: 'The Eastmark Great Park', url: 'https://www.eastmark.com/life-at-eastmark/the-great-park/' },

@@ -9,6 +9,7 @@ import mountainBridgePhoto from '../assets/photos/communities/mountain-bridge.jp
 import agritopiaPhoto from '../assets/photos/communities/agritopia.jpg';
 import powerRanchPhoto from '../assets/photos/communities/power-ranch.jpg';
 import harvestPhoto from '../assets/photos/communities/harvest-queen-creek.jpg';
+import eastmarkPhoto from '../assets/photos/communities/eastmark-great-park.jpg';
 import mesaPhoto from '../assets/photos/communities/mesa.jpg';
 import gilbertPhoto from '../assets/photos/communities/gilbert.jpg';
 import chandlerPhoto from '../assets/photos/communities/chandler.jpg';
@@ -26,8 +27,8 @@ export type PlacePhoto = {
   alt: string;
   /** Visible credit, for example "Beyond My Ken" or "Brookfield Residential, blossomrock.com". */
   credit: string;
-  /** commons keeps the license line. builder is a copyrighted builder photo, permission pending. */
-  creditKind: 'commons' | 'builder';
+  /** commons keeps the license line. builder is a copyrighted builder photo, permission pending. own is Dan's photo. */
+  creditKind: 'commons' | 'builder' | 'own';
   license: string;
   licenseUrl: string;
   sourceUrl: string;
@@ -133,7 +134,19 @@ export const harvestHero: PlacePhoto = {
   sourceUrl: 'https://commons.wikimedia.org/wiki/File:Olive_grove_of_the_Queen_Creek_Olive_Mill.jpg',
 };
 
+export const eastmarkHero: PlacePhoto = {
+  src: eastmarkPhoto,
+  alt: 'Eastmark Great Park playground, shade sails, and palm trees at twilight in Mesa, Arizona',
+  caption: 'Eastmark Great Park at twilight, Mesa, Arizona. Photo by Dan Shelhamer.',
+  credit: 'Dan Shelhamer',
+  creditKind: 'own',
+  license: '',
+  licenseUrl: '',
+  sourceUrl: '/communities/eastmark/',
+};
+
 export const guideHeroes: Record<string, PlacePhoto> = {
+  eastmark: eastmarkHero,
   'blossom-rock': blossomClubhouse,
   'radiance-at-superstition-vistas': radianceEntry,
   'las-sendas': lasSendasHero,

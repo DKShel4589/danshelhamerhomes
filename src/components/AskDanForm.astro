@@ -10,18 +10,20 @@ interface Props {
   communitySlug: string;
   citySlug?: string;
   id?: string;
+  heading?: string;
 }
 
-const { mode = 'ask-dan', communityName, communitySlug, citySlug = '', id = mode } = Astro.props;
+const { mode = 'ask-dan', communityName, communitySlug, citySlug = '', id = mode, heading } = Astro.props;
 const headingId = `${id}-heading`;
 const isTour = mode === 'tour';
 const formName = isTour ? 'tour' : 'ask-dan';
 const topic = isTour ? `A community tour of ${communityName}` : `A question about ${communityName}`;
+const formHeading = heading ?? `Talk with Dan about ${communityName}`;
 ---
 
 <div class="form-card" id={id}>
   <p class="eyebrow">{isTour ? 'Tour' : 'Question'}</p>
-  <h2 id={headingId}>Talk with Dan about {communityName}</h2>
+  <h2 id={headingId}>{formHeading}</h2>
   <p class="brokerage-line">{brokerageLine}</p>
   <p class="form-intro">
     {
