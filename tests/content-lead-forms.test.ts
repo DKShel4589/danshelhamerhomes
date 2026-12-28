@@ -82,6 +82,15 @@ for (const page of pages) {
     assert.ok(html.includes('Which area are you considering?'));
     assert.ok(html.includes('href="/privacy/"'));
     assert.ok(html.includes("Thanks, you're on the list. I'll send the next update when new details post."));
+    assert.ok(html.includes('data-lead-success'));
+    assert.ok(html.includes('role="status"'));
+    assert.ok(html.includes('aria-live="polite"'));
+    const forms = [...html.matchAll(/<form[\s\S]*?<\/form>/g)].map((match) => match[0]);
+    const leadForms = forms.filter((form) => form.includes(`value="${page.formName}"`) || form.includes(`name="${page.formName}"`));
+    assert.equal(leadForms.length, 2);
+    for (const form of leadForms) {
+      assert.equal(form.includes('data-lead-success'), false, 'thank-you stays outside the form');
+    }
     assert.ok(html.includes('name="bot-field"'));
     assert.ok(html.includes('dshTrackLeadForm'));
     const thirdParty = [...html.matchAll(/<script[^>]+src="(https?:\/\/[^"]+)"/g)].map((match) => match[1]);

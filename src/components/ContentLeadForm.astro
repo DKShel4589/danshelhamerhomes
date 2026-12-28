@@ -47,13 +47,13 @@ const headingId = `${id}-heading`;
     <p class="form-help">
       See how I use what you send in the <a href="/privacy/">privacy policy</a>.
     </p>
-    <p class="form-status" data-lead-success hidden>
-      Thanks, you're on the list. I'll send the next update when new details post.
-    </p>
-    <p class="form-status form-status-error" data-lead-error hidden>
-      Something went wrong. Please use the <a href="/contact/">contact page</a>.
-    </p>
   </NetlifyForm>
+  <p class="form-status" data-lead-success hidden role="status" aria-live="polite">
+    Thanks, you're on the list. I'll send the next update when new details post.
+  </p>
+  <p class="form-status form-status-error" data-lead-error hidden role="status" aria-live="polite">
+    Something went wrong. Please use the <a href="/contact/">contact page</a>.
+  </p>
 </div>
 
 <style>
