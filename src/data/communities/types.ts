@@ -49,6 +49,8 @@ export type Favorite = {
 
 export type CommunityEvent = {
   name: string;
+  /** Visible heading when it should differ from the event name. */
+  heading?: string;
   when: string;
   where: string;
   cost: string;

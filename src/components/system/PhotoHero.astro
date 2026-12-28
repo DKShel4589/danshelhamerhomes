@@ -14,7 +14,7 @@ interface Props {
   image: ImageMetadata;
   alt: string;
   credit: string;
-  creditKind?: 'commons' | 'builder';
+  creditKind?: 'commons' | 'builder' | 'own';
   license?: string;
   licenseUrl?: string;
   sourceUrl: string;
@@ -69,18 +69,22 @@ const {
     <h1>{title}</h1>
     {lede && <p class="lede">{lede}</p>}
     {caption && <p class="ds-hero__caption">{caption}</p>}
-    <p class="ds-hero__credit">
-      {
-        creditKind === 'builder' ? (
-          <>
-            Photo: <a href={sourceUrl}>{credit}</a>. Builder photo, not a listing.
-          </>
-        ) : (
-          <>
-            Photo: {credit}. <a href={licenseUrl}>{license}</a>. <a href={sourceUrl}>Wikimedia Commons</a>. Not a listing.
-          </>
-        )
-      }
-    </p>
+    {
+      creditKind !== 'own' && (
+        <p class="ds-hero__credit">
+          {
+            creditKind === 'builder' ? (
+              <>
+                Photo: <a href={sourceUrl}>{credit}</a>. Builder photo, not a listing.
+              </>
+            ) : (
+              <>
+                Photo: {credit}. <a href={licenseUrl}>{license}</a>. <a href={sourceUrl}>Wikimedia Commons</a>. Not a listing.
+              </>
+            )
+          }
+        </p>
+      )
+    }
   </div>
 </section>
