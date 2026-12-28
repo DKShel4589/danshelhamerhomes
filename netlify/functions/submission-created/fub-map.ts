@@ -5,7 +5,9 @@
  * CRM naming spec (Dec 7, 2026) wins where it differs from the earlier plan.
  *
  * Event type by Netlify form name:
- * - weekend-email, newsletter, market-report, assumable-alert, relocation-guide -> Registration
+ * - weekend-email, newsletter, market-report, assumable-alert, relocation-guide,
+ *   incentives-updates, eastvalley-updates-gilbert, eastvalley-updates-chandler,
+ *   eastvalley-updates-queen-creek, eastvalley-updates-apache-junction -> Registration
  * - home-value, home-valuation, cash-offer -> Seller Inquiry
  * - listing-alert, buyer-criteria -> Property Inquiry
  * - ask-dan, tour, contact, investment-inquiry -> General Inquiry
@@ -81,6 +83,11 @@ export const ACTION_PLAN_BY_FORM = {
   'relocation-guide': 3,
   'weekend-email': null,
   newsletter: null,
+  'incentives-updates': null,
+  'eastvalley-updates-gilbert': null,
+  'eastvalley-updates-chandler': null,
+  'eastvalley-updates-queen-creek': null,
+  'eastvalley-updates-apache-junction': null,
   'assumable-alert': null,
   'ask-dan': null,
   contact: null,
@@ -94,6 +101,11 @@ export const FORM_EVENT_TYPES = {
   'market-report': 'Registration',
   'assumable-alert': 'Registration',
   'relocation-guide': 'Registration',
+  'incentives-updates': 'Registration',
+  'eastvalley-updates-gilbert': 'Registration',
+  'eastvalley-updates-chandler': 'Registration',
+  'eastvalley-updates-queen-creek': 'Registration',
+  'eastvalley-updates-apache-junction': 'Registration',
   'home-value': 'Seller Inquiry',
   'home-valuation': 'Seller Inquiry',
   'cash-offer': 'Seller Inquiry',
@@ -173,6 +185,11 @@ const FORM_LABELS: Record<string, string> = {
   'buyer-criteria': 'Buyer criteria',
   'assumable-alert': 'Assumable home alert',
   newsletter: 'Market insights email',
+  'incentives-updates': 'Builder incentives update',
+  'eastvalley-updates-gilbert': 'East Valley updates, Gilbert',
+  'eastvalley-updates-chandler': 'East Valley updates, Chandler',
+  'eastvalley-updates-queen-creek': 'East Valley updates, Queen Creek',
+  'eastvalley-updates-apache-junction': 'East Valley updates, Apache Junction',
   'market-report': 'Market report signup',
   'relocation-guide': 'Relocation guide',
   'ask-dan': 'Question for Dan',
@@ -190,6 +207,7 @@ const FIELD_LABELS: Record<string, string> = {
   city: 'City',
   cities: 'Cities',
   areas: 'Areas',
+  area: 'Area considering',
   interest: 'I want',
   timeframe: 'Timing',
   timing: 'Timing',
@@ -217,6 +235,7 @@ const FIELD_ORDER = [
   'city',
   'cities',
   'areas',
+  'area',
   'interest',
   'timeframe',
   'timing',
@@ -315,7 +334,7 @@ export function mapSubmission(input: unknown): FubEvent {
   const guideSlug = slugify(guideRaw);
   if (guideSlug) tags.push(`guide-${guideSlug}`);
 
-  const name = splitName(firstText(fields, ['name']));
+  const name = splitName(firstText(fields, ['name', 'first-name', 'first_name']));
   const email = firstText(fields, ['email']);
   const phone = firstText(fields, ['phone']);
   const cityLabel = cityValues.length === 1 ? placeName(cityValues[0]) : '';

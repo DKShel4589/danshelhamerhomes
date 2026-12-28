@@ -117,6 +117,18 @@ export const leadTrackingScript = `
     window.gtag('event', 'generate_lead', payload);
   }
 
+  window.dshTrackLeadForm = function (form) {
+    var formName = netlifyFormName(form);
+    if (!formName) {
+      var hidden = form && form.querySelector ? form.querySelector('input[name="form-name"]') : null;
+      var fromHidden = hidden && hidden.value;
+      var fromAttr = form && form.getAttribute ? form.getAttribute('name') || '' : '';
+      formName = validSlug(fromHidden) ? fromHidden : validSlug(fromAttr) ? fromAttr : '';
+    }
+    if (!formName) return;
+    trackGenerateLead(leadContext(form, formName));
+  };
+
   // Netlify removes the netlify and data-netlify attributes from the
   // published HTML. The form name and the thank-you action stay.
   function netlifyFormName(form) {
@@ -190,6 +202,60 @@ export const leadTrackingScript = `
  * are short slugs. No name, email, phone, or message is read.
  * ?ga_debug=1 logs the event and does not send it.
  */
+/**
+ * Inline AJAX handler for the content lead forms.
+ * Posts the same Netlify Forms payload the other forms use, then shows
+ * the thank-you or error line already in the markup. generate_lead fires
+ * only after a successful response, through dshTrackLeadForm.
+ */
+export const contentLeadScript = `
+(function () {
+  if (window.__dshContentLead) return;
+  window.__dshContentLead = true;
+
+  function cardOf(form) {
+    return form && form.closest ? form.closest('[data-content-lead]') : null;
+  }
+
+  function setHidden(node, hidden) {
+    if (!node) return;
+    if (hidden) node.setAttribute('hidden', '');
+    else node.removeAttribute('hidden');
+  }
+
+  document.addEventListener('submit', function (event) {
+    var form = event.target;
+    var card = cardOf(form);
+    if (!card || String(form.nodeName).toUpperCase() !== 'FORM') return;
+    event.preventDefault();
+
+    var success = card.querySelector('[data-lead-success]');
+    var error = card.querySelector('[data-lead-error]');
+    var button = form.querySelector('button[type="submit"]');
+    setHidden(success, true);
+    setHidden(error, true);
+    if (button) button.disabled = true;
+
+    var body = new URLSearchParams(new FormData(form)).toString();
+    fetch(window.location.pathname, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: body
+    })
+      .then(function (res) {
+        if (!res.ok) throw new Error('submit failed');
+        form.hidden = true;
+        setHidden(success, false);
+        if (typeof window.dshTrackLeadForm === 'function') window.dshTrackLeadForm(form);
+      })
+      .catch(function () {
+        setHidden(error, false);
+        if (button) button.disabled = false;
+      });
+  }, true);
+})();
+`.trim();
+
 export const clickTrackingScript = `
 (function () {
   if (window.__dshClickTracking) return;

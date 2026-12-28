@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContentLeadForm from '../ContentLeadForm.astro';
 import { site } from '../../data/site';
 import Breadcrumbs from './Breadcrumbs.astro';
 import FromDan from './FromDan.astro';
@@ -16,6 +17,13 @@ interface Props {
 const { entry } = Astro.props;
 const data = entry.data;
 const pagePath = data.url.endsWith('/') ? data.url : `${data.url}/`;
+const eastValleyLeadForms = {
+  '/east-valley/gilbert/whats-coming/': 'eastvalley-updates-gilbert',
+  '/east-valley/chandler/whats-coming/': 'eastvalley-updates-chandler',
+  '/east-valley/queen-creek/whats-coming/': 'eastvalley-updates-queen-creek',
+  '/east-valley/apache-junction/whats-coming/': 'eastvalley-updates-apache-junction',
+} as const;
+const leadFormName = eastValleyLeadForms[pagePath as keyof typeof eastValleyLeadForms];
 const pageUrl = new URL(pagePath, site.url).href;
 const published = /^\d{4}-\d{2}-\d{2}$/.test(data.datePublished) ? data.datePublished : data.lastChecked;
 
@@ -127,4 +135,13 @@ function faqEntries(body: string | undefined): { name: string; text: string }[] 
       <a class="btn btn-primary" href={data.cta.href} data-track="consultation_click" data-track-location="final">{data.cta.label}</a>
     </div>
   </section>
+  {
+    leadFormName && (
+      <section class="ev-lead-bottom">
+        <div class="wrap">
+          <ContentLeadForm formName={leadFormName} placement="bottom" />
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>

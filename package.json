@@ -13,7 +13,8 @@
     "test:net": "node --experimental-strip-types --test tests/seller-net.test.ts",
     "test:incentives": "node --experimental-strip-types --test tests/incentives.test.ts",
     "test:weekend": "node --experimental-strip-types --test tests/weekend-events.test.ts",
-    "test": "npm run test:fub && npm run test:net && npm run test:jsonld && npm run test:incentives && npm run test:weekend"
+    "test:leads": "node --experimental-strip-types --test tests/content-lead-forms.test.ts",
+    "test": "npm run test:fub && npm run test:net && npm run test:jsonld && npm run test:incentives && npm run test:weekend && npm run test:leads"
   },
   "engines": {
     "node": ">=22"
