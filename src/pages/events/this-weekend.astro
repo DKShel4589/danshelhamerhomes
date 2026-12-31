@@ -12,7 +12,7 @@ import {
   weekendTitle,
   weekendVerifiedLabel,
   type WeekendEvent,
-} from '../../data/events/2026-12-25-weekend';
+} from '../../data/events/2027-01-01-weekend';
 
 const current = weekendGuideIsCurrent();
 const schema = weekendEventJsonLd();
@@ -35,7 +35,7 @@ function dayId(heading: string): string {
 }
 
 function dayBadge(heading: string): string {
-  return heading.match(/Dec\. \d+/)?.[0] ?? '';
+  return heading.match(/(?:Jan|Dec)\. \d+/)?.[0] ?? '';
 }
 
 function eventChips(event: WeekendEvent): string[] {
