@@ -169,6 +169,10 @@ export const eastmark: CommunityGuide = {
         },
         {
           kind: 'p',
+          text: 'For a closer look at daily life here, [visit Eastmark Living, my separate guide to the community](https://eastmarkliving.com/).',
+        },
+        {
+          kind: 'p',
           text: "If you are looking at a specific street, I can pull the neighborhood name, gate status and current assessments for that address. [Let's Talk Real Estate.](/contact/)",
         },
       ],
