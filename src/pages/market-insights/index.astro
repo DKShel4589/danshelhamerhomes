@@ -4,7 +4,7 @@ import NewsletterForm from '../../components/NewsletterForm.astro';
 import PageHero from '../../components/PageHero.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-const articles = (await getCollection('eastValley'))
+const eastValleyArticles = (await getCollection('eastValley'))
   .filter((entry) => entry.data.schemaType === 'Article')
   .map((entry) => {
     const published = entry.data.datePublished;
@@ -19,8 +19,22 @@ const articles = (await getCollection('eastValley'))
         ? formatDay(published)
         : `Last checked ${formatDay(checked)}`,
     };
-  })
-  .sort((a, b) => b.iso.localeCompare(a.iso));
+  });
+
+const blogArticles = (await getCollection('blog'))
+  .filter((entry) => !entry.data.draft)
+  .map((entry) => {
+    const iso = entry.data.pubDate.toISOString().slice(0, 10);
+    return {
+      href: `/market-insights/${entry.id}/`,
+      title: entry.data.title,
+      excerpt: entry.data.description,
+      iso,
+      dateLabel: formatDay(iso),
+    };
+  });
+
+const articles = [...eastValleyArticles, ...blogArticles].sort((a, b) => b.iso.localeCompare(a.iso));
 
 function formatDay(iso: string): string {
   const [year, month, day] = iso.split('-').map(Number);
@@ -35,12 +49,12 @@ function formatDay(iso: string): string {
 
 <BaseLayout
   title="Arizona Real Estate Insights | Dan Shelhamer"
-  description="East Valley Local articles from Dan Shelhamer on what is being proposed and built, plus a newsletter signup."
+  description="Market reports and East Valley Local articles from Dan Shelhamer, with a newsletter signup."
 >
   <PageHero
     kicker="Market insights"
     title="Arizona Real Estate Insights."
-    lede="These are the East Valley Local articles. New pieces show up here when they are published. The article addresses stay on /east-valley/."
+    lede="These are market reports and East Valley Local articles. New pieces show up here when they are published."
   />
   <section class="section">
     <div class="wrap card-grid">
