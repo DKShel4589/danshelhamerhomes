@@ -14,6 +14,10 @@ function currentPage(href: string) {
   return current === href;
 }
 
+function sectionCurrent(hrefs: string[]) {
+  return hrefs.some((href) => active(href));
+}
+
 const buyIndex = nav.findIndex((item) => item.href === '/buy/');
 const primaryNav = [
   ...nav.slice(0, buyIndex + 1),
@@ -23,13 +27,102 @@ const primaryNav = [
   { href: '/reviews/', label: 'Reviews' },
 ];
 
+const publishedPosts = (await getCollection('blog'))
+  .filter((entry) => !entry.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const latestMarketReport = publishedPosts.find(
+  (entry) => /market-report/i.test(entry.id) || /market report/i.test(entry.data.title),
+);
+
+type MenuLink = { href: string; label: string };
+type NavDropdown = {
+  id: string;
+  showLabel: string;
+  hideLabel: string;
+  align?: 'end';
+  links: MenuLink[];
+  currentHrefs: string[];
+};
+
+const navDropdowns: Record<string, NavDropdown> = {
+  '/about/': {
+    id: 'about-menu',
+    showLabel: 'Show about pages',
+    hideLabel: 'Hide about pages',
+    links: [
+      { href: '/about/', label: 'About Dan' },
+      { href: '/reviews/', label: 'Reviews' },
+      { href: '/vendors/', label: 'Preferred Vendors' },
+    ],
+    currentHrefs: ['/about/', '/vendors/'],
+  },
+  '/buy/': {
+    id: 'buy-menu',
+    showLabel: 'Show buying pages',
+    hideLabel: 'Hide buying pages',
+    links: [
+      { href: '/buy/', label: 'Buying a Home' },
+      { href: '/property-search/', label: 'Property Search' },
+      { href: '/new-construction/', label: 'New Construction' },
+      { href: '/assumable-mortgages/', label: 'Assumable Mortgages' },
+    ],
+    currentHrefs: ['/buy/', '/property-search/'],
+  },
+  '/assumable-mortgages/': {
+    id: 'assumable-menu',
+    showLabel: 'Show assumable mortgage pages',
+    hideLabel: 'Hide assumable mortgage pages',
+    links: [
+      { href: '/assumable-mortgages/', label: 'Assumable Mortgages' },
+      { href: '/assumable-mortgages/find-assumable-homes-east-valley/', label: 'Find Assumable Homes' },
+    ],
+    currentHrefs: ['/assumable-mortgages/'],
+  },
+  '/new-construction/': {
+    id: 'new-construction-menu',
+    showLabel: 'Show new construction pages',
+    hideLabel: 'Hide new construction pages',
+    links: [
+      { href: '/new-construction/', label: 'New Construction' },
+      { href: '/new-construction/phoenix-builder-incentives/', label: 'What Builders Are Offering' },
+    ],
+    currentHrefs: ['/new-construction/'],
+  },
+  '/sell/': {
+    id: 'sell-menu',
+    showLabel: 'Show selling pages',
+    hideLabel: 'Hide selling pages',
+    links: [
+      { href: '/sell/', label: 'Selling Your Home' },
+      { href: '/home-valuation/', label: 'Home Valuation' },
+      { href: '/cash-offer/', label: 'Cash Offer' },
+    ],
+    currentHrefs: ['/sell/', '/home-valuation/'],
+  },
+  '/market-insights/': {
+    id: 'insights-menu',
+    showLabel: 'Show market insight pages',
+    hideLabel: 'Hide market insight pages',
+    align: 'end',
+    links: [
+      { href: '/market-insights/', label: 'All Market Insights' },
+      { href: '/east-valley/', label: 'East Valley Local' },
+      { href: '/events/this-weekend/', label: 'This Weekend' },
+      ...(latestMarketReport
+        ? [{ href: `/market-insights/${latestMarketReport.id}/`, label: 'Latest Market Report' }]
+        : []),
+    ],
+    currentHrefs: ['/market-insights/', '/east-valley/', '/events/this-weekend/'],
+  },
+};
+
 const publishedCities = (await getCollection('communities'))
   .filter((entry) => !entry.data.placeholder)
   .sort((a, b) => a.data.order - b.data.order);
 
 const hubSlugs = new Set(publishedCities.map((entry) => entry.id));
 
-type MenuLink = { href: string; label: string };
 type MenuCity = { slug: string; name: string; href?: string; links: MenuLink[] };
 
 /** Cities in guide order. Headings link only when that city page is published. */
@@ -73,64 +166,106 @@ const menuColumns = [menuCities.slice(0, columnSplit), menuCities.slice(columnSp
     </button>
     <nav id="site-nav" class="site-nav" aria-label="Primary">
       {
-        primaryNav.map((item) =>
-          item.href === '/communities/' ? (
-            <div class="nav-dropdown" data-nav-dropdown>
-              <div class="nav-dropdown-bar">
-                <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>
-                  {item.label}
-                </a>
-                <button
-                  class="nav-caret-btn"
-                  type="button"
-                  aria-expanded="false"
-                  aria-controls="communities-menu"
-                  data-nav-toggle
-                >
-                  <span class="sr-only" data-nav-toggle-label>Show community pages</span>
-                  <span class="nav-caret" aria-hidden="true"></span>
-                </button>
-              </div>
-              <div id="communities-menu" class="nav-menu" data-nav-menu>
-                <a href="/communities/" aria-current={currentPage('/communities/') ? 'page' : undefined}>All Communities</a>
-                <div class="nav-menu-cols">
-                  {
-                    menuColumns.map((column) => (
-                      <div class="nav-menu-col">
-                        {column.map((city) => (
-                          <div class="nav-city-group">
-                            {
-                              city.href ? (
-                                <a class="nav-city" href={city.href} aria-current={currentPage(city.href) ? 'page' : undefined}>
-                                  {city.name}
-                                </a>
-                              ) : (
-                                <span class="nav-city">{city.name}</span>
-                              )
-                            }
-                            {
-                              city.links.map((link) => (
-                                <a class="nav-community" href={link.href} aria-current={currentPage(link.href) ? 'page' : undefined}>
-                                  {link.label}
-                                </a>
-                              ))
-                            }
-                          </div>
-                        ))}
-                      </div>
-                    ))
-                  }
+        primaryNav.map((item) => {
+          if (item.href === '/communities/') {
+            return (
+              <div class="nav-dropdown" data-nav-dropdown>
+                <div class="nav-dropdown-bar">
+                  <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                  <button
+                    class="nav-caret-btn"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="communities-menu"
+                    data-nav-toggle
+                    data-nav-show-label="Show community pages"
+                    data-nav-hide-label="Hide community pages"
+                  >
+                    <span class="sr-only" data-nav-toggle-label>Show community pages</span>
+                    <span class="nav-caret" aria-hidden="true"></span>
+                  </button>
                 </div>
-                <div class="nav-menu-rule" role="separator"></div>
-                <a href="/east-valley/" aria-current={active('/east-valley/') ? 'page' : undefined}>East Valley Local</a>
+                <div id="communities-menu" class="nav-menu nav-menu--end" data-nav-menu>
+                  <a href="/communities/" aria-current={currentPage('/communities/') ? 'page' : undefined}>All Communities</a>
+                  <div class="nav-menu-cols">
+                    {
+                      menuColumns.map((column) => (
+                        <div class="nav-menu-col">
+                          {column.map((city) => (
+                            <div class="nav-city-group">
+                              {
+                                city.href ? (
+                                  <a class="nav-city" href={city.href} aria-current={currentPage(city.href) ? 'page' : undefined}>
+                                    {city.name}
+                                  </a>
+                                ) : (
+                                  <span class="nav-city">{city.name}</span>
+                                )
+                              }
+                              {
+                                city.links.map((link) => (
+                                  <a class="nav-community" href={link.href} aria-current={currentPage(link.href) ? 'page' : undefined}>
+                                    {link.label}
+                                  </a>
+                                ))
+                              }
+                            </div>
+                          ))}
+                        </div>
+                      ))
+                    }
+                  </div>
+                  <div class="nav-menu-rule" role="separator"></div>
+                  <a href="/east-valley/" aria-current={active('/east-valley/') ? 'page' : undefined}>East Valley Local</a>
+                </div>
               </div>
-            </div>
-          ) : (
+            );
+          }
+
+          const dropdown = navDropdowns[item.href];
+          if (dropdown) {
+            return (
+              <div class="nav-dropdown" data-nav-dropdown>
+                <div class="nav-dropdown-bar">
+                  <a href={item.href} aria-current={sectionCurrent(dropdown.currentHrefs) ? 'page' : undefined}>
+                    {item.label}
+                  </a>
+                  <button
+                    class="nav-caret-btn"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls={dropdown.id}
+                    data-nav-toggle
+                    data-nav-show-label={dropdown.showLabel}
+                    data-nav-hide-label={dropdown.hideLabel}
+                  >
+                    <span class="sr-only" data-nav-toggle-label>{dropdown.showLabel}</span>
+                    <span class="nav-caret" aria-hidden="true"></span>
+                  </button>
+                </div>
+                <div
+                  id={dropdown.id}
+                  class:list={['nav-menu', 'nav-menu--compact', dropdown.align === 'end' && 'nav-menu--end']}
+                  data-nav-menu
+                >
+                  {dropdown.links.map((link) => (
+                    <a href={link.href} aria-current={currentPage(link.href) ? 'page' : undefined}>
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            );
+          }
+
+          return (
             <a href={item.href} aria-current={active(item.href) ? 'page' : undefined}>
               {item.label}
             </a>
-          ),
-        )
+          );
+        })
       }
       <a class="header-phone" href={phoneHref(site.phone)}>{site.phone}</a>
       <a class="btn btn-primary" href="/contact/" aria-current={active('/contact/') ? 'page' : undefined}>Let's Talk</a>
@@ -142,39 +277,70 @@ const menuColumns = [menuCities.slice(0, columnSplit), menuCities.slice(columnSp
   const toggle = document.querySelector('.nav-toggle');
   const navEl = document.querySelector('#site-nav');
   const label = toggle?.querySelector('[data-menu-label]');
-  const dropdown = document.querySelector('[data-nav-dropdown]');
-  const menuButton = dropdown?.querySelector('[data-nav-toggle]');
-  const menuLabel = dropdown?.querySelector('[data-nav-toggle-label]');
-  const menu = dropdown?.querySelector('[data-nav-menu]');
+  const dropdowns = Array.from(document.querySelectorAll<HTMLElement>('[data-nav-dropdown]'));
   const desktopQuery = window.matchMedia('(min-width: 1240px)');
+
+  type DropdownState = {
+    hoverOpen: boolean;
+    pinned: boolean;
+    suppressHover: boolean;
+  };
+
+  const states = new WeakMap<HTMLElement, DropdownState>();
+
+  function stateFor(dropdown: HTMLElement): DropdownState {
+    let state = states.get(dropdown);
+    if (!state) {
+      state = { hoverOpen: false, pinned: false, suppressHover: false };
+      states.set(dropdown, state);
+    }
+    return state;
+  }
+
+  function parts(dropdown: HTMLElement) {
+    return {
+      button: dropdown.querySelector<HTMLButtonElement>('[data-nav-toggle]'),
+      menuLabel: dropdown.querySelector('[data-nav-toggle-label]'),
+      menu: dropdown.querySelector<HTMLElement>('[data-nav-menu]'),
+    };
+  }
 
   function setOpen(open: boolean) {
     document.body.classList.toggle('nav-open', open);
     toggle?.setAttribute('aria-expanded', String(open));
     if (label) label.textContent = open ? 'Close menu' : 'Menu';
-    if (!open) closeDropdown();
+    if (!open) closeAll();
   }
 
-  let hoverOpen = false;
-  let pinned = false;
-  let suppressHover = false;
-
-  function dropdownOpen() {
-    return menuButton?.getAttribute('aria-expanded') === 'true';
+  function dropdownOpen(dropdown: HTMLElement) {
+    return parts(dropdown).button?.getAttribute('aria-expanded') === 'true';
   }
 
-  function syncDropdown() {
-    const open = pinned || (hoverOpen && !suppressHover);
-    dropdown?.classList.toggle('is-open', open);
-    menuButton?.setAttribute('aria-expanded', String(open));
-    if (menuLabel) menuLabel.textContent = open ? 'Hide community pages' : 'Show community pages';
+  function syncDropdown(dropdown: HTMLElement) {
+    const state = stateFor(dropdown);
+    const { button, menuLabel } = parts(dropdown);
+    const open = state.pinned || (state.hoverOpen && !state.suppressHover);
+    dropdown.classList.toggle('is-open', open);
+    button?.setAttribute('aria-expanded', String(open));
+    if (menuLabel) {
+      menuLabel.textContent = open
+        ? button?.dataset.navHideLabel || 'Hide pages'
+        : button?.dataset.navShowLabel || 'Show pages';
+    }
   }
 
-  function closeDropdown() {
-    hoverOpen = false;
-    pinned = false;
-    suppressHover = false;
-    syncDropdown();
+  function closeDropdown(dropdown: HTMLElement) {
+    const state = stateFor(dropdown);
+    state.hoverOpen = false;
+    state.pinned = false;
+    state.suppressHover = false;
+    syncDropdown(dropdown);
+  }
+
+  function closeAll(except?: HTMLElement) {
+    dropdowns.forEach((dropdown) => {
+      if (dropdown !== except) closeDropdown(dropdown);
+    });
   }
 
   function desktop() {
@@ -189,58 +355,89 @@ const menuColumns = [menuCities.slice(0, columnSplit), menuCities.slice(columnSp
     link.addEventListener('click', () => setOpen(false));
   });
 
-  menuButton?.addEventListener('click', (event) => {
-    event.stopPropagation();
-    if (dropdownOpen()) {
-      pinned = false;
-      hoverOpen = false;
-      suppressHover = true;
-    } else {
-      pinned = true;
-      suppressHover = false;
-    }
-    syncDropdown();
-  });
+  dropdowns.forEach((dropdown) => {
+    const { button, menu } = parts(dropdown);
 
-  menuButton?.addEventListener('keydown', (event) => {
-    if (event.key !== 'ArrowDown') return;
-    event.preventDefault();
-    pinned = true;
-    suppressHover = false;
-    syncDropdown();
-    menu?.querySelector('a')?.focus();
-  });
+    button?.addEventListener('click', (event) => {
+      event.stopPropagation();
+      const state = stateFor(dropdown);
+      if (dropdownOpen(dropdown)) {
+        state.pinned = false;
+        state.hoverOpen = false;
+        state.suppressHover = true;
+      } else {
+        closeAll(dropdown);
+        state.pinned = true;
+        state.suppressHover = false;
+      }
+      syncDropdown(dropdown);
+    });
 
-  dropdown?.addEventListener('pointerenter', (event) => {
-    if (!desktop() || suppressHover) return;
-    if (event.pointerType === 'touch') return;
-    hoverOpen = true;
-    syncDropdown();
-  });
+    button?.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowDown') return;
+      event.preventDefault();
+      const state = stateFor(dropdown);
+      closeAll(dropdown);
+      state.pinned = true;
+      state.suppressHover = false;
+      syncDropdown(dropdown);
+      menu?.querySelector('a')?.focus();
+    });
 
-  dropdown?.addEventListener('pointerleave', () => {
-    hoverOpen = false;
-    suppressHover = false;
-    if (!desktop()) return;
-    const active = document.activeElement;
-    if (pinned && active && dropdown.contains(active)) return;
-    if (!pinned) syncDropdown();
+    dropdown.addEventListener('pointerenter', (event) => {
+      if (!desktop() || stateFor(dropdown).suppressHover) return;
+      if (event.pointerType === 'touch') return;
+      closeAll(dropdown);
+      stateFor(dropdown).hoverOpen = true;
+      syncDropdown(dropdown);
+    });
+
+    dropdown.addEventListener('pointerleave', () => {
+      const state = stateFor(dropdown);
+      state.hoverOpen = false;
+      state.suppressHover = false;
+      if (!desktop()) return;
+      const focused = document.activeElement;
+      if (state.pinned && focused && dropdown.contains(focused)) return;
+      if (!state.pinned) syncDropdown(dropdown);
+    });
+
+    dropdown.addEventListener('focusin', (event) => {
+      if (!desktop()) return;
+      if (!(event.target instanceof Node) || !menu?.contains(event.target)) return;
+      closeAll(dropdown);
+      stateFor(dropdown).pinned = true;
+      stateFor(dropdown).suppressHover = false;
+      syncDropdown(dropdown);
+    });
+
+    dropdown.addEventListener('focusout', (event) => {
+      const next = event.relatedTarget;
+      if (next instanceof Node && dropdown.contains(next)) return;
+      const state = stateFor(dropdown);
+      state.pinned = false;
+      if (!state.hoverOpen) syncDropdown(dropdown);
+    });
   });
 
   document.addEventListener('click', (event) => {
     const target = event.target;
-    if (!(target instanceof Node) || !dropdown?.contains(target)) closeDropdown();
+    if (!(target instanceof Node)) return;
+    dropdowns.forEach((dropdown) => {
+      if (!dropdown.contains(target)) closeDropdown(dropdown);
+    });
   });
 
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
-    if (dropdownOpen()) {
-      closeDropdown();
-      menuButton?.focus();
+    const openDropdown = dropdowns.find((dropdown) => dropdownOpen(dropdown));
+    if (openDropdown) {
+      closeDropdown(openDropdown);
+      parts(openDropdown).button?.focus();
       return;
     }
     setOpen(false);
   });
 
-  desktopQuery.addEventListener('change', () => closeDropdown());
+  desktopQuery.addEventListener('change', () => closeAll());
 </script>
