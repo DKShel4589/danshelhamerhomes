@@ -3,7 +3,9 @@ import { agritopia } from './agritopia';
 import { blossomRock } from './blossom-rock';
 import { cadenceAtGateway } from './cadence-at-gateway';
 import { eastmark } from './eastmark';
+import { fultonRanch } from './fulton-ranch';
 import { harvestQueenCreek } from './harvest-queen-creek';
+import { ocotillo } from './ocotillo';
 import { lasSendas } from './las-sendas';
 import { mountainBridge } from './mountain-bridge';
 import { powerRanch } from './power-ranch';
@@ -24,6 +26,8 @@ export const communityGuides: CommunityGuide[] = [
   harvestQueenCreek,
   blossomRock,
   radianceAtSuperstitionVistas,
+  ocotillo,
+  fultonRanch,
 ];
 
 const citySlugs = new Set(cities.map((city) => city.slug));
@@ -48,6 +52,11 @@ export const communityGroups: { name: string; href?: string; guides: CommunityGu
   {
     name: 'Gilbert',
     guides: communityGuides.filter((guide) => guide.citySlug === 'gilbert'),
+  },
+  {
+    name: 'Chandler',
+    href: '/communities/chandler/',
+    guides: communityGuides.filter((guide) => guide.citySlug === 'chandler'),
   },
   {
     name: 'Queen Creek',

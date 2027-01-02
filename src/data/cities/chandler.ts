@@ -93,6 +93,21 @@ export const chandler: CityHub = {
   ],
   guideGroups: [
     {
+      name: 'In Chandler',
+      guides: [
+        {
+          name: 'Ocotillo',
+          href: '/communities/ocotillo/',
+          hook: 'A master-planned community in south Chandler built around lakes, with golf and Downtown Ocotillo.',
+        },
+        {
+          name: 'Fulton Ranch',
+          href: '/communities/fulton-ranch/',
+          hook: 'A lake community in south Chandler with named parcels and The Island custom home parcel.',
+        },
+      ],
+    },
+    {
       name: 'Nearby guides',
       guides: [
         { name: 'Gilbert', href: '/communities/gilbert/', hook: 'Agritopia and the town guide.' },

@@ -29,6 +29,26 @@ const guides = [
     cityHref: '/communities/apache-junction/',
     armls: false,
   },
+  {
+    slug: 'ocotillo',
+    name: 'Ocotillo',
+    city: 'Chandler',
+    citySlug: 'chandler',
+    cityHref: '/communities/chandler/',
+    armls: true,
+    source:
+      'Based on information from the Arizona Regional Multiple Listing Service for the period January 2, 2026 through January 2, 2027.',
+  },
+  {
+    slug: 'fulton-ranch',
+    name: 'Fulton Ranch',
+    city: 'Chandler',
+    citySlug: 'chandler',
+    cityHref: '/communities/chandler/',
+    armls: true,
+    source:
+      'Based on information from the Arizona Regional Multiple Listing Service for the period January 2, 2026 through January 2, 2027.',
+  },
 ];
 
 function walk(dir: string): string[] {
@@ -82,8 +102,9 @@ test('community guides and the Mesa hub', () => {
     }) as Record<string, unknown>[];
 
     if (guide.armls) {
-      assert.ok(html.includes(SOURCE), `${guide.slug} is missing the ARMLS source line`);
-      assert.equal(html.includes(`${SOURCE} Data deemed reliable`), false);
+      const source = 'source' in guide && guide.source ? guide.source : SOURCE;
+      assert.ok(html.includes(source), `${guide.slug} is missing the ARMLS source line`);
+      assert.equal(html.includes(`${source} Data deemed reliable`), false);
     } else {
       assert.equal(html.includes('Arizona Regional Multiple Listing Service'), false, `${guide.slug} still has ARMLS stats`);
     }
@@ -189,6 +210,69 @@ test('community guides and the Mesa hub', () => {
   assert.ok(radianceMain.includes('Builder photo, not a listing.'));
   assert.ok(radiance.includes('Last checked December 10, 2026'));
   assert.ok(sitemap.includes('https://danshelhamerhomes.com/communities/queen-creek/'));
+  assert.ok(sitemap.includes('https://danshelhamerhomes.com/communities/ocotillo/'));
+  assert.ok(sitemap.includes('https://danshelhamerhomes.com/communities/fulton-ranch/'));
+
+  const chandler = fs.readFileSync(path.join(dist, 'communities', 'chandler', 'index.html'), 'utf8');
+  assert.match(chandler, /href="\/communities\/ocotillo\/"/);
+  assert.match(chandler, /href="\/communities\/fulton-ranch\/"/);
+  const communitiesIndex = fs.readFileSync(path.join(dist, 'communities', 'index.html'), 'utf8');
+  assert.match(communitiesIndex, /href="\/communities\/ocotillo\/"/);
+  assert.match(communitiesIndex, /href="\/communities\/fulton-ranch\/"/);
+
+  const ocotillo = fs.readFileSync(path.join(dist, 'communities', 'ocotillo', 'index.html'), 'utf8');
+  const ocotilloMain = ocotillo.split('<main id="main">')[1]?.split('</main>')[0] ?? '';
+  assert.equal((ocotilloMain.match(/<h1[\s>]/g) || []).length, 1);
+  assert.equal(ocotilloMain.includes('\u2013'), false);
+  assert.equal(ocotilloMain.includes('\u2014'), false);
+  assert.equal(ocotillo.includes('Done Deal Realty'), false);
+  assert.ok(ocotilloMain.includes('USDA NAIP'));
+  assert.ok(ocotilloMain.includes('Public domain'));
+  assert.ok(ocotilloMain.includes('USGS'));
+  assert.ok(ocotilloMain.includes('Not a listing.'));
+  assert.ok(ocotilloMain.includes('$775,000'));
+  assert.ok(ocotilloMain.includes('Condo (recorded as Apartment)'));
+  assert.match(ocotillo, /<title>Ocotillo, Chandler AZ: Lakes, Homes and HOA \| Dan Shelhamer<\/title>/);
+  assert.match(ocotilloMain, /href="\/communities\/fulton-ranch\/"/);
+  assert.equal(ocotilloMain.includes('[Map block'), false);
+  assert.equal(ocotilloMain.includes('[Lead capture'), false);
+  const ocotilloFaq = jsonLdBlocks(ocotillo)
+    .flatMap((block) => {
+      const record = block as { '@graph'?: Record<string, unknown>[] };
+      return record['@graph'] ?? [record as Record<string, unknown>];
+    })
+    .find((node) => node['@type'] === 'FAQPage') as {
+    mainEntity: { name: string; acceptedAnswer: { text: string } }[];
+  };
+  assert.equal(ocotilloFaq.mainEntity.length, 7);
+  for (const item of ocotilloFaq.mainEntity) {
+    assert.ok(ocotillo.includes(item.name), item.name);
+    assert.ok(ocotillo.includes(item.acceptedAnswer.text), item.name);
+  }
+
+  const fulton = fs.readFileSync(path.join(dist, 'communities', 'fulton-ranch', 'index.html'), 'utf8');
+  const fultonMain = fulton.split('<main id="main">')[1]?.split('</main>')[0] ?? '';
+  assert.equal((fultonMain.match(/<h1[\s>]/g) || []).length, 1);
+  assert.equal(fultonMain.includes('\u2013'), false);
+  assert.equal(fultonMain.includes('\u2014'), false);
+  assert.ok(fultonMain.includes('USDA NAIP'));
+  assert.ok(fultonMain.includes('$1,070,000'));
+  assert.ok(fultonMain.includes('$672'));
+  assert.match(fulton, /<title>Fulton Ranch, Chandler AZ: Lakes, Homes and HOA \| Dan Shelhamer<\/title>/);
+  assert.match(fultonMain, /href="\/communities\/ocotillo\/"/);
+  const fultonFaq = jsonLdBlocks(fulton)
+    .flatMap((block) => {
+      const record = block as { '@graph'?: Record<string, unknown>[] };
+      return record['@graph'] ?? [record as Record<string, unknown>];
+    })
+    .find((node) => node['@type'] === 'FAQPage') as {
+    mainEntity: { name: string; acceptedAnswer: { text: string } }[];
+  };
+  assert.equal(fultonFaq.mainEntity.length, 7);
+  for (const item of fultonFaq.mainEntity) {
+    assert.ok(fulton.includes(item.name), item.name);
+    assert.ok(fulton.includes(item.acceptedAnswer.text), item.name);
+  }
 
   const queenCreek = fs.readFileSync(path.join(dist, 'communities', 'queen-creek', 'index.html'), 'utf8');
   const queenMain = queenCreek.split('<main id="main">')[1]?.split('</main>')[0] ?? '';

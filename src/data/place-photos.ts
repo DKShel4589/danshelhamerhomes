@@ -10,6 +10,8 @@ import agritopiaPhoto from '../assets/photos/communities/agritopia.jpg';
 import powerRanchPhoto from '../assets/photos/communities/power-ranch.jpg';
 import harvestPhoto from '../assets/photos/communities/harvest-queen-creek.jpg';
 import eastmarkPhoto from '../assets/photos/communities/eastmark-great-park.jpg';
+import ocotilloPhoto from '../assets/photos/communities/ocotillo-aerial.jpg';
+import fultonRanchPhoto from '../assets/photos/communities/fulton-ranch-aerial.jpg';
 import mesaPhoto from '../assets/photos/communities/mesa.jpg';
 import gilbertPhoto from '../assets/photos/communities/gilbert.jpg';
 import chandlerPhoto from '../assets/photos/communities/chandler.jpg';
@@ -27,11 +29,13 @@ export type PlacePhoto = {
   alt: string;
   /** Visible credit, for example "Beyond My Ken" or "Brookfield Residential, blossomrock.com". */
   credit: string;
-  /** commons keeps the license line. builder is a copyrighted builder photo, permission pending. own is Dan's photo. */
-  creditKind: 'commons' | 'builder' | 'own';
+  /** commons keeps the license line. builder is a copyrighted builder photo, permission pending. own is Dan's photo. naip is public-domain USDA NAIP imagery. */
+  creditKind: 'commons' | 'builder' | 'own' | 'naip';
   license: string;
   licenseUrl: string;
   sourceUrl: string;
+  /** Visible source name. Commons photos default to Wikimedia Commons. NAIP photos use USGS. */
+  sourceLabel?: string;
   /** Visible caption under the hero. Nearby fallbacks say the photo is not inside the community. */
   caption?: string;
   /** CSS object-position. Gilbert uses top so the water tower stays in frame. */
@@ -134,6 +138,32 @@ export const harvestHero: PlacePhoto = {
   sourceUrl: 'https://commons.wikimedia.org/wiki/File:Olive_grove_of_the_Queen_Creek_Olive_Mill.jpg',
 };
 
+export const ocotilloHero: PlacePhoto = {
+  src: ocotilloPhoto,
+  alt: 'Aerial view of lakes, golf course fairways and homes in Ocotillo, Chandler, Arizona. Not a home for sale.',
+  caption: 'Lakes, golf course fairways and homes in Ocotillo, Chandler.',
+  credit: 'USDA NAIP',
+  creditKind: 'naip',
+  license: 'Public domain',
+  licenseUrl: 'https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits',
+  sourceLabel: 'USGS',
+  sourceUrl:
+    'https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip',
+};
+
+export const fultonRanchHero: PlacePhoto = {
+  src: fultonRanchPhoto,
+  alt: 'Aerial view of The Island at Fulton Ranch, surrounded by a lake and connected by bridges, in Chandler, Arizona. Not a home for sale.',
+  caption: 'The Island at Fulton Ranch, surrounded by a lake and connected by bridges.',
+  credit: 'USDA NAIP',
+  creditKind: 'naip',
+  license: 'Public domain',
+  licenseUrl: 'https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits',
+  sourceLabel: 'USGS',
+  sourceUrl:
+    'https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip',
+};
+
 export const eastmarkHero: PlacePhoto = {
   src: eastmarkPhoto,
   alt: 'Eastmark Great Park playground, shade sails, and palm trees at twilight in Mesa, Arizona',
@@ -154,6 +184,8 @@ export const guideHeroes: Record<string, PlacePhoto> = {
   agritopia: agritopiaHero,
   'power-ranch': powerRanchHero,
   'harvest-queen-creek': harvestHero,
+  ocotillo: ocotilloHero,
+  'fulton-ranch': fultonRanchHero,
 };
 
 export const communityCardPhotos: Record<string, PlacePhoto> = {
