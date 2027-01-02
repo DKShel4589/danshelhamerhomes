@@ -1832,7 +1832,7 @@ a.nav-city:hover {
 
 .prose table {
   width: 100%;
-  min-width: 36rem;
+  min-width: 32rem;
   border-collapse: collapse;
   font-size: 0.92rem;
   line-height: 1.4;
@@ -1840,10 +1840,14 @@ a.nav-city:hover {
 
 .prose caption {
   caption-side: top;
+  position: sticky;
+  left: 0;
+  max-width: min(100%, 22rem);
   margin-bottom: 0.55rem;
   color: var(--olive);
   font-size: 0.86rem;
   text-align: left;
+  white-space: normal;
 }
 
 .prose th,
@@ -1859,10 +1863,32 @@ a.nav-city:hover {
   color: var(--obsidian);
 }
 
-.prose thead th,
-.prose tbody th,
+.prose thead th:first-child,
+.prose tbody th {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 8.75rem;
+  max-width: 11.5rem;
+  background: var(--ivory);
+  white-space: normal;
+}
+
+.prose thead th:not(:first-child),
 .prose td {
   white-space: nowrap;
+  text-align: right;
+}
+
+@media (max-width: 420px) {
+  .prose table {
+    font-size: 0.84rem;
+  }
+
+  .prose th,
+  .prose td {
+    padding: 0.5rem 0.45rem;
+  }
 }
 
 .guide-copy table {
