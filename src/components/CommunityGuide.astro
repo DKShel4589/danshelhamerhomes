@@ -56,6 +56,7 @@ const jumps = [
       license={hero.license}
       licenseUrl={hero.licenseUrl}
       sourceUrl={hero.sourceUrl}
+      sourceLabel={hero.sourceLabel}
       caption={hero.caption}
       objectPosition={hero.objectPosition}
     />
@@ -95,11 +96,11 @@ const jumps = [
           section.blocks.map((block) =>
             block.kind === 'market' && market ? (
               <div class="market-snapshot">
-              <h3>Market snapshot, 12 months ending {LAST_VERIFIED_LABEL}</h3>
+              <h3>Market snapshot, 12 months ending {market.asOfLabel ?? LAST_VERIFIED_LABEL}</h3>
               <p><Inline text={market.scope} /></p>
               <div class="table-scroll">
                 <table>
-                  <caption>Closed sales from December 7, 2025 to December 7, 2026</caption>
+                  <caption>{market.closedSalesCaption ?? 'Closed sales from December 7, 2025 to December 7, 2026'}</caption>
                   <thead>
                     <tr>
                       <th scope="col">Property type</th>
@@ -108,7 +109,7 @@ const jumps = [
                       <th scope="col">Sold price range</th>
                       <th scope="col">Median price per sq. ft.</th>
                       <th scope="col">Median days on market</th>
-                      <th scope="col">Active listings ({LAST_VERIFIED_LABEL})</th>
+                      <th scope="col">Active listings ({market.asOfLabel ?? LAST_VERIFIED_LABEL})</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -136,7 +137,7 @@ const jumps = [
               </div>
               {market.sizes.map((size) => <p>{sizeSentence(size)}</p>)}
               {market.notes.map((note) => <p><Inline text={note} /></p>)}
-              <p class="market-source">{ARMLS_SOURCE_LINE}</p>
+              <p class="market-source">{market.sourceLine ?? ARMLS_SOURCE_LINE}</p>
               </div>
             ) : (
               <GuideBlock block={block} />
@@ -262,7 +263,11 @@ const jumps = [
       communityName={guide.name}
       communitySlug={guide.slug}
       citySlug={guide.citySlug}
-      heading={guide.slug === 'eastmark' ? `Request a tour of ${guide.name}` : undefined}
+      heading={
+        guide.slug === 'eastmark' || guide.slug === 'ocotillo' || guide.slug === 'fulton-ranch'
+          ? `Request a tour of ${guide.name}`
+          : undefined
+      }
     />
   </div>
 </section>
@@ -288,10 +293,11 @@ const jumps = [
       {
         guide.sources.map((source) => (
           <li>
-            <a href={source.url}>{source.label}</a>
+            {source.url ? <a href={source.url}>{source.label}</a> : source.label}
           </li>
         ))
       }
     </ol>
+    {guide.disclosure && <p>{guide.disclosure}</p>}
   </div>
 </section>

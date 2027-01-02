@@ -21,6 +21,12 @@ export type MarketSnapshot = {
   sizes: SizeRange[];
   /** Sentences after the size lines and before the required ARMLS source line. */
   notes: string[];
+  /** Date used in the snapshot heading and active-listings column. Defaults to the shared last-verified label. */
+  asOfLabel?: string;
+  /** Table caption. Defaults to the shared closed-sales window. */
+  closedSalesCaption?: string;
+  /** Required ARMLS attribution. Defaults to the shared December line. */
+  sourceLine?: string;
 };
 
 export type QuickFact = {
@@ -92,7 +98,8 @@ export type Faq = {
 
 export type SourceLink = {
   label: string;
-  url: string;
+  /** Omit when the source has no public URL. */
+  url?: string;
 };
 
 export type CommunityGuide = {
@@ -123,4 +130,6 @@ export type CommunityGuide = {
   verifiedLabel?: string;
   verifiedIso?: string;
   related: { href: string; label: string }[];
+  /** Closing disclosure from the page copy, shown after sources. */
+  disclosure?: string;
 };

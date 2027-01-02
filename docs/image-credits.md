@@ -48,6 +48,15 @@ The city hero is the Queen Creek Historic Town Hall at 22350 South Ellsworth Roa
 
 Direct image URL: https://upload.wikimedia.org/wikipedia/commons/6/6c/2021_Queen_Creek_Historic_Town_Hall_from_east%2C_main_entrance.jpg
 
+## Ocotillo and Fulton Ranch aerials
+
+These files are public domain USDA NAIP imagery via USGS. They are not listings and not photos of a home for sale.
+
+| File | Subject | Credit | Source | License |
+| --- | --- | --- | --- | --- |
+| `src/assets/photos/communities/ocotillo-aerial.jpg` | Aerial view of lakes, golf course fairways and homes in Ocotillo, Chandler. Ocotillo guide hero. | USDA NAIP | [USGS NAIP](https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip) | [Public domain](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits) |
+| `src/assets/photos/communities/fulton-ranch-aerial.jpg` | Aerial view of The Island at Fulton Ranch, surrounded by a lake and connected by bridges. Fulton Ranch guide hero. | USDA NAIP | [USGS NAIP](https://www.usgs.gov/centers/eros/science/usgs-eros-archive-aerial-photography-national-agriculture-imagery-program-naip) | [Public domain](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits) |
+
 ## Encanterra neighborhood photo
 
 This file was downloaded from Shea Homes' official Encanterra page. It is a builder-owned copyrighted photo of the La Casa club and golf course. Permission to republish it is pending. It is not Dan's listing, and it is not a single home interior.

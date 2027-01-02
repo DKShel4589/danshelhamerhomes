@@ -14,10 +14,11 @@ interface Props {
   image: ImageMetadata;
   alt: string;
   credit: string;
-  creditKind?: 'commons' | 'builder' | 'own';
+  creditKind?: 'commons' | 'builder' | 'own' | 'naip';
   license?: string;
   licenseUrl?: string;
   sourceUrl: string;
+  sourceLabel?: string;
   caption?: string;
   objectPosition?: string;
   eager?: boolean;
@@ -34,6 +35,7 @@ const {
   license = '',
   licenseUrl = '',
   sourceUrl,
+  sourceLabel = '',
   caption = '',
   objectPosition = '',
   eager = true,
@@ -76,6 +78,10 @@ const {
             creditKind === 'builder' ? (
               <>
                 Photo: <a href={sourceUrl}>{credit}</a>. Builder photo, not a listing.
+              </>
+            ) : creditKind === 'naip' ? (
+              <>
+                Photo: {credit}. <a href={licenseUrl}>{license}</a>. <a href={sourceUrl}>{sourceLabel || 'USGS'}</a>. Not a listing.
               </>
             ) : (
               <>
