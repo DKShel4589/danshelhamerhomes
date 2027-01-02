@@ -36,6 +36,7 @@ const trail: Crumb[] = crumbs ?? [
       }
     </nav>
     <h1>{title}</h1>
+    <slot />
     {subhead && <p class="subhead">{subhead}</p>}
     {lede && <p class="lede">{lede}</p>}
   </div>

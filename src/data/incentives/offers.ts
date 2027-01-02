@@ -20,11 +20,18 @@ export type BuilderOffer = {
   notes: string;
   last_verified?: string;
   checked_text?: string;
+  glance_builder?: string;
+  glance_offer?: string;
+  glance_apr?: string;
+  contract_deadline?: string;
+  closing_deadline?: string;
+  source_labels?: string[];
 };
 
 export type IncentiveFile = {
   as_of: string;
   month_label: string;
+  published?: string;
   items: BuilderOffer[];
 };
 
@@ -89,7 +96,8 @@ export function glanceEndLabel(offer: Pick<BuilderOffer, 'end_date'>): string {
 }
 
 export function offerHeading(offer: Pick<BuilderOffer, 'builder' | 'temporary'>): string {
-  return offer.temporary ? `${offer.builder} (TEMPORARY buydown)` : offer.builder;
+  if (!offer.temporary || offer.builder.includes('TEMPORARY')) return offer.builder;
+  return `${offer.builder} (TEMPORARY buydown)`;
 }
 
 export function checkedLabel(offer: Pick<BuilderOffer, 'last_verified' | 'checked_text'>, asOf: string): string {
