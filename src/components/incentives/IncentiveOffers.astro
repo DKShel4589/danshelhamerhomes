@@ -19,7 +19,14 @@ const Heading = headingLevel;
 
 {
   offers.map((offer) => (
-    <article class="offer" data-offer={offer.id} data-expired={expired ? 'true' : 'false'} data-group={offer.group}>
+    <article
+      class="offer"
+      data-offer={offer.id}
+      data-expired={expired ? 'true' : 'false'}
+      data-group={offer.group}
+      data-offer-end={offer.end_date ?? ''}
+      data-offer-scope={expired ? 'expired' : 'active'}
+    >
       {expired && offer.end_date && <p class="expired-label">Expired on {formatLongDate(offer.end_date)}</p>}
       <Heading>{offerHeading(offer)}</Heading>
       <ul>
@@ -63,7 +70,7 @@ const Heading = headingLevel;
           {offer.source_urls.map((url, index) => (
             <>
               {index > 0 && '; '}
-              <a href={url} rel="noopener noreferrer">{url}</a>
+              <a href={url} rel="noopener noreferrer">{offer.source_labels?.[index] ?? `${offer.builder} official page`}</a>
             </>
           ))}
         </li>

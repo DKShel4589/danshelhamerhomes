@@ -4,15 +4,23 @@
     {
       "@type": "Article",
       "@id": "https://danshelhamerhomes.com/new-construction/phoenix-builder-incentives/#article",
-      "headline": "Phoenix Builder Incentives, December 2026: Rates, Buydowns and Deadlines",
-      "description": "A dated, sourced list of Phoenix new home builder incentives checked December 22, 2026, with rates, APRs, lenders and deadlines, plus how to compare them.",
-      "mainEntityOfPage": "https://danshelhamerhomes.com/new-construction/phoenix-builder-incentives/",
+      "headline": "Phoenix Builder Incentives, January 2027: Rates, Buydowns and Deadlines",
+      "description": "Phoenix new home builder incentives for January 2027, checked December 31, 2026, with rates, APRs, lenders and deadlines, plus how to compare them.",
+      "mainEntityOfPage": {
+        "@id": "https://danshelhamerhomes.com/new-construction/phoenix-builder-incentives/#webpage"
+      },
       "url": "https://danshelhamerhomes.com/new-construction/phoenix-builder-incentives/",
       "datePublished": "2026-12-08",
-      "dateModified": "2026-12-22",
+      "dateModified": "2027-01-02",
       "inLanguage": "en-US",
       "author": {
-        "@id": "https://danshelhamerhomes.com/#person"
+        "@type": "Person",
+        "@id": "https://danshelhamerhomes.com/#person",
+        "name": "Dan Shelhamer",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Done Deal"
+        }
       },
       "publisher": {
         "@id": "https://danshelhamerhomes.com/#dan-shelhamer"
@@ -22,7 +30,36 @@
         "Builder incentives",
         "Mortgage rate buydowns",
         "Phoenix, Arizona real estate"
-      ]
+      ],
+      "name": "Phoenix Builder Incentives, January 2027: Rates, Buydowns and Deadlines"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://danshelhamerhomes.com/new-construction/phoenix-builder-incentives/#webpage",
+      "url": "https://danshelhamerhomes.com/new-construction/phoenix-builder-incentives/",
+      "name": "Phoenix Builder Incentives: January 2027 | Dan Shelhamer",
+      "description": "Phoenix new home builder incentives for January 2027, checked December 31, 2026, with rates, APRs, lenders and deadlines, plus how to compare them.",
+      "inLanguage": "en-US",
+      "datePublished": "2026-12-08",
+      "dateModified": "2027-01-02",
+      "author": {
+        "@type": "Person",
+        "@id": "https://danshelhamerhomes.com/#person",
+        "name": "Dan Shelhamer",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Done Deal"
+        }
+      },
+      "publisher": {
+        "@id": "https://danshelhamerhomes.com/#dan-shelhamer"
+      },
+      "isPartOf": {
+        "@id": "https://danshelhamerhomes.com/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://danshelhamerhomes.com/new-construction/phoenix-builder-incentives/#breadcrumb"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -50,6 +87,7 @@
     {
       "@type": "FAQPage",
       "@id": "https://danshelhamerhomes.com/new-construction/phoenix-builder-incentives/#faq",
+      "url": "https://danshelhamerhomes.com/new-construction/phoenix-builder-incentives/",
       "mainEntity": [
         {
           "@type": "Question",
@@ -85,10 +123,26 @@
         },
         {
           "@type": "Question",
+          "name": "Can I get a December 2026 incentive if it only closes in January 2027?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No, not as a new January buyer. If the contract deadline was December 31, 2026 or earlier, a January closing deadline applies only to buyers who signed within that offer's contract window. Ask the builder which offer applies to a contract signed in January 2027."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why are some builders missing from the January 2027 offers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some builders had not published January 2027 terms when I checked their official websites on December 31, 2026, and some published terms were unclear or could not be confirmed. I list those builders separately and add offers only after confirming them on the builder's official website."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "How current is this page?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Each offer shows the date it was last checked on the builder's official page. I recheck every two weeks, and an offer moves to the Expired section after its stated end date. Builders can change terms without notice, so confirm with the builder before you rely on any offer. This refresh checked offers on December 22, 2026."
+            "text": "This is the January 2027 edition. Every active offer was verified December 31, 2026 on the builder's official page. I recheck every two weeks, and an offer moves to the Expired section after its stated end date. Builders can change terms without notice, so verify with the builder and with me before you rely on any offer."
           }
         }
       ]

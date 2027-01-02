@@ -1,558 +1,661 @@
 {
-  "as_of": "2026-12-22",
-  "month_label": "December 2026",
+  "as_of": "2026-12-31",
+  "month_label": "January 2027",
+  "published": "2027-01-02",
   "items": [
     {
-      "id": "lennar-eoys-2026-12",
-      "builder": "Lennar",
-      "group": "Fixed rate or rate lock",
-      "communities": "Select new homes in the Phoenix metro. Lennar lists Apache Junction, Gilbert, Mesa, Queen Creek and San Tan Valley among its Phoenix-area cities. The offer page does not name which communities qualify.",
-      "incentive": "Promotional FHA 30-year fixed rate of 4.50%, plus up to $10,000 toward closing costs in addition to the discount points Lennar pays to lower the rate.",
-      "rate_type": "Fixed (FHA, bought down with builder-paid points)",
       "temporary": false,
-      "apr": "5.268%",
+      "notes": "The detailed legal terms give January 3, 2027; the banner prints 01/03/26, which appears to be a year error. Funds are limited.",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "lennar-eoys-2027-01",
+      "builder": "Lennar",
+      "glance_builder": "Lennar",
+      "group": "fixed",
+      "communities": "Select new homes in participating Phoenix-area communities, including homes shown for Hawes Crossing in Mesa and Madera in Queen Creek.",
+      "incentive": "4.25% FHA fixed, plus up to $10,000 toward closing costs in addition to the discount points Lennar pays to lower the rate.",
+      "rate_type": "Permanent fixed (FHA)",
+      "apr": "5.015%",
       "lender": "Lennar Mortgage, LLC (required)",
-      "deadline_text": "Purchase agreement signed December 7 to December 13, 2026, and the loan must close and fully fund by January 29, 2027. Lennar's last two offers each ran one week, so the terms may change after this window.",
-      "end_date": "2026-12-13",
+      "deadline_text": "Contract: Purchase agreements December 28, 2026 to January 3, 2027. Closing: Close and fully fund by January 29, 2027.",
+      "contract_deadline": "Purchase agreements December 28, 2026 to January 3, 2027",
+      "closing_deadline": "Close and fully fund by January 29, 2027",
+      "end_date": "2027-01-03",
       "source_urls": [
         "https://www.lennar.com/new-homes/arizona/phoenix/promo/azhlen_eoys26"
       ],
-      "notes": "The APR is reached through Lennar-paid discount points. The previous Cyber Week offer (agreements signed November 30 to December 6, 2026) has ended.",
-      "last_verified": "2026-12-08"
+      "glance_apr": "5.015%",
+      "glance_offer": "4.25% FHA fixed, plus up to $10,000 toward closing costs in addition to the discount points Lennar pays to lower the rate.",
+      "source_labels": [
+        "Lennar official page"
+      ]
     },
     {
-      "id": "richmond-321-2026-12",
-      "builder": "Richmond American Homes",
-      "group": "Temporary buydown",
-      "communities": "Select homes. The campaign page does not list communities.",
-      "incentive": "Lender-paid 3-2-1 temporary buydown. FHA 30-year: 2.999% in year 1, 3.999% in year 2, 4.999% in year 3, then 5.999% for the rest of the loan. Conventional 30-year: 3.375%, 4.375%, 5.375%, then 6.375%.",
-      "rate_type": "Temporary buydown",
-      "temporary": true,
-      "apr": "FHA 6.749%; conventional 6.521%",
-      "lender": "HomeAmerican Mortgage Corporation (required)",
-      "deadline_text": "Contract on select homes November 2 to December 15, 2026, and close by December 31, 2026.",
-      "end_date": "2026-12-15",
-      "source_urls": [
-        "https://www.richmondamerican.com/campaigns/2576/"
-      ],
-      "notes": "The payment rises each year until it reaches the full note rate in year 4. The APR is the same in every year because it reflects the whole loan.",
-      "last_verified": "2026-12-08"
-    },
-    {
-      "id": "richmond-10-2026-12",
-      "builder": "Richmond American Homes",
-      "group": "Temporary buydown",
-      "communities": "Select homes. The campaign page does not list communities.",
-      "incentive": "1-0 temporary buydown on an FHA 30-year loan: 4.999% in year 1, then 5.999% for the rest of the loan.",
-      "rate_type": "Temporary buydown",
-      "temporary": true,
-      "apr": "6.749%",
-      "lender": "HomeAmerican Mortgage Corporation (required)",
-      "deadline_text": "Contract on select homes October 19 to December 15, 2026, and close by December 31, 2026.",
-      "end_date": "2026-12-15",
-      "source_urls": [
-        "https://www.richmondamerican.com/campaigns/2164/"
-      ],
-      "notes": "",
-      "last_verified": "2026-12-08"
-    },
-    {
-      "id": "richmond-fixed-2026-12",
-      "builder": "Richmond American Homes",
-      "group": "Fixed rate or rate lock",
-      "communities": "Select homes. The campaign page does not list communities.",
-      "incentive": "Special 30-year fixed rate of 4.999% on FHA and VA loans, reached by applying closing cost assistance toward a permanent rate buydown. The builder says it can be used with other national or community incentives within loan program limits.",
-      "rate_type": "Fixed (permanent buydown paid with closing cost assistance)",
       "temporary": false,
-      "apr": "FHA 5.737%; VA 5.287%",
-      "lender": "HomeAmerican Mortgage Corporation (required)",
-      "deadline_text": "Purchase agreement signed by December 15, 2026 (the window opened July 1, 2026 for this program), and close by December 31, 2026. Funds are limited, first come, first served.",
-      "end_date": "2026-12-15",
-      "source_urls": [
-        "https://www.richmondamerican.com/campaigns/1795/"
-      ],
-      "notes": "Builder example: $555,000 price, FHA with 3.5% down or VA with no down payment. Closing cost assistance cannot exceed actual closing costs. Richmond American also advertises adjustable-rate options on the same page that are not summarized here.",
-      "last_verified": "2026-12-08"
-    },
-    {
-      "id": "woodside-2026-12",
-      "builder": "Woodside Homes",
-      "group": "Fixed rate or rate lock",
-      "communities": "Select homes. Woodside's Arizona markets listed on its site are Gold Canyon, Queen Creek, Gilbert and Glendale. The offer page does not say which homes qualify.",
-      "incentive": "30-year fixed rates of 4.999% on FHA and VA loans and 5.375% on conventional loans, with the builder's affiliated lender.",
-      "rate_type": "Fixed",
-      "temporary": false,
-      "apr": "FHA 5.737%; VA 5.287%; conventional 5.508%",
-      "lender": "HomeAmerican Mortgage Corporation, NMLS 130676 (required)",
-      "deadline_text": "Purchase agreement signed by December 15, 2026 (window opened October 19, 2026) and close by December 31, 2026. Funds are limited, first come, first served.",
-      "end_date": "2026-12-15",
-      "source_urls": [
-        "https://www.woodsidehomes.com/special-offers"
-      ],
-      "notes": "Builder examples assume a $555,000 price. The FHA and conventional examples assume a minimum credit score of 680 and 780 respectively. The rate source for the buydown is not described on the page.",
-      "last_verified": "2026-12-08"
-    },
-    {
-      "id": "mattamy-2026-12",
-      "builder": "Mattamy Homes",
-      "group": "Adjustable rate",
-      "communities": "Select quick move-in homes in the Phoenix area. Mattamy's East Valley communities on its Phoenix page include Bella Vista Farms, Landmarke and Rosewood Heights (San Tan Valley) and Empire Pointe (Queen Creek). The page does not say which have eligible homes.",
-      "incentive": "FHA 5/1 adjustable-rate mortgage at 4.875% for the first 60 months, with closing costs covered by a builder credit (up to 1% of the credit can go toward discount points; any unused credit is forfeited).",
-      "rate_type": "Adjustable (5/1 ARM)",
-      "temporary": false,
-      "apr": "6.619%",
-      "lender": "Mattamy Home Funding, LLC and Mattamy Homes Title Insurance Agency (both required)",
-      "deadline_text": "Contracts entered December 1 to December 20, 2026, on select quick move-in homes that close by January 31, 2027. Rate is available from a pool of funds until it is used up or expires.",
-      "end_date": "2026-12-20",
-      "source_urls": [
-        "https://mattamyhomes.com/arizona/phoenix"
-      ],
-      "notes": "After 60 months the rate can adjust every 12 months. The builder's fine print gives a margin of 2.00%, adjustment caps of 1%, 1% and 5% over the life of the loan and a maximum life rate of 9.875%. You must pre-apply with Mattamy's lender before submitting an offer.",
-      "last_verified": "2026-12-08"
-    },
-    {
-      "id": "starlight-2026-12b",
-      "builder": "Starlight Homes",
-      "group": "fixed",
-      "temporary": false,
-      "communities": "Select inventory homes in participating Starlight communities. The offer page does not name them.",
-      "incentive": "Starlight Homes Advantage Program, 3.99% 30-year fixed rate on FHA or VA loans. The page also advertises \"$0 down options\" without giving terms, so those are not listed here.",
-      "rate_type": "Permanent 30-year fixed",
-      "apr": "4.22%",
-      "lender": "Velocio Mortgage (NMLS 1529234) or Trailblazer Mortgage (NMLS 2106646)",
-      "deadline_text": "Contracts executed December 1 to December 31, 2026, closing on or before January 31, 2027. Funding is a limited allocation and the program can end early if the funds run out.",
-      "end_date": "2026-12-31",
-      "source_urls": [
-        "https://www.starlighthomes.com/phoenix"
-      ],
-      "notes": "Minimum credit score 640 in the builder's example. Buyers are not required to use an affiliated lender to buy a home, but the rate is available only through one.",
-      "last_verified": "2026-12-17",
-      "checked_text": "December 17, 2026; unchanged in the December 22, 2026 daily check"
-    },
-    {
-      "id": "ashton-fixed-2026-12b",
-      "builder": "Ashton Woods (most participating communities)",
-      "group": "fixed",
-      "temporary": false,
-      "communities": "Select quick move-in homes in participating Phoenix-area communities in the Wrap-Up the Year Savings Event. On the December 22 builder page, the 3.99% 30-year fixed offer appears for Skyline Village (San Tan Valley), Solara, Visara, La Privada, Stonebridge, Wildera, Rancho Mirage, Amarillo Creek, Estrella Crossing and Sunset Farms.",
-      "incentive": "As low as 3.99% 30-year fixed, plus two extras of your choice: up to $5,000 toward closing costs; a washer, dryer, refrigerator and blinds package; desert backyard landscaping; epoxy garage flooring; or one year of HOA dues.",
-      "rate_type": "Permanent 30-year fixed",
-      "apr": "4.737% banner APR; 4.744% to 4.819% by community",
-      "lender": "Velocio Mortgage (NMLS 1529234), an Ashton Woods affiliated lender, under the Ashton Woods Advantage Program",
-      "deadline_text": "Contracts written through December 31, 2026. Closing by January 31, 2027 at most listed communities; the La Privada, Visara and Rancho Mirage fine print says January 30, 2027.",
-      "end_date": "2026-12-31",
-      "source_urls": [
-        "https://www.ashtonwoods.com/lp/special-offers",
-        "https://www.ashtonwoods.com/phoenix/wildera"
-      ],
-      "notes": "Skyline Village is the East Valley community on this list (San Tan Valley). Some Ashton Woods communities carry the same headline rate on an adjustable loan; those are listed separately under adjustable rates.",
-      "last_verified": "2026-12-17",
-      "checked_text": "December 17, 2026; unchanged in the December 22, 2026 daily check"
-    },
-    {
-      "id": "lennar-eoys-2026-12b",
-      "builder": "Lennar",
-      "group": "fixed",
-      "temporary": false,
-      "communities": "Select new homes in participating Phoenix-area communities, End of Year Savings. Lennar lists Apache Junction, Gilbert, Mesa, Queen Creek and San Tan Valley among its Phoenix-area cities. The offer page does not name which communities qualify.",
-      "incentive": "Promotional FHA 30-year fixed rate of 4.50%, plus up to $10,000 toward closing costs in addition to the discount points Lennar pays to lower the rate.",
-      "rate_type": "Permanent 30-year fixed (FHA, bought down with builder-paid points)",
-      "apr": "5.269%",
-      "lender": "Lennar Mortgage, LLC (required)",
-      "deadline_text": "Purchase agreement signed December 16 to December 27, 2026, and the loan must close and fully fund by January 29, 2027.",
-      "end_date": "2026-12-27",
-      "source_urls": [
-        "https://www.lennar.com/new-homes/arizona/phoenix/promo/azhlen_eoys26"
-      ],
-      "notes": "Lennar has posted short signing windows that roll from week to week, so check the dates before relying on this offer.",
-      "last_verified": "2026-12-22",
-      "checked_text": "December 17, 2026; December 27 deadline confirmed December 22, 2026"
-    },
-    {
-      "id": "meritage-2026-12",
+      "notes": "Owner-occupied homes. The builder's example uses 20% down and a 780 credit score.",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "meritage-2027-01",
       "builder": "Meritage Homes",
+      "glance_builder": "Meritage Homes",
       "group": "fixed",
-      "temporary": false,
-      "communities": "Select quick move-in homes in select Phoenix-area communities, Home for the Holidays Extended.",
-      "incentive": "Lock in a 30-year fixed rate as low as 4.99%, plus 1% toward closing costs.",
-      "rate_type": "Permanent 30-year fixed (conventional, VA or FHA, owner-occupied)",
+      "communities": "Select quick move-in homes in the Phoenix area.",
+      "incentive": "As low as 4.99% 30-year fixed (conventional, VA or FHA), plus 1% of the price toward closing costs.",
+      "rate_type": "Permanent 30-year fixed",
       "apr": "5.752%",
-      "lender": "MTH Mortgage; the terms require the preferred lender and title company (MTH Mortgage and Carefree Title) to receive the rate buydown.",
-      "deadline_text": "Purchase agreement entered and accepted December 21 to December 31, 2026, closing on or before January 15, 2027.",
-      "end_date": "2026-12-31",
+      "lender": "MTH Mortgage and Carefree Title",
+      "deadline_text": "Contract: December 21, 2026 to January 3, 2027. Closing: January 15, 2027.",
+      "contract_deadline": "December 21, 2026 to January 3, 2027",
+      "closing_deadline": "January 15, 2027",
+      "end_date": "2027-01-03",
       "source_urls": [
-        "https://www.meritagehomes.com/state/az/phoenix",
         "https://www.meritagehomes.com/promotion/9524791"
       ],
-      "notes": "The builder's example uses a $400,000 price, 20% down and a 780+ credit score. The rate-lock term can vary with the stage of construction.",
-      "last_verified": "2026-12-22",
-      "checked_text": "December 22, 2026"
+      "glance_apr": "5.752%",
+      "glance_offer": "As low as 4.99% 30-year fixed (conventional, VA or FHA), plus 1% of the price toward closing costs.",
+      "source_labels": [
+        "Meritage Homes official page"
+      ]
     },
     {
-      "id": "pulte-family-2026-12",
-      "builder": "Pulte, Centex and Del Webb (PulteGroup)",
-      "group": "fixed",
       "temporary": false,
-      "communities": "Select quick move-in homes in participating Phoenix-area communities. Del Webb communities are active adult (55+). The metro pages do not name qualifying communities.",
-      "incentive": "Pulte and Centex: 5.25% FHA 30-year fixed and 5.99% conventional 30-year fixed. Del Webb: 5.99% conventional 30-year fixed. Incentives are applied to closing costs, including discount points.",
-      "rate_type": "Permanent 30-year fixed (bought down with builder incentives)",
-      "apr": "FHA 5.941%; conventional 5.978%",
-      "lender": "Pulte Mortgage LLC (NMLS 1791), Affiliate Incentive Program",
-      "deadline_text": "Contract deadline Not Disclosed. Loans must be locked and closed by June 30, 2027. First come, first served.",
-      "end_date": "2027-06-30",
+      "notes": "The loan example prints 7/31/26, while the headline says July 31, 2027. The closing date is unconfirmed; requires rep verification. The example, effective December 30, 2026, uses a $500,000 price, 3.5% down and a 700 credit score, and includes a 0.5% discount paid by the borrower. Primary residence; first come, first served.",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "pulte-fha-2027-01",
+      "builder": "Pulte Homes and Centex (FHA)",
+      "glance_builder": "Pulte Homes and Centex (FHA)",
+      "group": "fixed",
+      "communities": "Select quick move-in homes in participating Phoenix-area communities.",
+      "incentive": "5.25% FHA 30-year fixed. Incentives are applied to closing costs, including discount points.",
+      "rate_type": "Permanent 30-year fixed",
+      "apr": "5.993%",
+      "lender": "Pulte Mortgage LLC (NMLS 1791)",
+      "deadline_text": "Contract: Not Disclosed. Closing: July 31, 2027 per the headline.",
+      "contract_deadline": "Not Disclosed",
+      "closing_deadline": "July 31, 2027 per the headline",
+      "end_date": "2027-07-31",
+      "source_urls": [
+        "https://www.pulte.com/homes/arizona/phoenix",
+        "https://www.centex.com/homes/arizona/phoenix"
+      ],
+      "glance_apr": "5.993%",
+      "glance_offer": "5.25% FHA 30-year fixed. Incentives are applied to closing costs, including discount points.",
+      "source_labels": [
+        "Pulte Homes official page",
+        "Centex official page"
+      ]
+    },
+    {
+      "temporary": false,
+      "notes": "The example, effective December 30, 2026, uses 20% down and a 780 credit score for a primary residence, and includes a 1% discount paid by the borrower.",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "pulte-conv-2027-01",
+      "builder": "Pulte Homes, Centex and Del Webb (conventional)",
+      "glance_builder": "Pulte Homes, Centex and Del Webb (conventional)",
+      "group": "fixed",
+      "communities": "Select homes in participating Phoenix-area communities.",
+      "incentive": "5.75% conventional 30-year fixed.",
+      "rate_type": "Permanent 30-year fixed",
+      "apr": "5.828%",
+      "lender": "Pulte Mortgage LLC (NMLS 1791)",
+      "deadline_text": "Contract: Not Disclosed. Closing: July 31, 2027.",
+      "contract_deadline": "Not Disclosed",
+      "closing_deadline": "July 31, 2027",
+      "end_date": "2027-07-31",
       "source_urls": [
         "https://www.pulte.com/homes/arizona/phoenix",
         "https://www.centex.com/homes/arizona/phoenix",
         "https://www.delwebb.com/homes/arizona/phoenix"
       ],
-      "notes": "Builder examples: FHA on a $500,000 price, 3.5% down, 700 credit score; conventional on a $500,000 price, 20% down, 780 credit score.",
-      "last_verified": "2026-12-17",
-      "checked_text": "December 17, 2026"
+      "glance_apr": "5.828%",
+      "glance_offer": "5.75% conventional 30-year fixed.",
+      "source_labels": [
+        "Pulte Homes official page",
+        "Centex official page",
+        "Del Webb official page"
+      ]
     },
     {
-      "id": "shea-fixed-2026-12",
-      "builder": "Shea Homes (select fixed-rate homes)",
-      "group": "fixed",
       "temporary": false,
+      "notes": "",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "shea-fixed-2027-01",
+      "builder": "Shea Homes (select fixed-rate homes)",
+      "glance_builder": "Shea Homes (select fixed-rate homes)",
+      "group": "fixed",
       "communities": "Specific quick move-in homes at Acclaim at Jorde Farms (Queen Creek), Ascent at Avalon Crossing and Medley at Avalon Crossing (Mesa), and Ascent at Legacy Place (Peoria).",
-      "incentive": "Fixed rate of 4.99% on select homes.",
+      "incentive": "4.99% fixed on select quick move-in homes.",
       "rate_type": "Permanent fixed",
-      "apr": "5.435% (Acclaim at Jorde Farms), 5.420% (Ascent at Avalon Crossing), 5.434% (Medley at Avalon Crossing), 5.428% (Ascent at Legacy Place)",
-      "lender": "Not Disclosed on the home cards",
-      "deadline_text": "Contract and closing deadlines Not Disclosed. Each offer sits behind a \"Terms and Conditions Apply\" link.",
+      "apr": "5.435% (Acclaim at Jorde Farms); 5.420% (Ascent at Avalon Crossing); 5.434% (Medley at Avalon Crossing); 5.428% (Ascent at Legacy Place)",
+      "lender": "Not Disclosed on the home cards (unconfirmed; requires rep verification)",
+      "deadline_text": "Contract: Not Disclosed. Closing: Not Disclosed.",
+      "contract_deadline": "Not Disclosed",
+      "closing_deadline": "Not Disclosed",
       "end_date": null,
       "source_urls": [
         "https://www.sheahomes.com/new-homes/arizona/"
       ],
-      "notes": "Some of these homes also show a price that includes built-in incentives. Home prices are not listed here because they change often.",
-      "last_verified": "2026-12-17",
-      "checked_text": "December 17, 2026; unchanged in the December 22, 2026 daily check"
+      "glance_apr": "5.420% to 5.435%",
+      "glance_offer": "4.99% fixed on select quick move-in homes.",
+      "source_labels": [
+        "Shea Homes (select fixed-rate homes) official page"
+      ]
     },
     {
-      "id": "toll-2026-12",
-      "builder": "Toll Brothers",
-      "group": "fixed",
       "temporary": false,
-      "communities": "Select homes in participating Phoenix-area communities. The offer page does not say which homes qualify.",
-      "incentive": "5.99% 30-year fixed with a No-Cost Extended Rate Lock. You lock the rate when you sign and close later.",
-      "rate_type": "Permanent 30-year fixed (extended rate lock)",
-      "apr": "6.28%",
-      "lender": "Toll Brothers' in-house loan program; confirm exact terms with a Toll Brothers representative.",
-      "deadline_text": "Event runs December 5, 2026 to January 3, 2027. Closing deadline Not Disclosed on the official page checked.",
+      "notes": "Some of the builder's other, higher-rate examples have closing deadlines of June 30, 2027. Do not add Richmond American's alternative financing offers together.",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "richmond-fixed-2027-01",
+      "builder": "Richmond American Homes (fixed)",
+      "glance_builder": "Richmond American Homes (fixed)",
+      "group": "fixed",
+      "communities": "Select homes in participating Phoenix-area communities.",
+      "incentive": "4.500% FHA or VA 30-year fixed, reached with closing cost assistance applied toward a permanent rate buydown. The builder also shows other examples at higher rates.",
+      "rate_type": "Permanent 30-year fixed",
+      "apr": "5.233% FHA; 4.779% VA",
+      "lender": "HomeAmerican Mortgage Corporation",
+      "deadline_text": "Contract: December 28, 2026 to January 18, 2027. Closing: February 26, 2027.",
+      "contract_deadline": "December 28, 2026 to January 18, 2027",
+      "closing_deadline": "February 26, 2027",
+      "end_date": "2027-01-18",
+      "source_urls": [
+        "https://www.richmondamerican.com/campaigns/1795/"
+      ],
+      "glance_apr": "5.233% FHA; 4.779% VA",
+      "glance_offer": "4.500% FHA or VA 30-year fixed, reached with closing cost assistance applied toward a permanent rate buydown. The builder also shows other examples at higher rates.",
+      "source_labels": [
+        "Richmond American Homes (fixed) official page"
+      ]
+    },
+    {
+      "temporary": false,
+      "notes": "The banner is one of two Toll Brothers banners, and its terms are behind a footnote. Eligible homes, lender and lock terms are unconfirmed; requires rep verification.",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "toll-2027-01",
+      "builder": "Toll Brothers",
+      "glance_builder": "Toll Brothers",
+      "group": "fixed",
+      "communities": "Select homes in participating Phoenix-area communities.",
+      "incentive": "5.99% 30-year fixed.",
+      "rate_type": "Permanent 30-year fixed (as advertised)",
+      "apr": "6.43%",
+      "lender": "Unconfirmed; requires rep verification",
+      "deadline_text": "Contract: Event runs December 5, 2026 to January 3, 2027. Closing: Not Disclosed.",
+      "contract_deadline": "Event runs December 5, 2026 to January 3, 2027",
+      "closing_deadline": "Not Disclosed",
       "end_date": "2027-01-03",
       "source_urls": [
         "https://www.tollbrothers.com/luxury-homes/Arizona"
       ],
-      "notes": "This is a rate lock, not a rate discount: it protects a rate during construction rather than lowering it. The rate was 5.49% (5.76% APR) in early December.",
-      "last_verified": "2026-12-17",
-      "checked_text": "December 17, 2026"
+      "glance_apr": "6.43%",
+      "glance_offer": "5.99% 30-year fixed.",
+      "source_labels": [
+        "Toll Brothers official page"
+      ]
     },
     {
-      "id": "woodside-2026-12b",
-      "builder": "Woodside Homes",
-      "group": "fixed",
       "temporary": false,
-      "communities": "Select homes. Woodside's Arizona markets are Gold Canyon, Glendale, Queen Creek and Gilbert.",
-      "incentive": "Special 30-year fixed financing: 5.500% FHA, 5.500% VA and 5.999% conventional.",
-      "rate_type": "Permanent 30-year fixed",
-      "apr": "FHA 6.244%; VA 5.796%; conventional 6.140%",
-      "lender": "HomeAmerican Mortgage Corporation (required)",
-      "deadline_text": "Purchase agreement signed December 16 to December 27, 2026, and close on or before June 30, 2027. Funds are limited, first come, first served.",
-      "end_date": "2026-12-27",
+      "notes": "This banner is separate from the Beacon in Estrella Flex Credit. Whether the two combine is unconfirmed; requires rep verification.",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "toll-beacon-lock-2027-01",
+      "builder": "Toll Brothers, Beacon in Estrella (Goodyear) rate lock",
+      "glance_builder": "Toll Brothers, Beacon in Estrella (Goodyear) rate lock",
+      "group": "fixed",
+      "communities": "Beacon in Estrella, Goodyear.",
+      "incentive": "6.49% 30-year fixed with a No-Cost Extended Rate Lock while the home is built.",
+      "rate_type": "Permanent 30-year fixed (extended rate lock)",
+      "apr": "6.93%",
+      "lender": "Unconfirmed for this rate lock; requires rep verification",
+      "deadline_text": "Contract: Event banner runs December 5, 2026 to January 3, 2027. Closing: Not Disclosed.",
+      "contract_deadline": "Event banner runs December 5, 2026 to January 3, 2027",
+      "closing_deadline": "Not Disclosed",
+      "end_date": "2027-01-03",
       "source_urls": [
-        "https://www.woodsidehomes.com/special-offers"
+        "https://www.tollbrothers.com/luxury-homes-for-sale/Arizona/Beacon-in-Estrella"
       ],
-      "notes": "This replaced the 4.999% FHA/VA and 5.375% conventional offer that ended December 15. The rates are higher, but the closing window is longer.",
-      "last_verified": "2026-12-22",
-      "checked_text": "December 17, 2026; December 27 deadline confirmed December 22, 2026"
+      "glance_apr": "6.93%",
+      "glance_offer": "6.49% 30-year fixed with a No-Cost Extended Rate Lock while the home is built.",
+      "source_labels": [
+        "Toll Brothers, Beacon in Estrella (Goodyear) rate lock official page"
+      ]
     },
     {
-      "id": "blandford-2026-12",
-      "builder": "Blandford Homes",
-      "group": "fixed",
       "temporary": false,
-      "communities": "Participating Phoenix-area communities and featured inventory homes.",
-      "incentive": "4.99% 30-year fixed rate for a limited time, plus special incentives on featured inventory homes.",
+      "notes": "Cannot be combined with other offers.",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "tripointe-conv-2027-01",
+      "builder": "Tri Pointe Homes (to-be-built homes)",
+      "glance_builder": "Tri Pointe Homes (to-be-built homes)",
+      "group": "fixed",
+      "communities": "Select to-be-built homes in participating Phoenix-area communities.",
+      "incentive": "As low as 5.49% conventional 30-year fixed.",
       "rate_type": "Permanent 30-year fixed",
+      "apr": "5.955%",
+      "lender": "Tri Pointe Connect",
+      "deadline_text": "Contract: January 31, 2027. Closing: August 25, 2027.",
+      "contract_deadline": "January 31, 2027",
+      "closing_deadline": "August 25, 2027",
+      "end_date": "2027-01-31",
+      "source_urls": [
+        "https://www.tripointehomes.com/promotion/az/phoenix-metro/the-value-of-now-sales-event-az-conv-fc-tbbs"
+      ],
+      "glance_apr": "5.955%",
+      "glance_offer": "As low as 5.49% conventional 30-year fixed.",
+      "source_labels": [
+        "Tri Pointe Homes (to-be-built homes) official page"
+      ]
+    },
+    {
+      "temporary": false,
+      "notes": "The APR, lender and eligible homes are unconfirmed; requires rep verification.",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "blandford-2027-01",
+      "builder": "Blandford Homes",
+      "glance_builder": "Blandford Homes",
+      "group": "fixed",
+      "communities": "Limited-time offer advertised by Blandford Homes.",
+      "incentive": "4.99% 30-year fixed, for a limited time.",
+      "rate_type": "Fixed, as advertised by the builder",
       "apr": "Not Disclosed",
       "lender": "Not Disclosed",
-      "deadline_text": "Not Disclosed",
+      "deadline_text": "Contract: Not Disclosed. Closing: Not Disclosed.",
+      "contract_deadline": "Not Disclosed",
+      "closing_deadline": "Not Disclosed",
       "end_date": null,
       "source_urls": [
         "https://www.blandfordhomes.com/"
       ],
-      "last_verified": "2026-12-17",
-      "checked_text": "December 17, 2026",
-      "notes": ""
+      "glance_apr": "Not Disclosed",
+      "glance_offer": "4.99% 30-year fixed, for a limited time.",
+      "source_labels": [
+        "Blandford Homes official page"
+      ]
     },
     {
-      "id": "ashton-ncc-arm-2026-12",
-      "builder": "Ashton Woods, North Copper Canyon (Surprise)",
-      "group": "arm",
       "temporary": false,
-      "incentive": "As low as 3.99% on a 5/1 adjustable rate, plus the same two extras of your choice.",
-      "rate_type": "Adjustable (5/1 ARM)",
-      "apr": "7.223%",
-      "lender": "Velocio Mortgage (NMLS 1529234)",
-      "deadline_text": "Contracts through December 31, 2026; close on or before January 31, 2027.",
-      "end_date": "2026-12-31",
-      "source_urls": [
-        "https://www.ashtonwoods.com/phoenix/north-copper-canyon",
-        "https://www.ashtonwoods.com/lp/special-offers"
-      ],
-      "last_verified": "2026-12-17",
-      "checked_text": "December 17, 2026; unchanged in the December 22, 2026 daily check",
-      "notes": "",
-      "communities": ""
-    },
-    {
-      "id": "ashton-sabino-arm-2026-12",
-      "builder": "Ashton Woods, Sabino at Wales Ranch (San Tan Valley)",
+      "notes": "Deadlines and full terms require rep verification.",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "kbhome-2027-01",
+      "builder": "KB Home (ARM)",
+      "glance_builder": "KB Home",
       "group": "arm",
-      "temporary": false,
-      "incentive": "As low as 3.25% on a 5/1 adjustable rate, plus the same two extras of your choice.",
-      "rate_type": "Adjustable (5/1 ARM)",
-      "apr": "7.750%",
-      "lender": "Velocio Mortgage (NMLS 1529234)",
-      "deadline_text": "Contracts through December 31, 2026; close on or before January 31, 2027.",
-      "end_date": "2026-12-31",
-      "source_urls": [
-        "https://www.ashtonwoods.com/phoenix/wales-ranch",
-        "https://www.ashtonwoods.com/lp/special-offers"
-      ],
-      "notes": "The gap between the 3.25% rate and the 7.750% APR is large. Ask for the Loan Estimate before comparing this with a fixed-rate offer.",
-      "last_verified": "2026-12-17",
-      "checked_text": "December 17, 2026; unchanged in the December 22, 2026 daily check",
-      "communities": ""
-    },
-    {
-      "id": "ashton-aloravita-arm-2026-12",
-      "builder": "Ashton Woods, Retreat at Aloravita (Peoria)",
-      "group": "arm",
-      "temporary": false,
-      "incentive": "As low as 3.75% on what the builder calls a flexible mortgage, plus the same two extras of your choice.",
-      "rate_type": "Adjustable (7/6 ARM, conventional), per the fine print on Ashton Woods' special offers page",
-      "apr": "6.607%",
-      "lender": "Velocio Mortgage (NMLS 1529234)",
-      "deadline_text": "Contracts through December 31, 2026; close on or before January 30, 2027.",
-      "end_date": "2026-12-31",
-      "source_urls": [
-        "https://www.ashtonwoods.com/lp/special-offers"
-      ],
-      "notes": "The fine print says the rate and payment may increase after closing.",
-      "last_verified": "2026-12-22",
-      "checked_text": "December 22, 2026",
-      "communities": ""
-    },
-    {
-      "id": "mattamy-2026-12b",
-      "builder": "Mattamy Homes",
-      "group": "arm",
-      "temporary": false,
-      "communities": "Select quick move-in homes in participating Phoenix-area communities, MOVE Savings Event. Mattamy's East Valley communities include Bella Vista Farms, Landmarke and Rosewood Heights (San Tan Valley) and Empire Pointe (Queen Creek). The page does not say which have eligible homes.",
-      "incentive": "FHA 5/1 adjustable-rate mortgage at 4.875% for the first 60 months, with all eligible closing costs covered (up to 1% of the credit may go toward discount points).",
-      "rate_type": "Adjustable (5/1 ARM), not a permanent fixed rate",
-      "apr": "6.619%",
-      "lender": "Mattamy Home Funding, LLC and Mattamy Homes Title (both required). You must pre-apply with Mattamy's lender before submitting an offer.",
-      "deadline_text": "Contracts entered December 21 to December 31, 2026, closing on or before January 31, 2027.",
-      "end_date": "2026-12-31",
-      "source_urls": [
-        "https://mattamyhomes.com/arizona/phoenix/promos/move"
-      ],
-      "notes": "After 60 months the rate can adjust. The builder's fine print gives adjustment caps of 1%, 1% and 5% and a maximum life rate of 9.875%.",
-      "last_verified": "2026-12-21",
-      "checked_text": "December 21, 2026"
-    },
-    {
-      "id": "kbhome-2026-12",
-      "builder": "KB Home",
-      "group": "arm",
-      "temporary": false,
       "communities": "Participating Phoenix-area communities.",
-      "incentive": "Rates as low as 4.99% on a 5/1 FHA adjustable-rate mortgage.",
+      "incentive": "As low as 4.99% 5/1 FHA ARM.",
       "rate_type": "Adjustable (5/1 FHA ARM), not a permanent fixed rate",
       "apr": "5.781%",
       "lender": "KBHS Home Loans (NMLS 1542802)",
-      "deadline_text": "Not Disclosed",
+      "deadline_text": "Contract: Not Disclosed. Closing: Not Disclosed.",
+      "contract_deadline": "Not Disclosed",
+      "closing_deadline": "Not Disclosed",
       "end_date": null,
       "source_urls": [
         "https://www.kbhome.com/new-homes-phoenix"
       ],
-      "last_verified": "2026-12-17",
-      "checked_text": "December 17, 2026",
-      "notes": ""
+      "glance_apr": "5.781%",
+      "glance_offer": "As low as 4.99% 5/1 FHA ARM.",
+      "source_labels": [
+        "KB Home official page"
+      ]
     },
     {
-      "id": "shea-arm-2026-12",
-      "builder": "Shea Homes (select adjustable-rate homes)",
-      "group": "arm",
       "temporary": false,
+      "notes": "The FHA disclosure also shows 4.984% APR for VA and states a maximum rate of 9.250% (7.251% APR FHA; 6.886% APR VA) for the remaining life of the loan. The adjustment schedule for the conventional ARM is not stated there and requires rep verification.",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "richmond-arm-2027-01",
+      "builder": "Richmond American Homes (ARM)",
+      "glance_builder": "Richmond American Homes",
+      "group": "arm",
+      "communities": "Select homes in participating Phoenix-area communities.",
+      "incentive": "4.250% FHA 5/1 ARM for the first 60 months (5 years); 4.999% conventional 30-year ARM.",
+      "rate_type": "Adjustable (ARMs), not permanent fixed rates",
+      "apr": "5.421% FHA; 5.128% conventional",
+      "lender": "HomeAmerican Mortgage Corporation",
+      "deadline_text": "Contract: December 28, 2026 to January 18, 2027. Closing: February 26, 2027.",
+      "contract_deadline": "December 28, 2026 to January 18, 2027",
+      "closing_deadline": "February 26, 2027",
+      "end_date": "2027-01-18",
+      "source_urls": [
+        "https://www.richmondamerican.com/campaigns/2543/"
+      ],
+      "glance_apr": "5.421% FHA; 5.128% conventional",
+      "glance_offer": "4.250% FHA 5/1 ARM for the first 60 months (5 years); 4.999% conventional 30-year ARM.",
+      "source_labels": [
+        "Richmond American Homes official page"
+      ]
+    },
+    {
+      "temporary": false,
+      "notes": "",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "shea-arm-2027-01",
+      "builder": "Shea Homes (select adjustable-rate homes)",
+      "glance_builder": "Shea Homes (select adjustable-rate homes)",
+      "group": "arm",
       "communities": "Select quick move-in homes at Emblem at Avalon Crossing (Mesa), Emblem at Blossom Rock (Apache Junction) and Skymark at Northpointe (Peoria).",
-      "incentive": "7/6 adjustable-rate mortgage starting at 4.875%.",
-      "rate_type": "Adjustable (7/6 ARM)",
-      "apr": "5.808% (Emblem at Avalon Crossing), 5.817% (Emblem at Blossom Rock), 6.176% (Skymark at Northpointe)",
+      "incentive": "7/6 ARM starting at 4.875%.",
+      "rate_type": "Adjustable (7/6 ARM), not a permanent fixed rate",
+      "apr": "5.808% (Emblem at Avalon Crossing); 5.817% (Emblem at Blossom Rock); 6.176% (Skymark at Northpointe)",
       "lender": "Not Disclosed on the home cards",
-      "deadline_text": "Not Disclosed",
+      "deadline_text": "Contract: Not Disclosed. Closing: Not Disclosed.",
+      "contract_deadline": "Not Disclosed",
+      "closing_deadline": "Not Disclosed",
       "end_date": null,
       "source_urls": [
         "https://www.sheahomes.com/new-homes/arizona/"
       ],
-      "last_verified": "2026-12-17",
-      "checked_text": "December 17, 2026; unchanged in the December 22, 2026 daily check",
-      "notes": ""
+      "glance_apr": "5.808% to 6.176%",
+      "glance_offer": "7/6 ARM starting at 4.875%.",
+      "source_labels": [
+        "Shea Homes (select adjustable-rate homes) official page"
+      ]
     },
     {
-      "id": "dfh-2026-12",
-      "builder": "Dream Finders Homes (now includes Beazer Homes)",
-      "group": "temporary",
       "temporary": true,
-      "communities": "Phoenix sales event homes. beazer.com now redirects to Dream Finders Homes.",
-      "incentive": "2-1 temporary buydown on an FHA 30-year fixed loan: 2.99% in year 1, 3.99% in year 2, then the 4.99% note rate. The builder also advertises price cuts on select quick move-in homes.",
-      "rate_type": "Temporary buydown (2-1)",
+      "notes": "",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "dfh-2027-01",
+      "builder": "Dream Finders Homes (now includes Beazer Homes) (TEMPORARY buydown)",
+      "glance_builder": "Dream Finders Homes (now includes Beazer Homes)",
+      "group": "temporary",
+      "communities": "Select homesites in participating Phoenix-area communities. Beazer.com redirects to Dream Finders Homes.",
+      "incentive": "2-1 TEMPORARY buydown on an FHA loan: 2.99% in year 1, 3.99% in year 2, then the 4.99% note rate in years 3 to 30.",
+      "rate_type": "TEMPORARY buydown (2-1), not a permanent 2.99% or 3.99% rate",
       "apr": "5.959%",
       "lender": "Jet HomeLoans (NMLS 1660135)",
-      "deadline_text": "Contract deadline Not Disclosed. Loans must close on or before December 31, 2026.",
-      "end_date": "2026-12-31",
+      "deadline_text": "Contract: Not Disclosed. Closing: Loans closed on or before January 31, 2027.",
+      "contract_deadline": "Not Disclosed",
+      "closing_deadline": "Loans closed on or before January 31, 2027",
+      "end_date": "2027-01-31",
       "source_urls": [
         "https://dreamfindershomes.com/phoenix/sales-event-listing/"
       ],
-      "last_verified": "2026-12-17",
-      "checked_text": "December 17, 2026",
-      "notes": ""
+      "glance_apr": "5.959%",
+      "glance_offer": "2-1 TEMPORARY buydown on an FHA loan: 2.99% in year 1, 3.99% in year 2, then the 4.99% note rate in years 3 to 30.",
+      "source_labels": [
+        "Dream Finders Homes (now includes Beazer Homes) official page"
+      ]
     },
     {
-      "id": "fulton-2026-12",
-      "builder": "Fulton Homes",
-      "group": "temporary",
       "temporary": true,
-      "communities": "Selected inventory homes in participating communities.",
-      "incentive": "Builder-paid 2-1 temporary buydown on FHA or VA loans: 2.99% in year 1, 3.99% in year 2, then the 4.99% note rate. The page also advertises $8,000 toward closing costs as an alternative (\"or\"); confirm with the builder whether the two can be combined.",
-      "rate_type": "Temporary buydown (2-1)",
-      "apr": "5.748%",
-      "lender": "On Q Home Loans",
-      "deadline_text": "Purchase contracts written on or after November 25, 2026, closing on or before December 31, 2026.",
-      "end_date": "2026-12-31",
+      "notes": "",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "richmond-321-2027-01",
+      "builder": "Richmond American Homes 3-2-1 (TEMPORARY buydown)",
+      "glance_builder": "Richmond American Homes 3-2-1",
+      "group": "temporary",
+      "communities": "Select homes in participating Phoenix-area communities.",
+      "incentive": "Lender-paid 3-2-1 TEMPORARY buydown. FHA 30-year: 2.999% in year 1, 3.999% in year 2, 4.999% in year 3, then 5.999%. Conventional 30-year: 3.375%, 4.375%, 5.375%, then 6.375%.",
+      "rate_type": "TEMPORARY buydown (3-2-1), not a permanent fixed rate at the starting rate",
+      "apr": "6.749% FHA; 6.521% conventional",
+      "lender": "HomeAmerican Mortgage Corporation",
+      "deadline_text": "Contract: December 28, 2026 to January 18, 2027. Closing: February 26, 2027.",
+      "contract_deadline": "December 28, 2026 to January 18, 2027",
+      "closing_deadline": "February 26, 2027",
+      "end_date": "2027-01-18",
       "source_urls": [
-        "https://www.fultonhomes.com/"
+        "https://www.richmondamerican.com/campaigns/2576/"
       ],
-      "notes": "Builder example: $500,000 price, 3.5% down, principal and interest of $2,120.46 in year 1, $2,368.48 in year 2 and $2,632.49 from year 3.",
-      "last_verified": "2026-12-17",
-      "checked_text": "December 17, 2026"
+      "glance_apr": "6.749% FHA; 6.521% conventional",
+      "glance_offer": "Lender-paid 3-2-1 TEMPORARY buydown. FHA 30-year: 2.999% in year 1, 3.999% in year 2, 4.999% in year 3, then 5.999%. Conventional 30-year: 3.375%, 4.375%, 5.375%, then 6.375%.",
+      "source_labels": [
+        "Richmond American Homes 3-2-1 official page"
+      ]
     },
     {
-      "id": "tripointe-2026-12",
-      "builder": "Tri Pointe Homes",
-      "group": "temporary",
       "temporary": true,
-      "communities": "Select move-in ready homes in participating Phoenix-area communities. The promotion page does not say which communities participate.",
-      "incentive": "The Value of Now Sales Event: 3.99% in year 1, then 4.99% for years 2 to 30, on a conventional 30-year fixed loan. You must buy at list price.",
-      "rate_type": "Temporary buydown (1-0)",
+      "notes": "",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "richmond-10-2027-01",
+      "builder": "Richmond American Homes 1-0 (TEMPORARY buydown)",
+      "glance_builder": "Richmond American Homes 1-0",
+      "group": "temporary",
+      "communities": "Select homes in participating Phoenix-area communities.",
+      "incentive": "1-0 TEMPORARY buydown. FHA and VA: 4.999% in months 1 to 12, then 5.999%. Conventional: 5.375% in the first year, then 6.375%.",
+      "rate_type": "TEMPORARY buydown (1-0), not a permanent fixed rate at the starting rate",
+      "apr": "6.749% FHA; 6.305% VA; 6.521% conventional",
+      "lender": "HomeAmerican Mortgage Corporation",
+      "deadline_text": "Contract: December 28, 2026 to January 18, 2027. Closing: February 26, 2027.",
+      "contract_deadline": "December 28, 2026 to January 18, 2027",
+      "closing_deadline": "February 26, 2027",
+      "end_date": "2027-01-18",
+      "source_urls": [
+        "https://www.richmondamerican.com/campaigns/2164/"
+      ],
+      "glance_apr": "6.749% FHA; 6.305% VA; 6.521% conventional",
+      "glance_offer": "1-0 TEMPORARY buydown. FHA and VA: 4.999% in months 1 to 12, then 5.999%. Conventional: 5.375% in the first year, then 6.375%.",
+      "source_labels": [
+        "Richmond American Homes 1-0 official page"
+      ]
+    },
+    {
+      "temporary": true,
+      "notes": "Deadlines and lender were not disclosed on the page checked December 31, 2026; unconfirmed, requires rep verification.",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "tripointe-10-2027-01",
+      "builder": "Tri Pointe Homes 1-0 (TEMPORARY buydown)",
+      "glance_builder": "Tri Pointe Homes 1-0",
+      "group": "temporary",
+      "communities": "Limited-time offer on select homes in participating Phoenix-area communities.",
+      "incentive": "1-0 TEMPORARY buydown: 3.99% in year 1, then 4.99% in years 2 to 30.",
+      "rate_type": "TEMPORARY buydown (1-0), not a permanent 3.99% rate",
       "apr": "5.71%",
-      "lender": "Tri Pointe Connect (affiliated mortgage company, required)",
-      "deadline_text": "Purchase agreement for an eligible home and closing by January 31, 2027. Not available on existing contracts.",
-      "end_date": "2027-01-31",
+      "lender": "Not Disclosed",
+      "deadline_text": "Contract: Not Disclosed. Closing: Not Disclosed.",
+      "contract_deadline": "Not Disclosed",
+      "closing_deadline": "Not Disclosed",
+      "end_date": null,
       "source_urls": [
-        "https://www.tripointehomes.com/az/phoenix-metro/",
-        "https://www.tripointehomes.com/promotion"
+        "https://www.tripointehomes.com/az/phoenix-metro/"
       ],
-      "last_verified": "2026-12-22",
-      "checked_text": "December 17, 2026; closing deadline confirmed December 22, 2026",
-      "notes": ""
+      "glance_apr": "5.71%",
+      "glance_offer": "1-0 TEMPORARY buydown: 3.99% in year 1, then 4.99% in years 2 to 30.",
+      "source_labels": [
+        "Tri Pointe Homes 1-0 official page"
+      ]
     },
     {
-      "id": "shea-21-2026-12",
-      "builder": "Shea Homes, Symmetry at Magnolia (Chandler)",
-      "group": "temporary",
       "temporary": true,
-      "incentive": "2-1 buydown starting at a 3.75% first-year payment rate on select homes.",
-      "rate_type": "Temporary buydown (2-1)",
+      "notes": "The promotions page does not state the later note rate. Ask for the full payment schedule in writing.",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "tripointe-21-2027-01",
+      "builder": "Tri Pointe Homes FHA 2-1 (TEMPORARY buydown)",
+      "glance_builder": "Tri Pointe Homes FHA 2-1",
+      "group": "temporary",
+      "communities": "Select move-in ready homes in participating Phoenix-area communities.",
+      "incentive": "2-1 TEMPORARY buydown on an FHA 30-year loan, with a first-year rate as low as 3.25%.",
+      "rate_type": "TEMPORARY buydown (2-1), not a permanent 3.25% rate",
+      "apr": "6.382%",
+      "lender": "Tri Pointe Connect",
+      "deadline_text": "Contract: Not Disclosed. Closing: Not Disclosed.",
+      "contract_deadline": "Not Disclosed",
+      "closing_deadline": "Not Disclosed",
+      "end_date": null,
+      "source_urls": [
+        "https://www.tripointehomes.com/promotion/az/phoenix-metro/"
+      ],
+      "glance_apr": "6.382%",
+      "glance_offer": "2-1 TEMPORARY buydown on an FHA 30-year loan, with a first-year rate as low as 3.25%.",
+      "source_labels": [
+        "Tri Pointe Homes FHA 2-1 official page"
+      ]
+    },
+    {
+      "temporary": true,
+      "notes": "",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "shea-21-2027-01",
+      "builder": "Shea Homes, Symmetry at Magnolia (Chandler) (TEMPORARY buydown)",
+      "glance_builder": "Shea Homes, Symmetry at Magnolia (Chandler)",
+      "group": "temporary",
+      "communities": "Select quick move-in homes at Symmetry at Magnolia, Chandler.",
+      "incentive": "2-1 TEMPORARY buydown starting at a 3.75% first-year payment rate.",
+      "rate_type": "TEMPORARY buydown (2-1), not a permanent 3.75% rate",
       "apr": "6.389%",
       "lender": "Not Disclosed on the home cards",
-      "deadline_text": "Not Disclosed",
+      "deadline_text": "Contract: Not Disclosed. Closing: Not Disclosed.",
+      "contract_deadline": "Not Disclosed",
+      "closing_deadline": "Not Disclosed",
       "end_date": null,
       "source_urls": [
         "https://www.sheahomes.com/new-homes/arizona/"
       ],
-      "last_verified": "2026-12-22",
-      "checked_text": "December 22, 2026",
-      "notes": "",
-      "communities": ""
+      "glance_apr": "6.389%",
+      "glance_offer": "2-1 TEMPORARY buydown starting at a 3.75% first-year payment rate.",
+      "source_labels": [
+        "Shea Homes, Symmetry at Magnolia (Chandler) official page"
+      ]
     },
     {
-      "id": "wryan-2026-12",
-      "builder": "William Ryan Homes",
-      "group": "cash",
       "temporary": false,
-      "communities": "Participating Phoenix communities. Incentives vary by community.",
-      "incentive": "Personalize Your Year-End Savings: up to $35,000 Flex Cash, $25,000 in free design options, plus closing costs and more.",
-      "rate_type": "Cash value and options (no rate offer)",
-      "apr": "Not Disclosed",
-      "lender": "Not Disclosed",
-      "deadline_text": "Contract ends December 31, 2026. Closing deadline Not Disclosed.",
-      "end_date": "2026-12-31",
-      "source_urls": [
-        "https://www.williamryanhomes.com/new-construction/phx-personalize-your-year-end-savings"
-      ],
-      "last_verified": "2026-12-17",
-      "checked_text": "December 17, 2026",
-      "notes": ""
-    },
-    {
-      "id": "khov-2026-12",
-      "builder": "K. Hovnanian Homes",
+      "notes": "$110,000 is a maximum. Savings may already be reflected in the list price. Cannot be combined with other offers.",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "khov-2027-01",
+      "builder": "K. Hovnanian Homes (Arizona)",
+      "glance_builder": "K. Hovnanian Homes (Arizona)",
       "group": "cash",
-      "temporary": false,
-      "communities": "Select eligible homes in participating Arizona communities.",
-      "incentive": "Up to $40,000 in total incentives, usable for financing, upgrades, closing costs or a price reduction.",
-      "rate_type": "Cash value (no rate offer)",
+      "communities": "Select eligible homes in Arizona, new purchase contracts only.",
+      "incentive": "Flex Cash up to $110,000 for financing, upgrades, options, closing costs or a price reduction.",
+      "rate_type": "Cash value",
       "apr": "Not Disclosed",
-      "lender": "K. Hovnanian American Mortgage (KHAM), or all cash. If neither is used, incentives other than a price reduction are reduced by 5% of the purchase price.",
-      "deadline_text": "Not Disclosed",
+      "lender": "K. Hovnanian American Mortgage (KHAM), or all cash. Otherwise, incentives other than a price reduction are reduced by 5% of the purchase price.",
+      "deadline_text": "Contract: Not Disclosed. Closing: As established in the purchase contract.",
+      "contract_deadline": "Not Disclosed",
+      "closing_deadline": "As established in the purchase contract",
       "end_date": null,
       "source_urls": [
-        "https://www.khov.com/find-new-homes/arizona"
+        "https://www.khov.com/new-construction-homes/arizona/"
       ],
-      "last_verified": "2026-12-17",
-      "checked_text": "December 17, 2026",
-      "notes": ""
+      "glance_apr": "Not Disclosed",
+      "glance_offer": "Flex Cash up to $110,000 for financing, upgrades, options, closing costs or a price reduction.",
+      "source_labels": [
+        "K. Hovnanian Homes (Arizona) official page"
+      ]
     },
     {
-      "id": "risewell-2026-12",
-      "builder": "Risewell Homes (formerly Landsea Homes)",
-      "group": "cash",
       "temporary": false,
-      "communities": "Select Arizona communities in the Celebrate the Season promotion, including Rialta (Mesa) and Towns at Blossom Rock (Apache Junction).",
-      "incentive": "Up to $60,000 Flex Cash toward below-market rates, closing costs or upgrades.",
-      "rate_type": "Cash value (no rate or APR published)",
+      "notes": "$130,000 is a maximum. Savings may already be reflected in the list price. Do not add this amount to home price reductions. Cannot be combined with other offers. The community page also advertises separate 4.99% promotional rates at 7.393% APR and 7.58% APR; the type of those rates is unconfirmed, requires rep verification.",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "khov-verrado-2027-01",
+      "builder": "K. Hovnanian Homes, Four Seasons at Victory at Verrado (Buckeye)",
+      "glance_builder": "K. Hovnanian Homes, Four Seasons at Victory at Verrado (Buckeye)",
+      "group": "cash",
+      "communities": "K. Hovnanian Four Seasons at Victory at Verrado, Buckeye.",
+      "incentive": "Incentives up to $130,000.",
+      "rate_type": "Cash value",
       "apr": "Not Disclosed",
-      "lender": "Universal Lending",
-      "deadline_text": "Contract by December 31, 2026. Closing deadline Not Disclosed.",
-      "end_date": "2026-12-31",
+      "lender": "K. Hovnanian American Mortgage, or all cash, for full incentives",
+      "deadline_text": "Contract: Not Disclosed. Closing: Not Disclosed.",
+      "contract_deadline": "Not Disclosed",
+      "closing_deadline": "Not Disclosed",
+      "end_date": null,
       "source_urls": [
-        "https://risewellhomes.com/promotions/region/arizona"
+        "https://www.khov.com/new-construction-homes/arizona/buckeye/k-hovnanians-four-seasons-at-victory-at-verrado/"
       ],
-      "last_verified": "2026-12-17",
-      "checked_text": "December 17, 2026",
-      "notes": ""
+      "glance_apr": "Not Disclosed",
+      "glance_offer": "Incentives up to $130,000.",
+      "source_labels": [
+        "K. Hovnanian Homes, Four Seasons at Victory at Verrado (Buckeye) official page"
+      ]
     },
     {
-      "id": "shea-cash-2026-12",
-      "builder": "Shea Homes, closing cost and price incentives",
-      "group": "cash",
       "temporary": false,
-      "communities": "Ascent at Aloravita and Emblem at Aloravita (Peoria): up to 6% toward closing costs with Shea Mortgage; Emblem also offers 25% off lot premiums. Select move-in homes at communities including Trilogy Ridgecrest (Peoria), Symmetry at Magnolia (Chandler), Storyrock (Scottsdale) and Wickenburg Ranch show built-in price incentives of $45,000 to $100,000+.",
-      "incentive": "",
-      "rate_type": "Closing cost and price incentives (no rate offer)",
-      "deadline_text": "Not Disclosed",
+      "notes": "",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "shea-cash-2027-01",
+      "builder": "Shea Homes, Ascent and Emblem at Aloravita (Peoria)",
+      "glance_builder": "Shea Homes, Ascent and Emblem at Aloravita (Peoria)",
+      "group": "cash",
+      "communities": "Select quick move-in homes at Ascent at Aloravita and Emblem at Aloravita, Peoria.",
+      "incentive": "Up to 6% toward closing costs with Shea Mortgage; Emblem at Aloravita also offers 25% off lot premiums.",
+      "rate_type": "Closing cost and lot premium incentives",
+      "apr": "Not Disclosed",
+      "lender": "Shea Mortgage",
+      "deadline_text": "Contract: Not Disclosed. Closing: Not Disclosed.",
+      "contract_deadline": "Not Disclosed",
+      "closing_deadline": "Not Disclosed",
       "end_date": null,
       "source_urls": [
         "https://www.sheahomes.com/new-homes/arizona/"
       ],
-      "last_verified": "2026-12-17",
-      "checked_text": "December 17, 2026; unchanged in the December 22, 2026 daily check",
-      "notes": "",
-      "apr": "",
-      "lender": ""
+      "glance_apr": "Not Disclosed",
+      "glance_offer": "Up to 6% toward closing costs with Shea Mortgage; Emblem at Aloravita also offers 25% off lot premiums.",
+      "source_labels": [
+        "Shea Homes, Ascent and Emblem at Aloravita (Peoria) official page"
+      ]
+    },
+    {
+      "temporary": false,
+      "notes": "$50,000 is a shared maximum for the rate buydown and closing costs. The community is marked Final Opportunity.",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "toll-beacon-credit-2027-01",
+      "builder": "Toll Brothers, Beacon in Estrella (Goodyear) Flex Credit",
+      "glance_builder": "Toll Brothers, Beacon in Estrella (Goodyear) Flex Credit",
+      "group": "cash",
+      "communities": "Select homes at Beacon in Estrella, Goodyear.",
+      "incentive": "Up to $50,000 Flex Credit for a rate buydown and closing costs.",
+      "rate_type": "Shared credit",
+      "apr": "Not Disclosed",
+      "lender": "Toll Brothers Mortgage",
+      "deadline_text": "Contract: Event banner runs December 5, 2026 to January 3, 2027. Closing: Not Disclosed.",
+      "contract_deadline": "Event banner runs December 5, 2026 to January 3, 2027",
+      "closing_deadline": "Not Disclosed",
+      "end_date": "2027-01-03",
+      "source_urls": [
+        "https://www.tollbrothers.com/luxury-homes-for-sale/Arizona/Beacon-in-Estrella"
+      ],
+      "glance_apr": "Not Disclosed",
+      "glance_offer": "Up to $50,000 Flex Credit for a rate buydown and closing costs.",
+      "source_labels": [
+        "Toll Brothers, Beacon in Estrella (Goodyear) Flex Credit official page"
+      ]
+    },
+    {
+      "temporary": false,
+      "notes": "Requires purchase at list price. Not valid on existing contracts. If part of the credit pays for a rate buydown, that part is not an additional credit.",
+      "last_verified": "2026-12-31",
+      "checked_text": "verified December 31, 2026",
+      "id": "tripointe-terraza-2027-01",
+      "builder": "Tri Pointe Homes, Lucent at Terraza (San Tan Valley)",
+      "glance_builder": "Tri Pointe Homes, Lucent at Terraza (San Tan Valley)",
+      "group": "cash",
+      "communities": "Lucent at Terraza, San Tan Valley.",
+      "incentive": "Up to $20,000 closing credit toward closing costs, a special mortgage rate, or both.",
+      "rate_type": "Closing credit",
+      "apr": "Not Disclosed",
+      "lender": "Tri Pointe Connect",
+      "deadline_text": "Contract: Before January 31, 2027. Closing: March 15, 2027.",
+      "contract_deadline": "Before January 31, 2027",
+      "closing_deadline": "March 15, 2027",
+      "end_date": "2027-01-30",
+      "source_urls": [
+        "https://www.tripointehomes.com/promotion/az/phoenix-metro/az-the-value-of-now-20k-cc-mirhs"
+      ],
+      "glance_apr": "Not Disclosed",
+      "glance_offer": "Up to $20,000 closing credit toward closing costs, a special mortgage rate, or both.",
+      "source_labels": [
+        "Tri Pointe Homes, Lucent at Terraza (San Tan Valley) official page"
+      ]
     }
   ]
 }
